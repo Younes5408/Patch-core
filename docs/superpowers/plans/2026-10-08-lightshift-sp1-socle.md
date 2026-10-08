@@ -108,7 +108,7 @@ __pycache__/
 *.pyc
 .pytest_cache/
 *.egg-info/
-data/
+/data/
 results/*/parts/
 *.tmp
 ```

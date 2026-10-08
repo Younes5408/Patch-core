@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lightshift"
+version = "0.1.0"
+description = "LightShift-PatchCore : detection d'anomalies robuste aux changements d'eclairage"
+requires-python = ">=3.11"
+dependencies = [
+    "torch>=2.2",
+    "torchvision>=0.17",
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "scikit-learn>=1.4",
+    "pandas>=2.1",
+    "pyarrow>=15",
+    "pillow>=10",
+    "pyyaml>=6",
+    "tqdm>=4.66",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+# Poste de développement sous Windows avec Smart App Control : la DLL shm.dll de PyTorch 2.14.1
+# y est bloquée (erreur 4551). On fige donc, pour l'environnement uv local uniquement, les
+# versions CPU déjà acceptées sur ce poste. Kaggle installe le paquet sans ses dépendances.
+[tool.uv]
+constraint-dependencies = ["torch==2.11.0", "torchvision==0.26.0"]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchvision = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.setuptools.packages.find]
+include = ["lightshift*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not slow'"
+markers = ["slow: charge le WideResNet-50 pre-entraine (132 Mo de poids au premier lancement)"]
