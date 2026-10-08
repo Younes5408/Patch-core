@@ -29,7 +29,7 @@ Un résultat négatif (B2 + B3 insuffisants) reste un succès si les points 1, 2
 | Base de code | PatchCore réécrit ; anomalib sert d'oracle et fournit EfficientAD | B2 s'insère entre extraction et kNN ; maîtrise du code pour la soutenance |
 | Backbone | WideResNet-50, layer2 + layer3 | Configuration de l'article, nécessaire au GO/NO-GO 1 |
 | Modèle de comparaison | EfficientAD (via anomalib), sur le sous-ensemble d'ablation, une graine | Choix de l'auteur ; entraînement long, donc périmètre réduit |
-| Méthode d'adaptation de la littérature | RoDA (arXiv 2503.14910) si un code public existe ; sinon adaptation des statistiques BatchNorm au test (Schneider et al., 2020) | Aucun dépôt trouvé pour RoDA au 2026-10-07 ; décision définitive en semaine 1 |
+| Méthode d'adaptation de la littérature | Adaptation des statistiques BatchNorm au test (Schneider et al., 2020), avec les chiffres publiés de RoDA (arXiv 2503.14910) cités à titre indicatif ; SPARC (arXiv 2608.18585) à évaluer comme alternative avant SP6 | Aucun dépôt public trouvé pour RoDA (recherches du 2026-10-07 et du 2026-10-08) |
 | Dépôt Git | Initialisé dans le sous-projet 1 ; aucun commit ni push sans demande explicite ; aucune attribution à une IA | Règles de l'auteur |
 
 ## 3. Périmètre
@@ -155,7 +155,7 @@ Faits vérifiés le 2026-10-07 dans l'article et sur la page officielle :
 - `test_public` : petit, annoté, couvre tous les éclairages.
 - `test_private` : éclairage régulier, sans annotation publique.
 - `test_private_mixed` : éclairages vus et non vus, tirés au hasard par image, sans annotation publique.
-- Le serveur (benchmark.mvtec.com) évalue la segmentation : AU-PRO à 5 % de FPR, et un F1 pixel calculé à partir d'un seuil soumis avec les cartes. Le seuil de référence de l'article est la moyenne plus trois écarts-types des images de validation.
+- Le serveur (benchmark.mvtec.com) évalue la segmentation : AU-PRO à 5 % de FPR sur les cartes continues, et un F1 pixel sur des cartes binarisées soumises en plus. Le seuil de référence de l'article est la moyenne plus trois écarts-types des images de validation.
 - Licence CC BY-NC-SA 4.0.
 
 Conséquences :
@@ -165,7 +165,13 @@ Conséquences :
 - B2-a et B3 complets sont étudiés en local sur `test_public`, avec des intervalles larges.
 - Au plus 4 soumissions.
 
-À vérifier en semaine 1 : quota de soumissions, taille du jeu à télécharger, et si l'éclairage de chaque image de `test_public` est identifiable.
+Relevé le 2026-10-08 dans les utilitaires officiels (`MVTecAD2_public_code_utils`) :
+
+- Une soumission contient `anomaly_images/` (cartes continues en `.tiff`, obligatoire) et `anomaly_images_thresholded/` (cartes binarisées en `.png`, facultatif, nécessaire aux métriques dépendant du seuil). On soumet donc des cartes binarisées, pas un seuil numérique.
+- Les fichiers des jeux privés s'appellent `NNN_regular` (`test_private`) et `NNN_mixed` (`test_private_mixed`) : l'éclairage d'une image du jeu mixte n'est pas identifiable.
+- `test_public` est rangé en `good/` et `bad/`. Le nommage des éclairages par image reste à constater au téléchargement du jeu.
+
+Restent à relever : le quota de soumissions du serveur (compte à créer par l'auteur) et la taille du jeu à télécharger.
 
 ## 7. Spec du sous-projet 1 (socle)
 
@@ -293,7 +299,8 @@ Propositions de départ, à confirmer ou modifier par l'auteur avant le commit d
 | Pas de dégradation mesurable | Durcir les décalages, ajouter le sens opposé | Reformuler en étude de limites |
 | B2 et B3 n'améliorent pas | Analyse QR1/QR2 | Étude diagnostique comme livrable |
 | Quota du serveur MVTec AD 2 | Au plus 4 soumissions, validées d'abord sur `test_public` | MVTec AD + décalages synthétiques seuls |
-| Pas de code public pour RoDA | Vérification en semaine 1 | Adaptation BatchNorm au test, chiffres de RoDA cités à titre indicatif |
+| Pas de code public pour RoDA | Constaté le 2026-10-08 | Adaptation BatchNorm au test, chiffres de RoDA cités à titre indicatif |
+| Travaux très proches publiés en août 2026 : SPARC (arXiv 2608.18585) et NFAD (arXiv 2608.29112) | Les lire avant SP3 ; situer B2-a par rapport à SPARC, B1 et B2-b par rapport à NFAD | Recentrer la contribution sur l'analyse classement contre calibration et sur B3 |
 | EfficientAD trop long à entraîner | Sous-ensemble d'ablation, une graine | Réduire à 3 catégories |
 | Peu d'images normales de test par catégorie | FPR agrégé sur les catégories, avec intervalle | Rapporter la limite |
 
@@ -301,5 +308,7 @@ Propositions de départ, à confirmer ou modifier par l'auteur avant le commit d
 
 - Faire valider par l'encadrant les deux corrections sur B3 (section 6.4) et la limite d'applicabilité sur MVTec AD 2 (section 6.6).
 - Créer le compte sur le serveur MVTec AD 2 et relever le quota de soumissions (action de l'auteur).
+- Relever la taille du jeu MVTec AD 2 et le nommage des éclairages dans `test_public`, au téléchargement.
+- Positionnement : d'après son résumé, SPARC calibre un détecteur à partir de quelques images normales vérifiées, en interceptant les caractéristiques de patch entre l'encodeur et le détecteur, sans rétropropagation. C'est très proche de B2-a. NFAD traite le cas sans données cibles. À lire, puis à signaler à l'encadrant avant de revendiquer une contribution.
 - Confirmer les prédictions chiffrées de la section 7.10 avant le pilote.
 - Licences MVTec non commerciales, propriété intellectuelle et co-signature : à clarifier avec l'établissement, comme le demande le sujet.
