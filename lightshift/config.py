@@ -1,0 +1,54 @@
+"""Configuration d'un run, lue depuis un fichier YAML et validée."""
+from __future__ import annotations
+
+from dataclasses import asdict, dataclass, fields
+from pathlib import Path
+
+import yaml
+
+from lightshift.data.shifts import conditions_for
+
+
+@dataclass(frozen=True)
+class RunConfig:
+    run_name: str
+    data_root: str
+    categories: tuple[str, ...]
+    seed: int = 0
+    reserve: int | str = 0
+    coreset_fraction: float = 0.1
+    batch_size: int = 8
+    conditions: str = "reference"
+    output_dir: str = "results"
+
+    def __post_init__(self):
+        if not self.run_name or not self.categories:
+            raise ValueError("run_name et categories sont obligatoires")
+        valid_reserve = self.reserve == "auto" or (
+            isinstance(self.reserve, int) and not isinstance(self.reserve, bool) and self.reserve >= 0
+        )
+        if not valid_reserve:
+            raise ValueError(f"reserve doit être un entier positif ou nul, ou « auto » ; reçu {self.reserve!r}")
+        if not 0 < self.coreset_fraction <= 1:
+            raise ValueError(f"coreset_fraction hors de ]0, 1] : {self.coreset_fraction}")
+        if self.batch_size < 1:
+            raise ValueError(f"batch_size doit valoir au moins 1 ; reçu {self.batch_size}")
+        conditions_for(self.conditions)
+
+    def to_dict(self) -> dict:
+        return {**asdict(self), "categories": list(self.categories)}
+
+
+def load_config(path: Path | str) -> RunConfig:
+    raw = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    if not isinstance(raw, dict):
+        raise ValueError(f"Config invalide (dictionnaire attendu) : {path}")
+    unknown = set(raw) - {f.name for f in fields(RunConfig)}
+    if unknown:
+        raise ValueError(f"Clés de config inconnues : {sorted(unknown)}")
+    missing = {"run_name", "data_root", "categories"} - set(raw)
+    if missing:
+        raise ValueError(f"Clés de config manquantes : {sorted(missing)}")
+    categories = raw["categories"]
+    raw["categories"] = (categories,) if isinstance(categories, str) else tuple(categories)
+    return RunConfig(**raw)
