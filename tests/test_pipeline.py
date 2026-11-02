@@ -1,5 +1,8 @@
+import dataclasses
+
 import numpy as np
 import pytest
+import torch
 
 from lightshift.data.loading import load_mask
 from lightshift.data.mvtec import index_category
@@ -45,6 +48,29 @@ def test_batch_size_does_not_change_scores(toy_root, fake_extractor):
     one, _ = score_images(test, bank, fake_extractor, condition, seed=0, batch_size=1)
     many, _ = score_images(test[::-1], bank, fake_extractor, condition, seed=0, batch_size=8)
     assert np.allclose(one, many[::-1], atol=1e-4)
+
+
+def test_coreset_seed_changes_the_bank(toy_root, fake_extractor):
+    train, _ = _train_test(toy_root)
+    first = build_bank(train, fake_extractor, coreset_fraction=0.1, seed=0)
+    again = build_bank(train, fake_extractor, coreset_fraction=0.1, seed=0)
+    other = build_bank(train, fake_extractor, coreset_fraction=0.1, seed=1)
+    assert torch.equal(first.bank, again.bank)
+    assert not torch.equal(first.bank, other.bank)
+
+
+def test_shading_direction_is_drawn_per_image_and_per_seed(toy_root, fake_extractor):
+    train, test = _train_test(toy_root)
+    bank = build_bank(train, fake_extractor, coreset_fraction=0.1, seed=0)
+    original = next(s for s in test if s.label == 0)
+    twin = dataclasses.replace(original, image_id="toy/test/good/twin")  # même fichier, autre identifiant
+    condition = Condition("shading", 0.7)
+    reference, _ = score_images([original, twin], bank, fake_extractor)
+    assert reference[0] == reference[1]
+    shaded, _ = score_images([original, twin], bank, fake_extractor, condition, seed=0)
+    assert shaded[0] != shaded[1]
+    reseeded, _ = score_images([original], bank, fake_extractor, condition, seed=1)
+    assert reseeded[0] != shaded[0]
 
 
 def test_lighting_shift_raises_scores_of_normal_images(toy_root, fake_extractor):

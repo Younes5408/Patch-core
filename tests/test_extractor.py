@@ -1,6 +1,7 @@
 import pytest
 import torch
 
+from lightshift.data.loading import normalize
 from lightshift.features.extractor import Extractor
 
 
@@ -26,6 +27,14 @@ def test_backbone_is_frozen_and_in_eval_mode(extractor, images):
     assert not extractor.model.training
     assert not any(p.requires_grad for p in extractor.model.parameters())
     assert torch.equal(extractor(images)["layer3"], extractor(images)["layer3"])
+
+
+def test_inputs_are_imagenet_normalised(extractor, images):
+    model = extractor.model
+    x = normalize(images)
+    x = model.maxpool(model.relu(model.bn1(model.conv1(x))))
+    expected = model.layer2(model.layer1(x))
+    assert torch.allclose(extractor(images)["layer2"], expected, atol=1e-5)
 
 
 def test_each_image_is_processed_independently(extractor, images):

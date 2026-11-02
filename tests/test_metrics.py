@@ -2,6 +2,7 @@ import math
 
 import numpy as np
 import pytest
+from scipy import ndimage
 
 from lightshift.eval.metrics import (
     au_pro, average_precision, best_f1, f1_at, fpr_at, image_auroc, pixel_auroc,
@@ -40,6 +41,14 @@ def test_best_f1_with_tied_scores():
     f1, threshold = best_f1(scores, labels)
     assert f1 == pytest.approx(6 / 7)
     assert f1_at(scores, labels, threshold) == pytest.approx(6 / 7)
+
+
+def test_best_f1_never_splits_tied_scores():
+    # Les deux images à 0,5 sont indissociables : aucun seuil ne rejette l'une sans l'autre.
+    scores, labels = np.array([0.5, 0.5, 0.9]), np.array([1, 0, 1])
+    f1, threshold = best_f1(scores, labels)
+    assert f1 == pytest.approx(0.8)
+    assert f1_at(scores, labels, threshold) == pytest.approx(0.8)
 
 
 def test_undefined_metrics_return_nan():
@@ -93,6 +102,39 @@ def test_au_pro_uses_eight_connectivity():
     maps = np.zeros(mask.shape)
     maps[0, 1, 1] = maps[0, 1, 2] = 1.0
     assert au_pro(maps, mask, fpr_limit=0.3) == pytest.approx(2 / 3 + (1 / 3) * 0.15)
+
+
+def _au_pro_by_threshold_sweep(maps, masks, fpr_limit):
+    """Implémentation indépendante : un point de courbe par seuil distinct, intégration par trapèzes."""
+    regions = []
+    for i, mask in enumerate(masks):
+        labeled, count = ndimage.label(mask, structure=np.ones((3, 3), dtype=int))
+        regions += [(i, labeled == r) for r in range(1, count + 1)]
+    normal = ~masks
+    points = [(0.0, 0.0)]
+    for threshold in sorted(np.unique(maps), reverse=True):
+        detected = maps >= threshold
+        fpr = (detected & normal).sum() / normal.sum()
+        points.append((fpr, np.mean([detected[i][region].mean() for i, region in regions])))
+    area = 0.0
+    for (x0, y0), (x1, y1) in zip(points, points[1:]):
+        if x0 >= fpr_limit:
+            break
+        if x1 > fpr_limit:
+            y1 = y0 + (y1 - y0) * (fpr_limit - x0) / (x1 - x0)
+            x1 = fpr_limit
+        area += (x1 - x0) * (y0 + y1) / 2
+    return area / fpr_limit
+
+
+@pytest.mark.parametrize("fpr_limit", [0.05, 0.3, 1.0])
+def test_au_pro_matches_a_brute_force_threshold_sweep(fpr_limit):
+    rng = np.random.default_rng(0)
+    for _ in range(20):
+        masks = rng.random((3, 12, 12)) > 0.8
+        maps = np.round(rng.random((3, 12, 12)) + 0.5 * masks, 1)  # nombreux ex æquo
+        expected = _au_pro_by_threshold_sweep(maps, masks, fpr_limit)
+        assert au_pro(maps, masks, fpr_limit) == pytest.approx(expected)
 
 
 def test_au_pro_pools_regions_across_images():

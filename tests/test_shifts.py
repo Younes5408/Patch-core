@@ -52,6 +52,29 @@ def test_direction_of_each_family(image):
     assert apply_shift(image, Condition("shading", 0.5), seed=1).mean() < image.mean()
 
 
+def test_hand_values_for_each_family():
+    image = torch.empty(3, 2, 2)
+    image[0], image[1], image[2] = 0.2, 0.4, 0.6  # moyenne globale : 0,4
+
+    def pixel(condition):
+        return apply_shift(image, condition)[:, 0, 0].tolist()
+
+    assert pixel(Condition("gamma", 2.0)) == pytest.approx([0.04, 0.16, 0.36], abs=1e-6)
+    assert pixel(Condition("brightness", 1.5)) == pytest.approx([0.3, 0.6, 0.9], abs=1e-6)
+    assert pixel(Condition("contrast", 0.5)) == pytest.approx([0.3, 0.4, 0.5], abs=1e-6)
+    assert pixel(Condition("color_temp", 0.2)) == pytest.approx([0.24, 0.4, 0.48], abs=1e-6)
+
+
+def test_shading_is_a_normalised_linear_ramp():
+    flat = torch.full((3, 33, 41), 0.8)
+    out = apply_shift(flat, Condition("shading", 0.5), seed=5)
+    assert out.max().item() == pytest.approx(0.8, abs=1e-6)  # la rampe vaut 0 à un coin
+    assert out.min().item() == pytest.approx(0.4, abs=1e-6)  # et 1 au coin opposé
+    assert out.mean().item() == pytest.approx(0.6, abs=1e-4)  # rampe linéaire : moyenne 1/2
+    assert torch.diff(out[0], n=2, dim=0).abs().max() < 1e-5
+    assert torch.diff(out[0], n=2, dim=1).abs().max() < 1e-5
+
+
 def test_brightness_saturates_at_one():
     bright = torch.full((3, 4, 4), 0.8)
     assert torch.equal(apply_shift(bright, Condition("brightness", 2.0)), torch.ones(3, 4, 4))

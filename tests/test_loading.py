@@ -36,6 +36,17 @@ def test_mask_is_boolean_and_aligned_with_the_defect(toy_root):
     assert image[0][~mask].mean() < 0.7
 
 
+def test_mask_is_binarised_at_one_half(tmp_path):
+    values = np.zeros((256, 256), dtype=np.uint8)
+    values[40:80, 40:80] = 100  # 0,39 : sous le seuil
+    values[120:160, 120:160] = 200  # 0,78 : au-dessus
+    path = tmp_path / "soft_mask.png"
+    Image.fromarray(values).save(path)
+    mask = load_mask(path)
+    assert int(mask.sum()) == 40 * 40
+    assert mask[104:144, 104:144].all() and not mask[24:64, 24:64].any()
+
+
 def test_missing_mask_path_gives_empty_mask():
     mask = load_mask(None)
     assert mask.shape == (224, 224) and not mask.any()

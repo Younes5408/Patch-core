@@ -54,7 +54,10 @@ def run(config: RunConfig, run_dir: Path | str | None = None, extractor=None) ->
     """Lance ou reprend un run ; les catégories déjà terminées dans `run_dir` sont ignorées."""
     extractor = extractor or Extractor()
     run_dir = Path(run_dir) if run_dir else journal.new_run_dir(config.output_dir, config.run_name)
-    journal.open_run(run_dir, config.to_dict(), str(extractor.device))
+    # Les paramètres de décalage réellement appliqués sont consignés avec la config : une reprise
+    # est refusée s'ils ont changé entre-temps.
+    resolved = [[c.family, c.param] for c in conditions_for(config.conditions)]
+    journal.open_run(run_dir, {**config.to_dict(), "resolved_conditions": resolved}, str(extractor.device))
     for category in config.categories:
         if journal.category_done(run_dir, category):
             print(f"[{category}] deja terminee, ignoree")

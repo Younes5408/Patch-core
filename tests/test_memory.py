@@ -1,6 +1,8 @@
 import numpy as np
 import pytest
 import torch
+import torch.nn.functional as F
+from scipy import ndimage
 
 from lightshift.patchcore.memory import MemoryBank, anomaly_maps, image_scores
 
@@ -47,6 +49,15 @@ def test_anomaly_map_shape_and_peak_location():
     row, col = np.unravel_index(maps[0].argmax(), maps[0].shape)
     assert abs(row - 84) <= 2 and abs(col - 140) <= 2
     assert maps[0].min() >= 0 and np.all(maps[1] == 0)
+
+
+def test_anomaly_map_is_bilinear_upsampling_then_gaussian_sigma_4():
+    patch = torch.rand(2, 16, generator=torch.Generator().manual_seed(0))
+    upsampled = F.interpolate(patch.reshape(2, 1, 4, 4), size=(64, 64), mode="bilinear", align_corners=False)
+    upsampled = upsampled[:, 0].numpy()
+    expected = np.stack([ndimage.gaussian_filter(m, sigma=4.0) for m in upsampled])
+    assert np.allclose(anomaly_maps(patch, grid=(4, 4), out_size=64), expected, atol=1e-6)
+    assert not np.allclose(expected, upsampled, atol=1e-3)
 
 
 def test_constant_scores_give_a_constant_map():

@@ -83,11 +83,22 @@ def test_undefined_pixel_metric_is_stored_as_null(tmp_path):
     assert math.isnan(journal.summarize(tmp_path).loc[0, "au_pro"])
 
 
+def test_redoing_a_category_replaces_stale_scores(tmp_path):
+    (tmp_path / "parts").mkdir()
+    stale = _scores()
+    stale["score"] = 9.0
+    stale.to_parquet(tmp_path / "parts" / "toy.parquet", index=False)
+    journal.write_category(tmp_path, "toy", _scores(), _pixel())
+    written = pd.read_parquet(tmp_path / "parts" / "toy.parquet")
+    assert list(written["score"]) == [0.1, 0.4, 0.35, 0.8]
+
+
 def test_invalid_scores_are_rejected(tmp_path):
-    bad = _scores()
-    bad.loc[0, "score"] = float("inf")
-    with pytest.raises(ValueError, match="non finis"):
-        journal.write_category(tmp_path, "toy", bad, _pixel())
+    for value in (float("inf"), float("nan")):
+        bad = _scores()
+        bad.loc[0, "score"] = value
+        with pytest.raises(ValueError, match="non finis"):
+            journal.write_category(tmp_path, "toy", bad, _pixel())
     with pytest.raises(ValueError, match="Colonnes attendues"):
         journal.write_category(tmp_path, "toy", _scores().drop(columns="role"), _pixel())
     assert not journal.category_done(tmp_path, "toy")
