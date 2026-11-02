@@ -1,0 +1,231 @@
+# LightShift-PatchCore
+
+Détection d'anomalies industrielles robuste aux changements d'éclairage, par alignement de statistiques de caractéristiques et recalibration conforme du seuil.
+
+Le projet part de [PatchCore](https://arxiv.org/abs/2106.08265) (Roth et al., CVPR 2022) et pose une question précise : quand l'éclairage change, le modèle perd-il sa capacité à reconnaître les défauts, ou est-ce seulement son seuil de décision qui devient faux ?
+
+## État d'avancement
+
+**Seule la base du projet existe aujourd'hui : PatchCore sans adaptation et son outillage d'évaluation.** Les méthodes proposées (B1, B2, B3) ne sont pas encore implémentées et aucune expérience sous décalage d'éclairage n'a été lancée.
+
+| Élément | État |
+|---|---|
+| Données, décalages photométriques, découpages avec garde-fou anti-fuite | Fait |
+| PatchCore vanilla réécrit, métriques image et pixel, journal de run avec reprise | Fait |
+| Hypothèses consignées avant toute expérience | Fait ([`docs/hypotheses.md`](docs/hypotheses.md)) |
+| Run de bout en bout sur `bottle`, en local sur CPU | Fait (voir [Résultats](#résultats)) |
+| Reproduction sur `bottle`, `carpet` et `capsule` (GO/NO-GO 1) | **À lancer sur Kaggle** |
+| Étude pilote, B1, B2, B3, comparateurs, MVTec AD 2, rapport | Pas commencé |
+
+## Le problème
+
+PatchCore compare les patchs d'une image de test à une banque mémoire de patchs d'images normales, décrits par un réseau pré-entraîné. Sur MVTec AD, il est presque saturé. Son point faible est le changement de distribution : en production, l'éclairage varie (lampes qui vieillissent, autre machine, autre poste).
+
+Un changement d'éclairage translate et met à l'échelle les statistiques des canaux de caractéristiques. Les distances à la banque augmentent alors partout, y compris sur les zones saines : les scores montent globalement et le seuil appris devient faux.
+
+Le projet sépare donc deux problèmes souvent confondus :
+
+- **Classement** : les images défectueuses restent-elles mieux classées que les normales ? Mesuré par l'AUROC, indépendant du seuil.
+- **Calibration** : le seuil choisi sous l'éclairage de référence reste-t-il valable ? Mesuré par le FPR et le F1 à seuil fixé.
+
+**Hypothèse de travail** : une grande part de la dégradation est une dérive de calibration, donc corrigeable sans réentraîner de modèle. Si ce n'est pas le cas, l'analyse explique pourquoi, et l'étude diagnostique devient le livrable principal.
+
+## Les méthodes prévues
+
+| Brique | Principe | Images normales cibles nécessaires |
+|---|---|---|
+| **B1** Banque invariante | Construire la banque avec des augmentations photométriques, à budget de coreset constant | Aucune |
+| **B2** Alignement de statistiques | Aligner les statistiques des caractéristiques de test sur celles de la source : (a) statistiques estimées sur des images cibles, type AdaBN ; (b) normalisation par image ; (c) alignement de covariance, type CORAL | 0 à 20 |
+| **B3** Seuil conforme | Calibrer le seuil sur n images normales de la nouvelle condition, avec une garantie marginale FPR ≤ α si les images sont échangeables | 5 à 50 |
+
+Le seuil de B3 est le k-ième plus **petit** des n scores de calibration, avec k = ⌈(n+1)(1−α)⌉. Il n'existe que si n ≥ 1/α − 1. Le sujet écrit « plus grand », ce qui donnerait un seuil beaucoup trop bas ; la règle standard est retenue.
+
+Les six questions de recherche et leurs prédictions chiffrées sont dans [`docs/hypotheses.md`](docs/hypotheses.md). La date du commit qui introduit ce fichier fait foi : il précède toute mesure sous décalage.
+
+## Architecture
+
+Le calcul est découpé en deux étages, pour que seule l'extraction demande un GPU.
+
+```
+Étage 1 (GPU Kaggle, ou CPU)
+  images → décalage → WideResNet-50 → feature_transform (B2) → patchs → kNN contre la banque (B1)
+         → scores image, cartes d'anomalie, métriques pixel
+
+Étage 2 (CPU local, à partir de SP2)
+  tables de scores → seuils (source, oracle, conforme) → métriques, statistiques, figures
+```
+
+Les cartes du backbone ne sont jamais écrites sur disque (environ 2,5 Go par catégorie pour 16 conditions, selon l'estimation de la spec). L'étage 1 ne conserve que les tables de scores et les métriques pixel. `feature_transform` et `bank_augment` existent déjà dans `lightshift/pipeline.py` et ne font rien pour l'instant : B2 et B1 s'y brancheront.
+
+```
+lightshift/
+  data/       index MVTec AD, chargement, découpages, décalages photométriques
+  features/   WideResNet-50 gelé, extraction de layer2 et layer3
+  patchcore/  agrégation de patchs, coreset, banque mémoire et scoring kNN
+  eval/       métriques image et pixel
+  pipeline.py construction de la banque et scoring sous une condition
+  config.py   lecture et validation des configs YAML
+  journal.py  dossier de run, reprise, synthèse
+  run.py      ligne de commande
+configs/      une config YAML par expérience
+notebooks/    lanceurs Kaggle, sans logique métier
+tests/        suite pytest, sans jeu de données
+results/      un dossier par run
+docs/         spec, plan, hypothèses, valeurs de référence
+```
+
+### PatchCore vanilla
+
+| Paramètre | Valeur |
+|---|---|
+| Backbone | `wide_resnet50_2` de torchvision, poids `IMAGENET1K_V1`, gelé |
+| Entrée | redimensionnement à 256, recadrage central à 224, normalisation ImageNet |
+| Couches | layer2 et layer3, voisinage 3 × 3, fusion à 1024 dimensions |
+| Coreset | k-centres glouton à 10 %, projection aléatoire à 128 dimensions |
+| Score | plus proche voisin (k = 1) ; score image = maximum des scores de patch |
+| Carte d'anomalie | suréchantillonnage bilinéaire à 224 × 224, lissage gaussien σ = 4 |
+
+### Décalages photométriques
+
+Ils s'appliquent après recadrage et avant normalisation. Chaque image reçoit une graine dérivée de la graine globale, de la condition et de son identifiant : le résultat ne dépend ni de l'ordre ni de la taille des lots.
+
+| Famille | Transformation | Test (sévérités 1, 2, 3) | Validation |
+|---|---|---|---|
+| `gamma` | I^γ | 1,5 ; 2,0 ; 3,0 | 1,25 ; 2,5 |
+| `brightness` | g · I | 1,25 ; 1,5 ; 2,0 | 1,35 ; 1,75 |
+| `contrast` | m + c · (I − m) | 0,7 ; 0,5 ; 0,3 | 0,6 ; 0,4 |
+| `color_temp` | gains (1 + t, 1, 1 − t) sur R, V, B | 0,1 ; 0,2 ; 0,3 | 0,15 ; 0,25 |
+| `shading` | I · (1 − a · u), rampe de direction tirée par image | 0,3 ; 0,5 ; 0,7 | 0,4 ; 0,6 |
+
+Ces paramètres sont définis dans `lightshift/data/shifts.py`. Chaque run consigne ceux qu'il applique, et une reprise est refusée s'ils ont changé.
+
+### Découpages et anti-fuite
+
+- **Banque** : images normales d'entraînement, moins la réserve.
+- **Réserve de calibration** : `min(50, ⌊N_train / 3⌋)` images normales, tirées avec graine, jamais dans la banque.
+- **Test** : le jeu de test officiel. Aucune de ces images ne sert à calibrer.
+- **Reproduction** : réserve nulle, banque sur tout l'entraînement.
+
+Le run s'interrompt si banque, calibration et test partagent une image.
+
+## Installation
+
+Il faut [uv](https://docs.astral.sh/uv/). L'environnement est isolé dans `.venv/`.
+
+```bash
+git clone https://github.com/Younes5408/Patch-core.git
+cd Patch-core
+uv sync
+```
+
+`pyproject.toml` fige en local PyTorch 2.11.0 et torchvision 0.26.0 en version CPU, avec Python 3.14 : sur le poste de développement, Smart App Control bloque une DLL de PyTorch 2.14.1. Pour utiliser un GPU en local, il faut retirer ces contraintes de la section `[tool.uv]`. Le paquet lui-même demande seulement Python ≥ 3.11, et Kaggle n'est pas concerné.
+
+## Données
+
+Les jeux de données ne sont pas versionnés. Télécharger [MVTec AD](https://www.mvtec.com/company/research/datasets/mvtec-ad) (licence CC BY-NC-SA 4.0, usage non commercial) et l'extraire ainsi :
+
+```
+data/mvtec_ad/<catégorie>/
+  train/good/
+  test/good/  et  test/<type_de_défaut>/
+  ground_truth/<type_de_défaut>/<image>_mask.png
+```
+
+## Lancer un run
+
+```bash
+uv run python -m lightshift.run --config configs/vanilla_bottle_local.yaml
+```
+
+Ce run sur `bottle` a pris environ 9 minutes sur un i7-6600U sans GPU. Options : `--run-dir` (créer ou reprendre un dossier précis), `--data-root` et `--output-dir` (remplacent les valeurs de la config).
+
+| Clé de config | Rôle |
+|---|---|
+| `run_name`, `output_dir` | nom du run et dossier parent |
+| `data_root`, `categories` | emplacement des données et catégories à traiter |
+| `seed` | graine du découpage, du coreset et des décalages |
+| `reserve` | taille de la réserve de calibration : un entier, ou `auto` pour la règle ci-dessus |
+| `coreset_fraction` | fraction conservée, dans ]0, 1] |
+| `batch_size` | taille des lots |
+| `conditions` | `reference` (1 condition), `test` (16) ou `validation` (11), référence comprise |
+
+Chaque run écrit dans `results/<run_id>/` :
+
+| Fichier | Contenu |
+|---|---|
+| `config.yaml` | la config et les conditions réellement appliquées |
+| `meta.json` | graine et, par session, commit Git, date, matériel, versions des bibliothèques |
+| `scores.parquet` | une ligne par image : catégorie, condition, méthode, graine, image, rôle, étiquette, score |
+| `pixel_metrics.json` | AUROC pixel, AU-PRO et taille de banque, par condition |
+
+Les résultats sont écrits catégorie par catégorie. Relancer avec le même `--run-dir` reprend là où le run s'est arrêté ; c'est refusé si la config a changé. Pour afficher la synthèse d'un run :
+
+```bash
+uv run python -c "from lightshift.journal import summarize; print(summarize('results/<run_id>').to_string(index=False))"
+```
+
+## Reproduire sur Kaggle
+
+Deux notebooks servent au GO/NO-GO 1. Dans les deux cas : accélérateur GPU, Internet activé, jeu de données `ipythonx/mvtec-ad` attaché.
+
+1. **`notebooks/kaggle_vanilla_repro.ipynb`** lance `configs/vanilla_repro.yaml` sur `bottle`, `carpet` et `capsule`. Dans la première cellule de code, renseigner `REPO_URL`. Tant que le dépôt est privé, créer aussi un secret Kaggle contenant un jeton GitHub et mettre son nom dans `GITHUB_TOKEN_SECRET`. Les résultats arrivent dans `/kaggle/working/results`.
+2. **`notebooks/kaggle_anomalib_oracle.ipynb`** recoupe avec anomalib 2.1.0 et écrit `/kaggle/working/anomalib_oracle.json`.
+
+Le GO/NO-GO 1 est validé si, sur les trois catégories, l'AUROC image et l'AUROC pixel sont à ± 1,0 point des [valeurs publiées](docs/reference_values.md) et des valeurs d'anomalib obtenues dans la même session. L'AU-PRO est comparé à titre indicatif.
+
+## Tests
+
+```bash
+uv run pytest            # suite rapide, sans jeu de données ni téléchargement
+uv run pytest -m slow    # bout en bout avec le vrai backbone (télécharge les poids)
+```
+
+Les tests utilisent des images synthétiques. La suite rapide peut dépasser plusieurs minutes sur une machine modeste.
+
+## Résultats
+
+Un seul run existe à ce jour : `results/vanilla_bottle_local_20261008-154448/`, PatchCore vanilla sur `bottle`, condition de référence, graine 0, coreset à 10 %, banque de 16 385 patchs.
+
+| Métrique | Ce run | Publié (PatchCore-10 %) | Écart |
+|---|---|---|---|
+| AUROC image | 100,00 | 100 | 0,00 |
+| AUROC pixel | 98,65 | 98,6 | +0,05 |
+| AU-PRO (FPR ≤ 0,3) | 94,94 | 96,1 | −1,16 (indicatif) |
+
+C'est une seule catégorie sur CPU : cela ne valide pas encore le GO/NO-GO 1, qui demande trois catégories et le recoupement avec anomalib.
+
+## Feuille de route
+
+Chaque sous-projet a son propre cycle : spec, plan, implémentation. Détails dans la [spec](docs/specs/2026-10-07-lightshift-patchcore-design.md).
+
+| Sous-projet | Contenu | Point de contrôle |
+|---|---|---|
+| **SP1 Socle** (en cours) | Dépôt, données, décalages, PatchCore vanilla, métriques, hypothèses | GO/NO-GO 1 : ± 1 point des valeurs publiées sur 3 catégories |
+| SP2 Pilote | QR1 et QR2 : dérive par couche, AUROC contre F1 au seuil source et au seuil oracle | Dégradation établie ; sinon durcir les décalages ou reformuler |
+| SP3 B2 et B3 | Variantes a, b, c ; tests de couverture sur données simulées | B2 et B3 fonctionnels et testés |
+| SP4 B1 | Comparaison à budget de banque égal | GO/NO-GO 2 : au moins une brique améliore la métrique cible ; sinon bascule vers l'étude diagnostique |
+| SP5 Expériences | Ablations, courbe en n, 3 graines, bootstrap, tests appariés | Tableaux avec intervalles de confiance |
+| SP6 Comparateurs | EfficientAD, adaptation BatchNorm au test, soumission MVTec AD 2 | Résultats externes obtenus |
+| SP7 Finitions | Coût (QR5), limites (QR6), démo légère, guide de reproductibilité | Reproduction à partir du guide seul |
+| SP8 Rapport | Rapport au format article, environ 8 pages | Rapport rendu |
+
+## Écarts au sujet
+
+Le sujet d'origine ([`sujet_LightShift_PatchCore.docx`](sujet_LightShift_PatchCore.docx)) prévoit une équipe de 3 sur 14 semaines. Ce dépôt suit un cadrage adapté à un travail seul, en 6 à 8 semaines :
+
+- **Exclus** : B4 (adaptateur appris) et VisA.
+- **Réduits** : l'API et l'application web deviennent une démo légère ; Docker, CI et MLflow sont remplacés par `pytest` en local et un journal en fichiers.
+- **Corrigé** : la règle du seuil conforme (voir [Les méthodes prévues](#les-méthodes-prévues)).
+
+## Documentation
+
+| Document | Contenu |
+|---|---|
+| [`docs/specs/2026-10-07-lightshift-patchcore-design.md`](docs/specs/2026-10-07-lightshift-patchcore-design.md) | Design global, protocole, risques, points ouverts ; fait autorité |
+| [`docs/plans/2026-10-08-lightshift-sp1-socle.md`](docs/plans/2026-10-08-lightshift-sp1-socle.md) | Plan d'implémentation de SP1 |
+| [`docs/hypotheses.md`](docs/hypotheses.md) | Prédictions chiffrées et critères de réfutation |
+| [`docs/reference_values.md`](docs/reference_values.md) | Valeurs publiées de PatchCore, par catégorie |
+
+## Licences
+
+Aucune licence n'est encore définie pour le code. MVTec AD et MVTec AD 2 sont sous licence CC BY-NC-SA 4.0, non commerciale. Une publication ouverte du dépôt reste à clarifier avec l'établissement, comme le demande le sujet.
