@@ -1,0 +1,11 @@
+[
+  {
+    "category": "bottle",
+    "condition": "reference",
+    "method": "vanilla",
+    "seed": 0,
+    "pixel_auroc": 0.9865151356460036,
+    "au_pro": 0.9493807851880431,
+    "bank_size": 16385
+  }
+]

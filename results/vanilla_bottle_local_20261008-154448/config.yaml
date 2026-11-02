@@ -1,0 +1,10 @@
+run_name: vanilla_bottle_local
+data_root: data/mvtec_ad
+categories:
+- bottle
+seed: 0
+reserve: 0
+coreset_fraction: 0.1
+batch_size: 4
+conditions: reference
+output_dir: results
