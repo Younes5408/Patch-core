@@ -1,14 +1,12 @@
 # LightShift-PatchCore, SP1 Socle : plan d'implémentation
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Livrer un PatchCore vanilla réécrit, testé et reproductible (données, décalages photométriques, extraction, banque mémoire, métriques, journal de run), puis le valider par le GO/NO-GO 1 sur `bottle`, `carpet` et `capsule`.
 
 **Architecture:** Un paquet Python `lightshift` découpé en modules à responsabilité unique (`data`, `features`, `patchcore`, `eval`), orchestrés par `pipeline.py` (calcul) et `run.py` (config, journal, ligne de commande). L'étage 1 (images → scores) tourne sur GPU Kaggle ou sur CPU ; il n'écrit que des tables de scores et des métriques, jamais les cartes du backbone. Les points d'extension de B1 (`bank_augment`) et de B2 (`feature_transform`) existent dès maintenant et valent l'identité.
 
 **Tech Stack:** Python 3.12 (environnement `uv`), PyTorch et torchvision, NumPy, SciPy, scikit-learn, pandas, pyarrow, Pillow, PyYAML, tqdm, pytest.
 
-**Spec:** `docs/superpowers/specs/2026-10-07-lightshift-patchcore-design.md` (sections 5, 6.1, 6.2, 6.3 et 7)
+**Spec:** `docs/specs/2026-10-07-lightshift-patchcore-design.md` (sections 5, 6.1, 6.2, 6.3 et 7)
 
 ## Global Constraints
 
@@ -21,7 +19,7 @@
 - Anti-fuite : une vérification à l'exécution interrompt le run si banque, calibration et test partagent une image ; le coreset est construit après le découpage.
 - Les notebooks ne contiennent aucune logique métier.
 - Identifiants en anglais ; docstrings, commentaires et messages d'erreur en français. Les messages affichés par `print` restent en caractères Latin-1.
-- Git : aucun commit ni push sans demande explicite de l'auteur ; aucune attribution à une IA (ni `Co-Authored-By`, ni mention d'outil) ; `.claude/` ignoré. L'identité Git globale de cette machine est « Claude Assistant <assistant@claude.ai> » : elle ne doit pas signer de commit. Utiliser la skill `repo-owner-commits` avant le premier commit.
+- Git : aucun commit ni push sans demande explicite de l'auteur ; seule l'identité de l'auteur signe les commits.
 - Étapes « Commit » : à exécuter seulement si l'auteur a autorisé les commits pour ce plan ; sinon les ignorer.
 - Aucun README ni document au-delà des fichiers listés dans ce plan.
 - Les commandes sont données pour Git Bash, depuis la racine du dépôt. Les tests se lancent par `uv run python -m pytest`.
@@ -95,14 +93,13 @@ git config user.email "$AUTHOR_EMAIL"
 git config user.name && git config user.email
 ```
 
-Expected : les deux dernières lignes affichent l'identité de l'auteur, pas « Claude Assistant ».
+Expected : les deux dernières lignes affichent l'identité de l'auteur.
 
 - [ ] **Step 2 : Écrire les fichiers d'environnement**
 
 Fichier : `.gitignore`
 
 ```gitignore
-.claude/
 .venv/
 __pycache__/
 *.pyc
@@ -2648,7 +2645,7 @@ ls results/vanilla_bottle_local_*/
 
 Expected : `config.yaml`, `meta.json`, `parts`, `pixel_metrics.json`, `scores.parquet`.
 
-Valeurs attendues pour `bottle` (article, PatchCore-10 %) : AUROC image 100, AUROC pixel 98,6. Un écart de plus d'un point à ce stade est un signal à traiter avant Kaggle, avec la skill `superpowers:systematic-debugging`. Noter les valeurs obtenues : elles iront dans `docs/go_no_go_1.md`.
+Valeurs attendues pour `bottle` (article, PatchCore-10 %) : AUROC image 100, AUROC pixel 98,6. Un écart de plus d'un point à ce stade est un signal à traiter avant Kaggle. Noter les valeurs obtenues : elles iront dans `docs/go_no_go_1.md`.
 
 ---
 
@@ -2733,7 +2730,7 @@ k = ⌈(n+1)(1−α)⌉ ; il n'est défini que si n ≥ 1/α − 1.
 Ce commit date les hypothèses : il doit précéder tout run sous décalage.
 
 ```bash
-git add docs/reference_values.md docs/hypotheses.md docs/superpowers
+git add docs/reference_values.md docs/hypotheses.md docs/specs docs/plans
 git commit -m "Valeurs de reference et hypotheses consignees avant experience"
 ```
 
@@ -2940,11 +2937,11 @@ git add notebooks
 git commit -m "Lanceurs Kaggle : reproduction vanilla et recoupement anomalib"
 ```
 
-Pousser sur GitHub est une action visible de l'extérieur : ne la faire que sur demande explicite de l'auteur, avec la skill `repo-owner-commits`.
+Pousser sur GitHub est une action visible de l'extérieur : ne la faire que sur demande explicite de l'auteur.
 
 - [ ] **Step 5 : Lancer les deux notebooks sur Kaggle (action de l'auteur)**
 
-1. Importer `notebooks/kaggle_vanilla_repro.ipynb` dans Kaggle, attacher `ipythonx/mvtec-ad`, activer GPU et Internet, renseigner `REPO_URL`, puis « Run All ».
+1. Importer `notebooks/kaggle_vanilla_repro.ipynb` dans Kaggle, attacher `ipythonx/mvtec-ad`, activer GPU et Internet, renseigner `REPO_URL` (et `REPO_REF`, tant que le code n'est pas sur `main`), puis « Run All ».
 2. Télécharger `lightshift-results.zip` depuis l'onglet Output et le décompresser dans `results/`.
 3. Faire de même avec `notebooks/kaggle_anomalib_oracle.ipynb` et récupérer `anomalib_oracle.json`.
 
@@ -2999,7 +2996,7 @@ git commit -m "Compte rendu du GO/NO-GO 1"
 Cette tâche ne dépend d'aucune autre et peut se faire en parallèle. Elle lève les trois inconnues de la section 6.6 de la spec et tranche la méthode d'adaptation de comparaison (section 2).
 
 **Files:**
-- Modify: `docs/superpowers/specs/2026-10-07-lightshift-patchcore-design.md` (sections 2, 6.6 et 9)
+- Modify: `docs/specs/2026-10-07-lightshift-patchcore-design.md` (sections 2, 6.6 et 9)
 
 **Interfaces:**
 - Consumes: rien.
@@ -3033,6 +3030,6 @@ Dans la spec : remplacer la phrase « À vérifier en semaine 1 : ... » de la s
 - [ ] **Step 5 : Commit**
 
 ```bash
-git add docs/superpowers/specs/2026-10-07-lightshift-patchcore-design.md
+git add docs/specs/2026-10-07-lightshift-patchcore-design.md
 git commit -m "Spec : regles du serveur MVTec AD 2 et choix de la methode d'adaptation"
 ```

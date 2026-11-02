@@ -177,7 +177,7 @@ Restent à relever : le quota de soumissions du serveur (compte à créer par l'
 
 ### 7.1 Livrables
 
-1. Dépôt Git initialisé, `.gitignore` couvrant `.claude/`, `.venv/`, `data/` et les gros artefacts.
+1. Dépôt Git initialisé, `.gitignore` couvrant `.venv/`, `data/` et les gros artefacts.
 2. Paquet `lightshift` installable, avec les modules `data`, `features`, `patchcore`, `eval`.
 3. Lanceur en ligne de commande : une config YAML en entrée, un dossier de run en sortie.
 4. Notebook Kaggle qui clone le dépôt, installe le paquet et lance une config.
@@ -213,7 +213,7 @@ Les décalages s'appliquent à l'image RVB en flottants dans [0, 1], après reca
 | Température de couleur | gains (1 + t, 1, 1 − t) sur R, V, B | t = 0,1 ; 0,2 ; 0,3 | 0,15 ; 0,25 |
 | Ombrage directionnel | I · (1 − a · u), u ∈ [0, 1] projection sur une direction θ tirée par image | a = 0,3 ; 0,5 ; 0,7 | 0,4 ; 0,6 |
 
-Ces valeurs sont des propositions de départ, lues dans la config. Le pilote peut les durcir ou ajouter le sens opposé (sous-exposition, par exemple) ; toute modification est consignée avant de lancer les conditions de test.
+Ces valeurs sont des propositions de départ, définies dans `lightshift/data/shifts.py`. Chaque run consigne dans son `config.yaml` la liste des conditions réellement appliquées (famille et paramètre), et la reprise d'un run est refusée si elles ont changé. Le pilote peut les durcir ou ajouter le sens opposé (sous-exposition, par exemple) ; toute modification est consignée avant de lancer les conditions de test.
 
 ### 7.4 Données
 
@@ -227,7 +227,7 @@ Ces valeurs sont des propositions de départ, lues dans la config. Le pilote peu
 
 - **Image** : AUROC, précision moyenne, F1 et FPR à un seuil donné, meilleur F1 sur tous les seuils (seuil oracle).
 - **Pixel** : AUROC pixel ; AU-PRO normalisé avec limite de FPR paramétrable (0,3 pour MVTec AD, 0,05 pour MVTec AD 2), régions par composantes connexes.
-- Implémentation propre, vérifiée sur cas jouets et recoupée avec anomalib sur Kaggle.
+- Implémentation propre, vérifiée sur cas jouets, recoupée dans les tests par un balayage de seuils indépendant, et recoupée avec l'AU-PRO d'anomalib sur Kaggle.
 
 ### 7.6 Interfaces des modules
 
@@ -248,7 +248,7 @@ Ces valeurs sont des propositions de départ, lues dans la config. Le pilote peu
 
 ### 7.7 Environnement
 
-- **Local** : environnement `uv` isolé, Python 3.12 géré par `uv`, sans modification du Python système. Dépendances : PyTorch et torchvision (CPU), NumPy, SciPy, scikit-learn, pandas, pyarrow, Pillow, PyYAML, tqdm, pytest.
+- **Local** : environnement `uv` isolé sur le Python 3.14 du système, sans y installer de paquet. PyTorch et torchvision y sont figés aux versions CPU 2.11.0 et 0.26.0 : Smart App Control, actif sur ce poste, bloque une DLL de PyTorch 2.14.1 et accepte celles-ci. Cette contrainte ne touche que le verrouillage local, pas les dépendances déclarées du paquet. Dépendances : PyTorch et torchvision (CPU), NumPy, SciPy, scikit-learn, pandas, pyarrow, Pillow, PyYAML, tqdm, pytest.
 - **Kaggle** : installation du paquet depuis le dépôt cloné ; anomalib installé uniquement dans le notebook de recoupement.
 - `requires-python = ">=3.11"`, pour rester compatible avec l'image Kaggle.
 - Versions figées par `uv.lock`.
