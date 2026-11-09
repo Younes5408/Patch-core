@@ -8,7 +8,7 @@ from lightshift.data.loading import load_mask
 from lightshift.data.mvtec import index_category
 from lightshift.data.shifts import Condition
 from lightshift.eval.metrics import image_auroc, pixel_auroc
-from lightshift.pipeline import build_bank, score_images
+from lightshift.pipeline import build_bank, channel_stats, score_images
 
 
 def _train_test(root):
@@ -126,3 +126,32 @@ def test_end_to_end_with_the_real_backbone(toy_root):
     masks = np.stack([load_mask(s.mask_path).numpy() for s in test])
     assert image_auroc(scores, labels) == 1.0
     assert pixel_auroc(maps, masks) > 0.95
+
+
+def test_channel_stats_has_three_representations(toy_root, fake_extractor):
+    train, _ = _train_test(toy_root)
+    frame = channel_stats(train[:4], fake_extractor)
+    assert set(frame["representation"]) == {"layer2", "layer3", "patch"}
+    counts = frame.groupby("representation").size()
+    assert counts["layer2"] == 3 and counts["layer3"] == 3 and counts["patch"] == 1024
+
+
+def test_channel_stats_do_not_depend_on_order_or_batch(toy_root, fake_extractor):
+    train, _ = _train_test(toy_root)
+    shift = Condition("shading", 0.5)
+    first = channel_stats(train[:6], fake_extractor, shift, seed=3, batch_size=2)
+    other = channel_stats(train[:6][::-1], fake_extractor, shift, seed=3, batch_size=4)
+    np.testing.assert_allclose(first[["mean", "std"]], other[["mean", "std"]], atol=1e-5)
+
+
+def test_channel_stats_move_under_a_shift(toy_root, fake_extractor):
+    train, _ = _train_test(toy_root)
+    ref = channel_stats(train[:4], fake_extractor)
+    lit = channel_stats(train[:4], fake_extractor, Condition("brightness", 2.0))
+    l2 = ref["representation"] == "layer2"
+    assert (lit.loc[l2, "mean"].to_numpy() > ref.loc[l2, "mean"].to_numpy() + 1e-3).all()
+
+
+def test_channel_stats_refuse_an_empty_list(fake_extractor):
+    with pytest.raises(ValueError):
+        channel_stats([], fake_extractor)

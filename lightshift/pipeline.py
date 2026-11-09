@@ -4,11 +4,13 @@ from __future__ import annotations
 from collections.abc import Callable, Iterator
 
 import numpy as np
+import pandas as pd
 import torch
 
 from lightshift.data.loading import CROP, load_image
 from lightshift.data.mvtec import Sample
 from lightshift.data.shifts import REFERENCE, Condition, apply_shift, image_seed
+from lightshift.features.stats import ChannelStats
 from lightshift.patchcore.coreset import greedy_coreset
 from lightshift.patchcore.embed import patch_embeddings
 from lightshift.patchcore.memory import MemoryBank, anomaly_maps, image_scores
@@ -70,3 +72,25 @@ def score_images(samples: list[Sample], bank: MemoryBank, extractor,
         scores.append(image_scores(patch).cpu().numpy())
         maps.append(anomaly_maps(patch, grid, out_size=CROP))
     return np.concatenate(scores), np.concatenate(maps)
+
+
+def channel_stats(samples: list[Sample], extractor, condition: Condition = REFERENCE, seed: int = 0,
+                  batch_size: int = 8) -> pd.DataFrame:
+    """Statistiques par canal de layer2, layer3 et des descripteurs de patchs, sous une condition.
+
+    Même décalage par image que `score_images` : le résultat ne dépend ni de l'ordre ni des lots.
+    """
+    if not samples:
+        raise ValueError("Aucune image pour calculer les statistiques de canal")
+    stats = ChannelStats()
+    for batch in _batches(samples, batch_size):
+        images = torch.stack([
+            apply_shift(load_image(s.path), condition, image_seed(seed, condition, s.image_id))
+            for s in batch
+        ])
+        features = extractor(images)
+        for layer in ("layer2", "layer3"):
+            stats.update(layer, features[layer], channel_dim=1)
+        descriptors, _ = patch_embeddings(features)
+        stats.update("patch", descriptors, channel_dim=-1)
+    return stats.to_frame()
