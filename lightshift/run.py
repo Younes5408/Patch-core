@@ -16,13 +16,17 @@ from lightshift.data.shifts import conditions_for
 from lightshift.data.splits import make_split, reserve_size
 from lightshift.eval.metrics import au_pro, pixel_auroc
 from lightshift.features.extractor import Extractor
-from lightshift.pipeline import build_bank, score_images
+from lightshift.pipeline import build_bank, channel_stats, score_images
 
 METHOD = "vanilla"
 
 
-def run_category(config: RunConfig, category: str, extractor) -> tuple[pd.DataFrame, list[dict]]:
-    """Table de scores et métriques pixel d'une catégorie, pour toutes les conditions de la config."""
+def run_category(config: RunConfig, category: str,
+                 extractor) -> tuple[pd.DataFrame, list[dict], pd.DataFrame | None]:
+    """Scores, métriques pixel et, si demandé, statistiques de canal d'une catégorie.
+
+    Les statistiques de canal ne voient que la réserve de calibration, jamais le test.
+    """
     samples = index_category(config.data_root, category)
     by_id = {s.image_id: s for s in samples}
     n_train = sum(s.split == "train" for s in samples)
@@ -31,8 +35,11 @@ def run_category(config: RunConfig, category: str, extractor) -> tuple[pd.DataFr
     bank = build_bank([by_id[i] for i in split.bank_ids], extractor, config.coreset_fraction,
                       config.seed, config.batch_size)
     roles = {"calib": [by_id[i] for i in split.calib_ids], "test": [by_id[i] for i in split.test_ids]}
-    rows, pixel = [], []
+    rows, pixel, stats = [], [], []
     for condition in conditions_for(config.conditions):
+        if config.channel_stats:
+            frame = channel_stats(roles["calib"], extractor, condition, config.seed, config.batch_size)
+            stats.append(frame.assign(category=category, condition=condition.name)[journal.STATS_COLUMNS])
         for role, items in roles.items():
             scores, maps = score_images(items, bank, extractor, condition, config.seed, config.batch_size)
             rows += [
@@ -47,7 +54,8 @@ def run_category(config: RunConfig, category: str, extractor) -> tuple[pd.DataFr
                     "seed": config.seed, "pixel_auroc": pixel_auroc(maps, masks),
                     "au_pro": au_pro(maps, masks, fpr_limit=0.3), "bank_size": len(bank),
                 })
-    return pd.DataFrame(rows, columns=journal.SCORE_COLUMNS), pixel
+    scores = pd.DataFrame(rows, columns=journal.SCORE_COLUMNS)
+    return scores, pixel, (pd.concat(stats, ignore_index=True) if stats else None)
 
 
 def run(config: RunConfig, run_dir: Path | str | None = None, extractor=None) -> Path:
@@ -63,8 +71,8 @@ def run(config: RunConfig, run_dir: Path | str | None = None, extractor=None) ->
             print(f"[{category}] deja terminee, ignoree")
             continue
         print(f"[{category}] en cours...")
-        scores, pixel = run_category(config, category, extractor)
-        journal.write_category(run_dir, category, scores, pixel)
+        scores, pixel, stats = run_category(config, category, extractor)
+        journal.write_category(run_dir, category, scores, pixel, stats)
     journal.consolidate(run_dir)
     print(journal.summarize(run_dir).to_string(index=False, float_format=lambda v: f"{v:.2f}"))
     print(f"Run ecrit dans {run_dir}")

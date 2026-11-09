@@ -1,0 +1,12 @@
+# Pilote, phase A : sévérités de validation sur les 3 catégories de développement.
+# Statistiques de canal calculées sur la réserve de calibration uniquement.
+run_name: pilot_validation
+data_root: data/mvtec_ad
+categories: [bottle, carpet, capsule]
+seed: 0
+reserve: auto
+coreset_fraction: 0.1
+batch_size: 32
+conditions: validation
+output_dir: results
+channel_stats: true

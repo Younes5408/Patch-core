@@ -114,3 +114,30 @@ def test_command_line_overrides(toy_root, tmp_path, monkeypatch):
     run_dirs = list(out.iterdir())
     assert len(run_dirs) == 1 and run_dirs[0].name.startswith("cli_")
     assert (run_dirs[0] / "scores.parquet").is_file()
+
+
+def test_pilot_run_writes_channel_stats(toy_root, tmp_path, fake_extractor):
+    config = _config(toy_root, tmp_path, reserve=4, conditions="validation", channel_stats=True)
+    run_dir = run(config, extractor=fake_extractor)
+    stats = pd.read_parquet(run_dir / "channel_stats.parquet")
+    assert list(stats.columns) == journal.STATS_COLUMNS
+    assert stats["condition"].nunique() == 11 and set(stats["category"]) == {"toy"}
+    assert set(stats["representation"]) == {"layer2", "layer3", "patch"}
+    assert len(stats) == 11 * (3 + 3 + 1024)
+
+
+def test_channel_stats_only_see_the_calibration_reserve(toy_root, tmp_path, fake_extractor, monkeypatch):
+    import lightshift.run as run_module
+    seen = []
+    real = run_module.channel_stats
+
+    def spy(samples, *args, **kwargs):
+        seen.extend(s.image_id for s in samples)
+        return real(samples, *args, **kwargs)
+
+    monkeypatch.setattr(run_module, "channel_stats", spy)
+    config = _config(toy_root, tmp_path, reserve=4, conditions="reference", channel_stats=True)
+    run_dir = run(config, extractor=fake_extractor)
+    scores = pd.read_parquet(run_dir / "scores.parquet")
+    calib = set(scores.loc[scores["role"] == "calib", "image_id"])
+    assert seen and set(seen) == calib and len(calib) == 4

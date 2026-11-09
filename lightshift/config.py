@@ -20,6 +20,7 @@ class RunConfig:
     batch_size: int = 8
     conditions: str = "reference"
     output_dir: str = "results"
+    channel_stats: bool = False
 
     def __post_init__(self):
         if not self.run_name or not self.categories:
@@ -34,6 +35,8 @@ class RunConfig:
         if self.batch_size < 1:
             raise ValueError(f"batch_size doit valoir au moins 1 ; reçu {self.batch_size}")
         conditions_for(self.conditions)
+        if self.channel_stats and self.reserve == 0:
+            raise ValueError("channel_stats demande une réserve de calibration (reserve > 0 ou auto)")
 
     def to_dict(self) -> dict:
         return {**asdict(self), "categories": list(self.categories)}

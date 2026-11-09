@@ -48,3 +48,30 @@ def test_invalid_values_are_rejected(field, value):
     kwargs[field] = value
     with pytest.raises(ValueError):
         RunConfig(**kwargs)
+
+
+from pathlib import Path
+
+CONFIGS = Path(__file__).resolve().parents[1] / "configs"
+ALL_CATEGORIES = ("bottle", "cable", "capsule", "carpet", "grid", "hazelnut", "leather", "metal_nut",
+                  "pill", "screw", "tile", "toothbrush", "transistor", "wood", "zipper")
+
+
+def test_existing_configs_still_load():
+    for name in ("vanilla_bottle_local.yaml", "vanilla_repro.yaml"):
+        assert load_config(CONFIGS / name).channel_stats is False
+
+
+def test_pilot_configs():
+    validation, pilot = load_config(CONFIGS / "pilot_validation.yaml"), load_config(CONFIGS / "pilot.yaml")
+    assert validation.categories == ("bottle", "carpet", "capsule") and validation.conditions == "validation"
+    assert pilot.categories == ALL_CATEGORIES and pilot.conditions == "test"
+    for config, name in ((validation, "pilot_validation"), (pilot, "pilot")):
+        assert config.run_name == name and config.data_root == "data/mvtec_ad"
+        assert (config.seed, config.reserve, config.coreset_fraction, config.batch_size) == (0, "auto", 0.1, 32)
+        assert config.channel_stats is True
+
+
+def test_channel_stats_needs_a_reserve(tmp_path):
+    with pytest.raises(ValueError, match="réserve"):
+        load_config(_write(tmp_path, "run_name: a\ndata_root: d\ncategories: [x]\nchannel_stats: true\n"))
