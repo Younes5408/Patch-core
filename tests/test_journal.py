@@ -107,3 +107,44 @@ def test_invalid_scores_are_rejected(tmp_path):
 def test_consolidate_needs_a_finished_category(tmp_path):
     with pytest.raises(ValueError, match="Aucune catégorie"):
         journal.consolidate(tmp_path)
+
+
+def _stats(category="toy", **overrides):
+    frame = pd.DataFrame({
+        "category": category, "condition": ["reference", "reference"], "representation": "layer2",
+        "channel": [0, 1], "mean": [0.5, 0.2], "std": [0.1, 0.3],
+    })
+    for key, value in overrides.items():
+        frame[key] = value
+    return frame
+
+
+def test_channel_stats_are_written_and_consolidated(tmp_path):
+    journal.write_category(tmp_path, "a", _scores("a"), _pixel("a"), _stats("a"))
+    journal.write_category(tmp_path, "b", _scores("b"), _pixel("b"), _stats("b"))
+    journal.consolidate(tmp_path)
+    stats = pd.read_parquet(tmp_path / "channel_stats.parquet")
+    assert list(stats.columns) == journal.STATS_COLUMNS
+    assert sorted(stats["category"].unique()) == ["a", "b"] and len(stats) == 4
+
+
+def test_resume_does_not_duplicate_channel_stats(tmp_path):
+    journal.write_category(tmp_path, "a", _scores("a"), _pixel("a"), _stats("a"))
+    journal.write_category(tmp_path, "a", _scores("a"), _pixel("a"), _stats("a"))
+    journal.consolidate(tmp_path)
+    assert len(pd.read_parquet(tmp_path / "channel_stats.parquet")) == 2
+
+
+def test_run_without_stats_writes_no_stats_file(tmp_path):
+    journal.write_category(tmp_path, "a", _scores("a"), _pixel("a"), _stats("a"))
+    journal.write_category(tmp_path, "a", _scores("a"), _pixel("a"))
+    journal.consolidate(tmp_path)
+    assert not (tmp_path / "channel_stats.parquet").exists()
+
+
+def test_invalid_channel_stats_are_rejected(tmp_path):
+    with pytest.raises(ValueError):
+        journal.write_category(tmp_path, "a", _scores("a"), _pixel("a"),
+                               _stats("a").rename(columns={"std": "sigma"}))
+    with pytest.raises(ValueError):
+        journal.write_category(tmp_path, "a", _scores("a"), _pixel("a"), _stats("a", std=math.nan))

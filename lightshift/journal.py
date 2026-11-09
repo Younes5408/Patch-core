@@ -17,6 +17,7 @@ from lightshift.eval.metrics import average_precision, image_auroc
 
 SCORE_COLUMNS = ["category", "condition", "method", "seed", "image_id", "role", "label", "score"]
 KEYS = ["category", "condition", "method", "seed"]
+STATS_COLUMNS = ["category", "condition", "representation", "channel", "mean", "std"]
 _REPO = Path(__file__).resolve().parent.parent
 
 
@@ -88,16 +89,28 @@ def _null_if_nan(record: dict) -> dict:
 
 
 def write_category(run_dir: Path | str, category: str, scores: pd.DataFrame,
-                   pixel_metrics: list[dict]) -> None:
+                   pixel_metrics: list[dict], channel_stats: pd.DataFrame | None = None) -> None:
     """Écrit les sorties d'une catégorie. Le fichier JSON, écrit en dernier, la marque terminée."""
     if list(scores.columns) != SCORE_COLUMNS:
         raise ValueError(f"Colonnes attendues : {SCORE_COLUMNS}")
     if not np.isfinite(scores["score"].to_numpy(dtype=float)).all():
         raise ValueError(f"Scores non finis pour la catégorie {category}")
+    if channel_stats is not None:
+        if list(channel_stats.columns) != STATS_COLUMNS:
+            raise ValueError(f"Colonnes de statistiques attendues : {STATS_COLUMNS}")
+        if not np.isfinite(channel_stats[["mean", "std"]].to_numpy(dtype=float)).all():
+            raise ValueError(f"Statistiques de canal non finies pour la catégorie {category}")
     (Path(run_dir) / "parts").mkdir(parents=True, exist_ok=True)
     tmp = _part(run_dir, category, ".parquet.tmp")
     scores.to_parquet(tmp, index=False)
     os.replace(tmp, _part(run_dir, category, ".parquet"))
+    stats_path = _part(run_dir, category, ".stats.parquet")
+    if channel_stats is None:
+        stats_path.unlink(missing_ok=True)
+    else:
+        tmp = _part(run_dir, category, ".stats.parquet.tmp")
+        channel_stats.to_parquet(tmp, index=False)
+        os.replace(tmp, stats_path)
     tmp = _part(run_dir, category, ".json.tmp")
     tmp.write_text(json.dumps([_null_if_nan(m) for m in pixel_metrics], indent=2), encoding="utf-8")
     os.replace(tmp, _part(run_dir, category, ".json"))
@@ -114,6 +127,12 @@ def consolidate(run_dir: Path | str) -> None:
     scores.to_parquet(run_dir / "scores.parquet", index=False)
     pixel = [m for c in done for m in json.loads((parts / f"{c}.json").read_text(encoding="utf-8"))]
     (run_dir / "pixel_metrics.json").write_text(json.dumps(pixel, indent=2), encoding="utf-8")
+    stats = [parts / f"{c}.stats.parquet" for c in done if (parts / f"{c}.stats.parquet").exists()]
+    if stats:
+        pd.concat([pd.read_parquet(p) for p in stats], ignore_index=True).to_parquet(
+            run_dir / "channel_stats.parquet", index=False)
+    else:
+        (run_dir / "channel_stats.parquet").unlink(missing_ok=True)
 
 
 def summarize(run_dir: Path | str) -> pd.DataFrame:
