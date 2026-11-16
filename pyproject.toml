@@ -22,6 +22,8 @@ dependencies = [
 
 [dependency-groups]
 dev = ["pytest>=8"]
+# Notebook de présentation du pilote (en local uniquement) : uv sync --group analysis
+analysis = ["matplotlib>=3.8", "jupyter>=1.1"]
 
 # Poste de développement sous Windows avec Smart App Control : la DLL shm.dll de PyTorch 2.14.1
 # y est bloquée (erreur 4551). On fige donc, pour l'environnement uv local uniquement, les
