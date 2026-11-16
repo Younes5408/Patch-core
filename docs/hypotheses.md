@@ -18,3 +18,21 @@ réserve de calibration non décalée ; le seuil oracle est celui qui maximise l
 
 Règle de B3 retenue : le seuil est le k-ième plus petit des n scores de calibration, avec
 k = ⌈(n+1)(1−α)⌉ ; il n'est défini que si n ≥ 1/α − 1.
+
+## Précisions du 2026-11-09, avant toute mesure sous décalage
+
+Reprises mot pour mot de la section 4.3 de la spec du pilote
+([`docs/specs/2026-11-09-sp2-pilote-design.md`](specs/2026-11-09-sp2-pilote-design.md)). Le tableau
+ci-dessus n'est pas modifié.
+
+- **QR1** : pour chaque catégorie, ρ de Spearman entre la dérive de la représentation `patch` et l'AUROC image, sur les 15 conditions décalées. Prédiction tenue si la médiane des 15 ρ est ≤ −0,7. Une catégorie dont l'AUROC est identique sous les 15 conditions (ρ indéfini) est exclue de la médiane et signalée. `layer2` et `layer3` sont rapportées à titre secondaire.
+- **QR2**, à sévérité 2, sur les 75 couples (catégorie, famille) :
+  - chute d'AUROC = AUROC(référence) − AUROC(condition), médiane < 5 points ;
+  - chute de F1 au seuil source = F1(référence) − F1(condition), médiane > 20 points ;
+  - part récupérée par le seuil oracle = (meilleur F1(condition) − F1 source(condition)) / chute de F1 au seuil source, médiane ≥ 0,5, calculée seulement sur les couples où la chute de F1 dépasse 1 point.
+
+Critère de la phase A (section 3 de la même spec) : une dégradation nette apparaît si au moins une
+famille, à sa sévérité de validation la plus forte, fait chuter le F1 au seuil source de plus de
+10 points en médiane sur les 3 catégories de développement (`bottle`, `carpet`, `capsule`). Dans ce
+cas, on passe à la phase B sans rien changer ; sinon, l'auteur décide de durcir les décalages (en
+consignant les nouveaux paramètres ici, datés, avant la phase B) ou de mener l'étude de fiabilité.

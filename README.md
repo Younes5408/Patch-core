@@ -6,7 +6,7 @@ Le projet part de [PatchCore](https://arxiv.org/abs/2106.08265) (Roth et al., CV
 
 ## État d'avancement
 
-**Seule la base du projet existe aujourd'hui : PatchCore sans adaptation et son outillage d'évaluation.** Les méthodes proposées (B1, B2, B3) ne sont pas encore implémentées et aucune expérience sous décalage d'éclairage n'a été lancée.
+**La base du projet existe (PatchCore sans adaptation et son outillage d'évaluation), et le code de l'étude pilote est prêt.** Les méthodes proposées (B1, B2, B3) ne sont pas encore implémentées et aucune expérience sous décalage d'éclairage n'a encore été lancée sur les vraies données.
 
 | Élément | État |
 |---|---|
@@ -15,7 +15,8 @@ Le projet part de [PatchCore](https://arxiv.org/abs/2106.08265) (Roth et al., CV
 | Hypothèses consignées avant toute expérience | Fait ([`docs/hypotheses.md`](docs/hypotheses.md)) |
 | Run de bout en bout sur `bottle`, en local sur CPU | Fait (voir [Résultats](#résultats)) |
 | Reproduction sur `bottle`, `carpet` et `capsule` (GO/NO-GO 1) | **À lancer sur Kaggle** |
-| Étude pilote, B1, B2, B3, comparateurs, MVTec AD 2, rapport | Pas commencé |
+| Étude pilote (QR1, QR2) : seuil conforme, statistiques de canal, verdicts, notebooks | Code fait et testé ; **phase A à lancer sur Kaggle** (voir [Étude pilote](#étude-pilote)) |
+| B1, B2, B3, comparateurs, MVTec AD 2, rapport | Pas commencé |
 
 ## Le problème
 
@@ -173,6 +174,22 @@ Deux notebooks servent au GO/NO-GO 1. Dans les deux cas : accélérateur GPU, In
 
 Le GO/NO-GO 1 est validé si, sur les trois catégories, l'AUROC image et l'AUROC pixel sont à ± 1,0 point des [valeurs publiées](docs/reference_values.md) et des valeurs d'anomalib obtenues dans la même session. L'AU-PRO est comparé à titre indicatif.
 
+## Étude pilote
+
+Elle répond à QR1 (la dérive des statistiques du réseau prédit-elle la perte d'AUROC ?) et à QR2 (le seuil fixé sans décalage s'effondre-t-il alors que le classement tient ?). Règles de décision : [`docs/hypotheses.md`](docs/hypotheses.md), section du 2026-11-09.
+
+1. **Phase A** : `configs/pilot_validation.yaml`, 3 catégories, sévérités de validation. **Phase B** : `configs/pilot.yaml`, 15 catégories, conditions de test, seulement après le GO/NO-GO 1 et la phase A.
+2. Sur Kaggle, `notebooks/kaggle_pilot.ipynb` lance la config choisie (`CONFIG`) ; mêmes réglages que ci-dessus. Pour reprendre une session coupée, attacher la sortie précédente et renseigner `RESUME_FROM`. Le notebook produit `/kaggle/working/pilot-results.zip`.
+3. Décompresser ce zip dans `results/` : on obtient un dossier `results/pilot_validation_<date>/` (ou `pilot_<date>/`).
+4. En local :
+
+```bash
+uv sync --group analysis
+PILOT_RUN_DIR=results/pilot_validation_<date> uv run jupyter lab notebooks/pilote_qr1_qr2.ipynb
+```
+
+Le notebook de présentation lit seulement les tables du run (scores et statistiques de canal) : il recalcule les métriques avec leurs intervalles de confiance (bootstrap, 1000 tirages), trace les courbes par famille de décalage, compare seuil source et seuil oracle, vérifie l'absence de fuite entre réserve de calibration et test, puis affiche les verdicts. Les images d'exemple ne s'affichent que si MVTec AD est présent dans `data/mvtec_ad` (ou `PILOT_DATA_ROOT`).
+
 ## Tests
 
 ```bash
@@ -201,7 +218,7 @@ Chaque sous-projet a son propre cycle : spec, plan, implémentation. Détails da
 | Sous-projet | Contenu | Point de contrôle |
 |---|---|---|
 | **SP1 Socle** (en cours) | Dépôt, données, décalages, PatchCore vanilla, métriques, hypothèses | GO/NO-GO 1 : ± 1 point des valeurs publiées sur 3 catégories |
-| SP2 Pilote | QR1 et QR2 : dérive par couche, AUROC contre F1 au seuil source et au seuil oracle | Dégradation établie ; sinon durcir les décalages ou reformuler |
+| **SP2 Pilote** (code prêt, runs Kaggle à lancer) | QR1 et QR2 : dérive par couche, AUROC contre F1 au seuil source et au seuil oracle | Dégradation établie ; sinon durcir les décalages ou reformuler |
 | SP3 B2 et B3 | Variantes a, b, c ; tests de couverture sur données simulées | B2 et B3 fonctionnels et testés |
 | SP4 B1 | Comparaison à budget de banque égal | GO/NO-GO 2 : au moins une brique améliore la métrique cible ; sinon bascule vers l'étude diagnostique |
 | SP5 Expériences | Ablations, courbe en n, 3 graines, bootstrap, tests appariés | Tableaux avec intervalles de confiance |
