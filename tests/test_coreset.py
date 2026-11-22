@@ -26,14 +26,14 @@ def test_deterministic_and_seed_dependent():
 
 
 def test_indices_are_unique_and_in_range():
-    idx = greedy_coreset(_points(), 0.2, seed=0)
-    assert idx.dtype == torch.long and len(set(idx.tolist())) == len(idx)
-    assert 0 <= int(idx.min()) and int(idx.max()) < 600
+    ix = greedy_coreset(_points(), 0.2, seed=0)
+    assert ix.dtype == torch.long and len(set(ix.tolist())) == len(ix)
+    assert 0 <= int(ix.min()) and int(ix.max()) < 600
 
 
 def test_duplicate_descriptors_are_never_selected_twice():
-    idx = greedy_coreset(torch.ones(50, 8), 0.5, seed=0)
-    assert len(idx) == 25 and len(set(idx.tolist())) == 25
+    ix = greedy_coreset(torch.ones(50, 8), 0.5, seed=0)
+    assert len(ix) == 25 and len(set(ix.tolist())) == 25
 
 
 def test_isolated_point_is_selected():
@@ -43,13 +43,13 @@ def test_isolated_point_is_selected():
 
 def test_covers_better_than_random_sampling():
     x = _points(2000, 16)
-    greedy = greedy_coreset(x, 0.05, seed=0)
-    random = torch.randperm(2000, generator=torch.Generator().manual_seed(0))[: len(greedy)]
+    gr = greedy_coreset(x, 0.05, seed=0)
+    rn = torch.randperm(2000, generator=torch.Generator().manual_seed(0))[: len(gr)]
 
-    def radius(idx):
-        return float(torch.cdist(x, x[idx]).min(dim=1).values.max())
+    def rad(ix):
+        return float(torch.cdist(x, x[ix]).min(dim=1).values.max())
 
-    assert radius(greedy) < radius(random)
+    assert rad(gr) < rad(rn)
 
 
 @pytest.mark.parametrize("fraction", [0, -0.1, 1.5])

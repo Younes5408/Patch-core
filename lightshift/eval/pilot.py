@@ -18,119 +18,117 @@ def parse_condition(name: str) -> tuple[str, float]:
     """« color_temp_0.2 » donne (« color_temp », 0.2) ; la référence donne (« reference », 0.0)."""
     if name == "reference":
         return "reference", 0.0
-    family, param = name.rsplit("_", 1)
-    return family, float(param)
+    f, p = name.rsplit("_", 1)
+    return f, float(p)
 
 
 def severity(name: str) -> int:
     """0 pour la référence, sinon le rang (à partir de 1) du paramètre dans sa table de sévérités."""
-    family, param = parse_condition(name)
-    if family == "reference":
+    f, p = parse_condition(name)
+    if f == "reference":
         return 0
-    for table in (TEST_PARAMS, VALIDATION_PARAMS):
-        for rank, value in enumerate(table.get(family, ()), start=1):
-            if np.isclose(value, param):
-                return rank
+    for tb in (TEST_PARAMS, VALIDATION_PARAMS):
+        for rk, v in enumerate(tb.get(f, ()), start=1):
+            if np.isclose(v, p):
+                return rk
     raise ValueError(f"Condition inconnue : {name!r}")
 
 
 def bootstrap_ci(scores, labels, metric: Callable, n_boot: int = 1000, seed: int = 0,
                  level: float = 0.95) -> tuple[float, float]:
     """Intervalle par bootstrap percentile, tirage avec remise à l'intérieur de chaque classe."""
-    scores, labels = np.asarray(scores, dtype=float), np.asarray(labels)
-    rng = np.random.default_rng(seed)
-    groups = [np.flatnonzero(labels == value) for value in np.unique(labels)]
-    values = np.empty(n_boot)
+    s, y = np.asarray(scores, dtype=float), np.asarray(labels)
+    rg = np.random.default_rng(seed)
+    gs = [np.flatnonzero(y == v) for v in np.unique(y)]
+    vs = np.empty(n_boot)
     for b in range(n_boot):
-        idx = np.concatenate([rng.choice(g, size=g.size, replace=True) for g in groups])
-        values[b] = metric(scores[idx], labels[idx])
-    tail = 100 * (1 - level) / 2
-    low, high = np.nanpercentile(values, [tail, 100 - tail])
-    return float(low), float(high)
+        ix = np.concatenate([rg.choice(g, size=g.size, replace=True) for g in gs])
+        vs[b] = metric(s[ix], y[ix])
+    tl = 100 * (1 - level) / 2
+    lo, hi = np.nanpercentile(vs, [tl, 100 - tl])
+    return float(lo), float(hi)
 
 
 def condition_table(scores: pd.DataFrame, alpha: float = 0.1, n_boot: int = 1000,
                     seed: int = 0) -> pd.DataFrame:
     """Une ligne par (catégorie, condition) du test ; métriques en %, seuil source fixé sur la réserve."""
-    rows = []
-    for category, group in scores.groupby("category", sort=True):
-        calib = group[(group["role"] == "calib") & (group["condition"] == "reference")]["score"]
-        if calib.empty:
-            raise ValueError(f"Aucun score de calibration de référence pour la catégorie {category}")
-        threshold = conformal_threshold(calib.to_numpy(), alpha)
-        test = group[group["role"] == "test"]
-        for condition, part in test.groupby("condition", sort=False):
-            s, y = part["score"].to_numpy(dtype=float), part["label"].to_numpy()
-            family, param = parse_condition(condition)
-            auroc_low, auroc_high = bootstrap_ci(s, y, image_auroc, n_boot, seed)
-            f1_low, f1_high = bootstrap_ci(s, y, lambda a, b: f1_at(a, b, threshold), n_boot, seed)
-            rows.append({
-                "category": category, "condition": condition, "family": family, "param": param,
-                "severity": severity(condition), "auroc": 100 * image_auroc(s, y),
-                "auroc_low": 100 * auroc_low, "auroc_high": 100 * auroc_high,
-                "ap": 100 * average_precision(s, y), "threshold": threshold,
-                "f1_source": 100 * f1_at(s, y, threshold), "f1_low": 100 * f1_low,
-                "f1_high": 100 * f1_high, "fpr_source": 100 * fpr_at(s, y, threshold),
+    rw = []
+    for cat, gp in scores.groupby("category", sort=True):
+        cb = gp[(gp["role"] == "calib") & (gp["condition"] == "reference")]["score"]
+        if cb.empty:
+            raise ValueError(f"Aucun score de calibration de référence pour la catégorie {cat}")
+        th = conformal_threshold(cb.to_numpy(), alpha)
+        for cnd, pt in gp[gp["role"] == "test"].groupby("condition", sort=False):
+            s, y = pt["score"].to_numpy(dtype=float), pt["label"].to_numpy()
+            f, p = parse_condition(cnd)
+            alo, ahi = bootstrap_ci(s, y, image_auroc, n_boot, seed)
+            flo, fhi = bootstrap_ci(s, y, lambda a, b: f1_at(a, b, th), n_boot, seed)
+            rw.append({
+                "category": cat, "condition": cnd, "family": f, "param": p,
+                "severity": severity(cnd), "auroc": 100 * image_auroc(s, y),
+                "auroc_low": 100 * alo, "auroc_high": 100 * ahi,
+                "ap": 100 * average_precision(s, y), "threshold": th,
+                "f1_source": 100 * f1_at(s, y, th), "f1_low": 100 * flo,
+                "f1_high": 100 * fhi, "fpr_source": 100 * fpr_at(s, y, th),
                 "best_f1": 100 * best_f1(s, y)[0],
             })
-    return pd.DataFrame(rows, columns=TABLE_COLUMNS)
+    return pd.DataFrame(rw, columns=TABLE_COLUMNS)
 
 
 def drift_table(stats: pd.DataFrame, eps: float = 1e-6) -> pd.DataFrame:
     """Dérive = moyenne sur les canaux de |μ − μ_ref| / max(σ_ref, eps), par catégorie et représentation."""
-    keys = ["category", "representation", "channel"]
-    ref = stats[stats["condition"] == "reference"].set_index(keys)[["mean", "std"]]
-    merged = stats.join(ref, on=keys, rsuffix="_ref")
-    merged["gap"] = (merged["mean"] - merged["mean_ref"]).abs() / merged["std_ref"].clip(lower=eps)
-    out = merged.groupby(["category", "condition", "representation"], sort=False)["gap"].mean()
-    return out.rename("drift").reset_index()
+    ks = ["category", "representation", "channel"]
+    rf = stats[stats["condition"] == "reference"].set_index(ks)[["mean", "std"]]
+    mg = stats.join(rf, on=ks, rsuffix="_ref")
+    mg["gap"] = (mg["mean"] - mg["mean_ref"]).abs() / mg["std_ref"].clip(lower=eps)
+    o = mg.groupby(["category", "condition", "representation"], sort=False)["gap"].mean()
+    return o.rename("drift").reset_index()
 
 
 def qr1_verdict(table: pd.DataFrame, drift: pd.DataFrame, representation: str = "patch") -> dict:
     """ρ de Spearman dérive / AUROC par catégorie sur les conditions décalées ; tenue si médiane ≤ −0,7."""
     from scipy.stats import spearmanr
 
-    shifted = table[table["condition"] != "reference"]
-    d = drift[drift["representation"] == representation]
-    merged = shifted.merge(d, on=["category", "condition"])
-    rho, excluded = {}, []
-    for category, group in merged.groupby("category", sort=True):
-        if group["auroc"].nunique() < 2 or group["drift"].nunique() < 2:
-            excluded.append(category)
+    sh = table[table["condition"] != "reference"]
+    mg = sh.merge(drift[drift["representation"] == representation], on=["category", "condition"])
+    rho, ex = {}, []
+    for cat, gp in mg.groupby("category", sort=True):
+        if gp["auroc"].nunique() < 2 or gp["drift"].nunique() < 2:
+            ex.append(cat)
             continue
-        rho[category] = float(spearmanr(group["drift"], group["auroc"]).statistic)
-    median = float(np.median(list(rho.values()))) if rho else float("nan")
-    return {"rho": rho, "excluded": excluded, "median": median, "holds": bool(median <= -0.7)}
+        rho[cat] = float(spearmanr(gp["drift"], gp["auroc"]).statistic)
+    md = float(np.median(list(rho.values()))) if rho else float("nan")
+    return {"rho": rho, "excluded": ex, "median": md, "holds": bool(md <= -0.7)}
 
 
 def _drops(table: pd.DataFrame, rank: int) -> pd.DataFrame:
     """Chutes par (catégorie, famille) entre la référence et la sévérité donnée."""
-    ref = table[table["condition"] == "reference"].set_index("category")
-    shifted = table[(table["severity"] == rank) & (table["condition"] != "reference")].copy()
-    shifted["auroc_drop"] = shifted["category"].map(ref["auroc"]) - shifted["auroc"]
-    shifted["f1_drop"] = shifted["category"].map(ref["f1_source"]) - shifted["f1_source"]
-    return shifted
+    rf = table[table["condition"] == "reference"].set_index("category")
+    sh = table[(table["severity"] == rank) & (table["condition"] != "reference")].copy()
+    sh["auroc_drop"] = sh["category"].map(rf["auroc"]) - sh["auroc"]
+    sh["f1_drop"] = sh["category"].map(rf["f1_source"]) - sh["f1_source"]
+    return sh
 
 
 def qr2_verdict(table: pd.DataFrame) -> dict:
     """QR2 à sévérité 2 : médianes des chutes d'AUROC et de F1 au seuil source, et part récupérée."""
-    pairs = _drops(table, 2)
-    dropped = pairs[pairs["f1_drop"] > 1]
-    recovery = (dropped["best_f1"] - dropped["f1_source"]) / dropped["f1_drop"]
-    out = {
-        "n_pairs": len(pairs), "n_recovery": len(dropped),
-        "auroc_drop": float(pairs["auroc_drop"].median()), "f1_drop": float(pairs["f1_drop"].median()),
-        "recovery": float(recovery.median()) if len(dropped) else float("nan"),
+    pr = _drops(table, 2)
+    dp = pr[pr["f1_drop"] > 1]
+    rc = (dp["best_f1"] - dp["f1_source"]) / dp["f1_drop"]
+    o = {
+        "n_pairs": len(pr), "n_recovery": len(dp),
+        "auroc_drop": float(pr["auroc_drop"].median()), "f1_drop": float(pr["f1_drop"].median()),
+        "recovery": float(rc.median()) if len(dp) else float("nan"),
     }
-    out["holds_auroc"] = bool(out["auroc_drop"] < 5)
-    out["holds_f1"] = bool(out["f1_drop"] > 20)
-    out["holds_recovery"] = bool(out["recovery"] >= 0.5)
-    out["holds"] = out["holds_auroc"] and out["holds_f1"] and out["holds_recovery"]
-    return out
+    o["holds_auroc"] = bool(o["auroc_drop"] < 5)
+    o["holds_f1"] = bool(o["f1_drop"] > 20)
+    o["holds_recovery"] = bool(o["recovery"] >= 0.5)
+    o["holds"] = o["holds_auroc"] and o["holds_f1"] and o["holds_recovery"]
+    return o
 
 
 def phase_a_verdict(table: pd.DataFrame) -> dict:
     """Phase A : chute médiane de F1 au seuil source par famille, à la sévérité de validation 2."""
-    pairs = _drops(table, 2)
-    f1_drop = {family: float(group["f1_drop"].median()) for family, group in pairs.groupby("family", sort=False)}
-    return {"f1_drop": f1_drop, "degraded": any(v > 10 for v in f1_drop.values())}
+    pr = _drops(table, 2)
+    fd = {f: float(g["f1_drop"].median()) for f, g in pr.groupby("family", sort=False)}
+    return {"f1_drop": fd, "degraded": any(v > 10 for v in fd.values())}

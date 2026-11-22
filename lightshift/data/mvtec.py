@@ -27,28 +27,23 @@ def _images(folder: Path) -> list[Path]:
 
 def index_category(root: Path | str, category: str) -> list[Sample]:
     """Liste les images d'une catégorie : entraînement (normales) puis test, dans un ordre stable."""
-    base = Path(root) / category
-    train_dir = base / "train" / "good"
-    test_dir = base / "test"
-    if not train_dir.is_dir() or not test_dir.is_dir():
+    bs = Path(root) / category
+    trd = bs / "train" / "good"
+    ted = bs / "test"
+    if not trd.is_dir() or not ted.is_dir():
         raise FileNotFoundError(
-            f"Catégorie MVTec AD introuvable ou incomplète : {base} (attendu : train/good et test/<type>)"
+            f"Catégorie MVTec AD introuvable ou incomplète : {bs} (attendu : train/good et test/<type>)"
         )
-    samples = [
-        Sample(f"{category}/train/good/{p.stem}", p, "train", 0, "good", None)
-        for p in _images(train_dir)
-    ]
-    if not samples:
-        raise FileNotFoundError(f"Aucune image d'entraînement dans {train_dir}")
-    for defect_dir in sorted(d for d in test_dir.iterdir() if d.is_dir()):
-        defect = defect_dir.name
-        for p in _images(defect_dir):
-            mask = None
-            if defect != "good":
-                mask = base / "ground_truth" / defect / f"{p.stem}_mask.png"
-                if not mask.is_file():
-                    raise FileNotFoundError(f"Masque manquant pour {p} : {mask}")
-            samples.append(
-                Sample(f"{category}/test/{defect}/{p.stem}", p, "test", int(defect != "good"), defect, mask)
-            )
-    return samples
+    out = [Sample(f"{category}/train/good/{p.stem}", p, "train", 0, "good", None) for p in _images(trd)]
+    if not out:
+        raise FileNotFoundError(f"Aucune image d'entraînement dans {trd}")
+    for dd in sorted(d for d in ted.iterdir() if d.is_dir()):
+        dt = dd.name
+        for p in _images(dd):
+            mk = None
+            if dt != "good":
+                mk = bs / "ground_truth" / dt / f"{p.stem}_mask.png"
+                if not mk.is_file():
+                    raise FileNotFoundError(f"Masque manquant pour {p} : {mk}")
+            out.append(Sample(f"{category}/test/{dt}/{p.stem}", p, "test", int(dt != "good"), dt, mk))
+    return out

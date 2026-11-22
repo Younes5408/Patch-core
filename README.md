@@ -15,7 +15,8 @@ Le projet part de [PatchCore](https://arxiv.org/abs/2106.08265) (Roth et al., CV
 | Hypothèses consignées avant toute expérience | Fait ([`docs/hypotheses.md`](docs/hypotheses.md)) |
 | Run de bout en bout sur `bottle`, en local sur CPU | Fait (voir [Résultats](#résultats)) |
 | Reproduction sur `bottle`, `carpet` et `capsule` (GO/NO-GO 1) | **À lancer sur Kaggle** |
-| Étude pilote (QR1, QR2) : seuil conforme, statistiques de canal, verdicts, notebooks | Code fait et testé ; **phase A à lancer sur Kaggle** (voir [Étude pilote](#étude-pilote)) |
+| Étude pilote (QR1, QR2) : seuil conforme, statistiques de canal, verdicts, notebooks | Code fait et testé ; phase A faite sur Kaggle (2026-11-16) ; phase B à lancer (voir [Étude pilote](#étude-pilote)) |
+| SP2b (DINOv2 ViT-S/14) et B0 (monde gris + CLAHE) : `backbone`, `preprocess`, `lightshift/eval/compare.py` | Code fait et testé ; runs de validation faits (2026-11-22) : H-B tenue (DINOv2 retenu), H-B0 réfutée |
 | B0, B1, B2, B3, comparateurs, MVTec AD 2, rapport | Pas commencé |
 
 ## Le problème

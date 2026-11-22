@@ -17,17 +17,16 @@ def patch_embeddings(features: dict[str, torch.Tensor], dim: int = 1024,
     """
     if not features:
         raise ValueError("Aucune carte de caractéristiques")
-    maps = list(features.values())
-    batch, grid = maps[0].shape[0], tuple(maps[0].shape[-2:])
-    pooled = []
-    for fmap in maps:
-        b, c, h, w = fmap.shape
-        patches = F.unfold(fmap, kernel_size=patch_size, stride=1, padding=(patch_size - 1) // 2)
-        patches = patches.transpose(1, 2).reshape(b * h * w, 1, c * patch_size * patch_size)
-        layer = F.adaptive_avg_pool1d(patches, dim).reshape(b, h, w, dim).permute(0, 3, 1, 2)
-        if (h, w) != grid:
-            layer = F.interpolate(layer, size=grid, mode="bilinear", align_corners=False)
-        pooled.append(layer.permute(0, 2, 3, 1).reshape(batch * grid[0] * grid[1], dim))
-    stacked = torch.stack(pooled, dim=1).reshape(len(pooled[0]), 1, -1)
-    merged = F.adaptive_avg_pool1d(stacked, dim).reshape(batch, grid[0] * grid[1], dim)
-    return merged, grid
+    fm = list(features.values())
+    B, gd = fm[0].shape[0], tuple(fm[0].shape[-2:])
+    pl = []
+    for m in fm:
+        b, c, h, w = m.shape
+        u = F.unfold(m, kernel_size=patch_size, stride=1, padding=(patch_size - 1) // 2)
+        u = u.transpose(1, 2).reshape(b * h * w, 1, c * patch_size * patch_size)
+        ly = F.adaptive_avg_pool1d(u, dim).reshape(b, h, w, dim).permute(0, 3, 1, 2)
+        if (h, w) != gd:
+            ly = F.interpolate(ly, size=gd, mode="bilinear", align_corners=False)
+        pl.append(ly.permute(0, 2, 3, 1).reshape(B * gd[0] * gd[1], dim))
+    st = torch.stack(pl, dim=1).reshape(len(pl[0]), 1, -1)
+    return F.adaptive_avg_pool1d(st, dim).reshape(B, gd[0] * gd[1], dim), gd

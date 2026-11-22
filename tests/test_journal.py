@@ -11,35 +11,35 @@ CONFIG = {"run_name": "toy", "seed": 0, "categories": ["toy"]}
 
 
 def _scores(category="toy"):
-    frame = pd.DataFrame({
+    f = pd.DataFrame({
         "category": category, "condition": "reference", "method": "vanilla", "seed": 0,
         "image_id": [f"{category}/test/x/{i:03d}" for i in range(4)],
         "role": "test", "label": [0, 0, 1, 1], "score": [0.1, 0.4, 0.35, 0.8],
     })
-    return frame[SCORE_COLUMNS]
+    return f[SCORE_COLUMNS]
 
 
 def _pixel(category="toy", **overrides):
-    record = {"category": category, "condition": "reference", "method": "vanilla", "seed": 0,
-              "pixel_auroc": 0.9, "au_pro": 0.8, "bank_size": 10}
-    record.update(overrides)
-    return [record]
+    r = {"category": category, "condition": "reference", "method": "vanilla", "seed": 0,
+         "pixel_auroc": 0.9, "au_pro": 0.8, "bank_size": 10}
+    r.update(overrides)
+    return [r]
 
 
 def test_new_run_dir_is_created_under_output_dir(tmp_path):
-    run_dir = journal.new_run_dir(tmp_path / "results", "toy")
-    assert run_dir.is_dir() and run_dir.parent == tmp_path / "results"
-    assert run_dir.name.startswith("toy_")
+    rd = journal.new_run_dir(tmp_path / "results", "toy")
+    assert rd.is_dir() and rd.parent == tmp_path / "results"
+    assert rd.name.startswith("toy_")
 
 
 def test_open_run_writes_config_and_one_session_per_start(tmp_path):
     journal.open_run(tmp_path, CONFIG, "cpu")
     journal.open_run(tmp_path, CONFIG, "cpu")
-    meta = json.loads((tmp_path / "meta.json").read_text(encoding="utf-8"))
-    assert meta["seed"] == 0 and len(meta["sessions"]) == 2
-    session = meta["sessions"][0]
-    assert session["device"] == "cpu" and "torch" in session["versions"]
-    assert {"created_utc", "git_commit", "git_dirty", "platform"} <= set(session)
+    mt = json.loads((tmp_path / "meta.json").read_text(encoding="utf-8"))
+    assert mt["seed"] == 0 and len(mt["sessions"]) == 2
+    ss = mt["sessions"][0]
+    assert ss["device"] == "cpu" and "torch" in ss["versions"]
+    assert {"created_utc", "git_commit", "git_dirty", "platform"} <= set(ss)
     assert (tmp_path / "config.yaml").is_file()
 
 
@@ -63,17 +63,17 @@ def test_consolidate_and_summarize(tmp_path):
     journal.write_category(tmp_path, "toy", _scores(), _pixel())
     journal.write_category(tmp_path, "toy2", _scores("toy2"), _pixel("toy2", pixel_auroc=0.7))
     journal.consolidate(tmp_path)
-    scores = pd.read_parquet(tmp_path / "scores.parquet")
-    assert list(scores.columns) == SCORE_COLUMNS and len(scores) == 8
+    sc = pd.read_parquet(tmp_path / "scores.parquet")
+    assert list(sc.columns) == SCORE_COLUMNS and len(sc) == 8
     assert len(json.loads((tmp_path / "pixel_metrics.json").read_text(encoding="utf-8"))) == 2
-    summary = journal.summarize(tmp_path)
-    assert list(summary["category"]) == ["toy", "toy2"]
-    assert summary.loc[0, "image_auroc"] == pytest.approx(75.0)
-    assert summary.loc[0, "average_precision"] == pytest.approx(100 * 5 / 6)
-    assert summary.loc[0, "pixel_auroc"] == pytest.approx(90.0)
-    assert summary.loc[1, "pixel_auroc"] == pytest.approx(70.0)
-    assert summary.loc[0, "au_pro"] == pytest.approx(80.0)
-    assert summary.loc[0, "bank_size"] == 10
+    sm = journal.summarize(tmp_path)
+    assert list(sm["category"]) == ["toy", "toy2"]
+    assert sm.loc[0, "image_auroc"] == pytest.approx(75.0)
+    assert sm.loc[0, "average_precision"] == pytest.approx(100 * 5 / 6)
+    assert sm.loc[0, "pixel_auroc"] == pytest.approx(90.0)
+    assert sm.loc[1, "pixel_auroc"] == pytest.approx(70.0)
+    assert sm.loc[0, "au_pro"] == pytest.approx(80.0)
+    assert sm.loc[0, "bank_size"] == 10
 
 
 def test_undefined_pixel_metric_is_stored_as_null(tmp_path):
@@ -85,20 +85,19 @@ def test_undefined_pixel_metric_is_stored_as_null(tmp_path):
 
 def test_redoing_a_category_replaces_stale_scores(tmp_path):
     (tmp_path / "parts").mkdir()
-    stale = _scores()
-    stale["score"] = 9.0
-    stale.to_parquet(tmp_path / "parts" / "toy.parquet", index=False)
+    st = _scores()
+    st["score"] = 9.0
+    st.to_parquet(tmp_path / "parts" / "toy.parquet", index=False)
     journal.write_category(tmp_path, "toy", _scores(), _pixel())
-    written = pd.read_parquet(tmp_path / "parts" / "toy.parquet")
-    assert list(written["score"]) == [0.1, 0.4, 0.35, 0.8]
+    assert list(pd.read_parquet(tmp_path / "parts" / "toy.parquet")["score"]) == [0.1, 0.4, 0.35, 0.8]
 
 
 def test_invalid_scores_are_rejected(tmp_path):
-    for value in (float("inf"), float("nan")):
-        bad = _scores()
-        bad.loc[0, "score"] = value
+    for v in (float("inf"), float("nan")):
+        bd = _scores()
+        bd.loc[0, "score"] = v
         with pytest.raises(ValueError, match="non finis"):
-            journal.write_category(tmp_path, "toy", bad, _pixel())
+            journal.write_category(tmp_path, "toy", bd, _pixel())
     with pytest.raises(ValueError, match="Colonnes attendues"):
         journal.write_category(tmp_path, "toy", _scores().drop(columns="role"), _pixel())
     assert not journal.category_done(tmp_path, "toy")
@@ -110,22 +109,22 @@ def test_consolidate_needs_a_finished_category(tmp_path):
 
 
 def _stats(category="toy", **overrides):
-    frame = pd.DataFrame({
+    f = pd.DataFrame({
         "category": category, "condition": ["reference", "reference"], "representation": "layer2",
         "channel": [0, 1], "mean": [0.5, 0.2], "std": [0.1, 0.3],
     })
-    for key, value in overrides.items():
-        frame[key] = value
-    return frame
+    for k, v in overrides.items():
+        f[k] = v
+    return f
 
 
 def test_channel_stats_are_written_and_consolidated(tmp_path):
     journal.write_category(tmp_path, "a", _scores("a"), _pixel("a"), _stats("a"))
     journal.write_category(tmp_path, "b", _scores("b"), _pixel("b"), _stats("b"))
     journal.consolidate(tmp_path)
-    stats = pd.read_parquet(tmp_path / "channel_stats.parquet")
-    assert list(stats.columns) == journal.STATS_COLUMNS
-    assert sorted(stats["category"].unique()) == ["a", "b"] and len(stats) == 4
+    st = pd.read_parquet(tmp_path / "channel_stats.parquet")
+    assert list(st.columns) == journal.STATS_COLUMNS
+    assert sorted(st["category"].unique()) == ["a", "b"] and len(st) == 4
 
 
 def test_resume_does_not_duplicate_channel_stats(tmp_path):

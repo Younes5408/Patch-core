@@ -1,32 +1,39 @@
+from pathlib import Path
+
 import pytest
 
 from lightshift.config import RunConfig, load_config
 
+CONFIGS = Path(__file__).resolve().parents[1] / "configs"
+ALL_CATEGORIES = ("bottle", "cable", "capsule", "carpet", "grid", "hazelnut", "leather", "metal_nut",
+                  "pill", "screw", "tile", "toothbrush", "transistor", "wood", "zipper")
+
 
 def _write(tmp_path, text):
-    path = tmp_path / "config.yaml"
-    path.write_text(text, encoding="utf-8")
-    return path
+    p = tmp_path / "config.yaml"
+    p.write_text(text, encoding="utf-8")
+    return p
 
 
 def test_load_with_defaults(tmp_path):
-    config = load_config(_write(tmp_path, "run_name: a\ndata_root: data\ncategories: [bottle, carpet]\n"))
-    assert config == RunConfig("a", "data", ("bottle", "carpet"))
-    assert (config.seed, config.reserve, config.coreset_fraction, config.conditions) == (0, 0, 0.1, "reference")
+    cf = load_config(_write(tmp_path, "run_name: a\ndata_root: data\ncategories: [bottle, carpet]\n"))
+    assert cf == RunConfig("a", "data", ("bottle", "carpet"))
+    assert (cf.seed, cf.reserve, cf.coreset_fraction, cf.conditions) == (0, 0, 0.1, "reference")
+    assert (cf.backbone, cf.preprocess) == ("wrn50", "none")
 
 
 def test_single_category_as_string(tmp_path):
-    config = load_config(_write(tmp_path, "run_name: a\ndata_root: data\ncategories: bottle\n"))
-    assert config.categories == ("bottle",)
+    cf = load_config(_write(tmp_path, "run_name: a\ndata_root: data\ncategories: bottle\n"))
+    assert cf.categories == ("bottle",)
 
 
 def test_to_dict_round_trips_through_yaml(tmp_path):
     import yaml
 
-    config = RunConfig("a", "data", ("bottle",), reserve="auto", conditions="test")
-    path = _write(tmp_path, yaml.safe_dump(config.to_dict()))
-    assert load_config(path) == config
-    assert config.to_dict()["categories"] == ["bottle"]
+    cf = RunConfig("a", "data", ("bottle",), reserve="auto", conditions="test", backbone="dinov2_vits14",
+                   preprocess="grayworld_clahe")
+    assert load_config(_write(tmp_path, yaml.safe_dump(cf.to_dict()))) == cf
+    assert cf.to_dict()["categories"] == ["bottle"]
 
 
 def test_unknown_and_missing_keys_are_rejected(tmp_path):
@@ -42,34 +49,38 @@ def test_unknown_and_missing_keys_are_rejected(tmp_path):
     ("reserve", -1), ("reserve", "many"), ("reserve", True), ("reserve", 1.5),
     ("coreset_fraction", 0), ("coreset_fraction", 1.5),
     ("batch_size", 0), ("conditions", "train"), ("categories", ()), ("run_name", ""),
+    ("backbone", "resnet18"), ("preprocess", "clahe"),
 ])
 def test_invalid_values_are_rejected(field, value):
-    kwargs = dict(run_name="a", data_root="d", categories=("b",))
-    kwargs[field] = value
+    kw = dict(run_name="a", data_root="d", categories=("b",))
+    kw[field] = value
     with pytest.raises(ValueError):
-        RunConfig(**kwargs)
-
-
-from pathlib import Path
-
-CONFIGS = Path(__file__).resolve().parents[1] / "configs"
-ALL_CATEGORIES = ("bottle", "cable", "capsule", "carpet", "grid", "hazelnut", "leather", "metal_nut",
-                  "pill", "screw", "tile", "toothbrush", "transistor", "wood", "zipper")
+        RunConfig(**kw)
 
 
 def test_existing_configs_still_load():
-    for name in ("vanilla_bottle_local.yaml", "vanilla_repro.yaml"):
-        assert load_config(CONFIGS / name).channel_stats is False
+    for nm in ("vanilla_bottle_local.yaml", "vanilla_repro.yaml"):
+        assert load_config(CONFIGS / nm).channel_stats is False
 
 
 def test_pilot_configs():
-    validation, pilot = load_config(CONFIGS / "pilot_validation.yaml"), load_config(CONFIGS / "pilot.yaml")
-    assert validation.categories == ("bottle", "carpet", "capsule") and validation.conditions == "validation"
-    assert pilot.categories == ALL_CATEGORIES and pilot.conditions == "test"
-    for config, name in ((validation, "pilot_validation"), (pilot, "pilot")):
-        assert config.run_name == name and config.data_root == "data/mvtec_ad"
-        assert (config.seed, config.reserve, config.coreset_fraction, config.batch_size) == (0, "auto", 0.1, 32)
-        assert config.channel_stats is True
+    va, pl = load_config(CONFIGS / "pilot_validation.yaml"), load_config(CONFIGS / "pilot.yaml")
+    assert va.categories == ("bottle", "carpet", "capsule") and va.conditions == "validation"
+    assert pl.categories == ALL_CATEGORIES and pl.conditions == "test"
+    for cf, nm in ((va, "pilot_validation"), (pl, "pilot")):
+        assert cf.run_name == nm and cf.data_root == "data/mvtec_ad"
+        assert (cf.seed, cf.reserve, cf.coreset_fraction, cf.batch_size) == (0, "auto", 0.1, 32)
+        assert cf.channel_stats is True
+
+
+def test_sp2b_and_b0_configs_change_one_thing_only():
+    va = load_config(CONFIGS / "pilot_validation.yaml").to_dict()
+    for nm, key, val in (("sp2b_dinov2.yaml", "backbone", "dinov2_vits14"),
+                         ("b0_validation.yaml", "preprocess", "grayworld_clahe")):
+        cf = load_config(CONFIGS / nm).to_dict()
+        assert cf[key] == val
+        df = {k for k in cf if cf[k] != va[k]}
+        assert df == {"run_name", key}
 
 
 def test_channel_stats_needs_a_reserve(tmp_path):

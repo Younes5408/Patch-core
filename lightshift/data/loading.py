@@ -30,6 +30,6 @@ def load_mask(path: Path | str | None, resize: int = 256, crop: int = CROP) -> t
 
 def normalize(images: torch.Tensor) -> torch.Tensor:
     """Normalisation ImageNet d'un lot [B, 3, H, W] dans [0, 1]."""
-    mean = torch.tensor(IMAGENET_MEAN, dtype=images.dtype, device=images.device).view(1, 3, 1, 1)
-    std = torch.tensor(IMAGENET_STD, dtype=images.dtype, device=images.device).view(1, 3, 1, 1)
-    return (images - mean) / std
+    mu = torch.tensor(IMAGENET_MEAN, dtype=images.dtype, device=images.device).view(1, 3, 1, 1)
+    sd = torch.tensor(IMAGENET_STD, dtype=images.dtype, device=images.device).view(1, 3, 1, 1)
+    return (images - mu) / sd

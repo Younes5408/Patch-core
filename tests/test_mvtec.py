@@ -4,22 +4,20 @@ from lightshift.data.mvtec import index_category
 
 
 def test_counts_labels_and_masks(toy_root):
-    samples = index_category(toy_root, "toy")
-    train = [s for s in samples if s.split == "train"]
-    test = [s for s in samples if s.split == "test"]
-    assert len(train) == 12 and len(test) == 8
-    assert all(s.label == 0 and s.mask_path is None and s.defect_type == "good" for s in train)
-    assert sum(s.label for s in test) == 4
-    defects = [s for s in test if s.label == 1]
-    assert all(s.defect_type == "blob" and s.mask_path.is_file() for s in defects)
-    assert all(s.mask_path is None for s in test if s.label == 0)
+    sm = index_category(toy_root, "toy")
+    tr = [s for s in sm if s.split == "train"]
+    te = [s for s in sm if s.split == "test"]
+    assert len(tr) == 12 and len(te) == 8
+    assert all(s.label == 0 and s.mask_path is None and s.defect_type == "good" for s in tr)
+    assert sum(s.label for s in te) == 4
+    assert all(s.defect_type == "blob" and s.mask_path.is_file() for s in te if s.label == 1)
+    assert all(s.mask_path is None for s in te if s.label == 0)
 
 
 def test_image_ids_are_stable_and_unique(toy_root):
-    first = index_category(toy_root, "toy")
-    second = index_category(toy_root, "toy")
-    ids = [s.image_id for s in first]
-    assert ids == [s.image_id for s in second]
+    a, b = index_category(toy_root, "toy"), index_category(toy_root, "toy")
+    ids = [s.image_id for s in a]
+    assert ids == [s.image_id for s in b]
     assert len(set(ids)) == len(ids)
     assert "toy/train/good/000" in ids and "toy/test/blob/003" in ids
 
@@ -27,9 +25,9 @@ def test_image_ids_are_stable_and_unique(toy_root):
 def test_stray_files_are_ignored(toy_root):
     (toy_root / "toy" / "train" / "good" / "Thumbs.db").write_bytes(b"x")
     (toy_root / "toy" / "test" / ".DS_Store").write_bytes(b"x")
-    samples = index_category(toy_root, "toy")
-    assert sum(s.split == "train" for s in samples) == 12
-    assert sum(s.split == "test" for s in samples) == 8
+    sm = index_category(toy_root, "toy")
+    assert sum(s.split == "train" for s in sm) == 12
+    assert sum(s.split == "test" for s in sm) == 8
 
 
 def test_missing_mask_is_an_error(toy_root):
@@ -44,7 +42,7 @@ def test_missing_category_is_an_error(tmp_path):
 
 
 def test_empty_train_folder_is_an_error(toy_root):
-    for path in (toy_root / "toy" / "train" / "good").iterdir():
-        path.unlink()
+    for p in (toy_root / "toy" / "train" / "good").iterdir():
+        p.unlink()
     with pytest.raises(FileNotFoundError, match="Aucune image"):
         index_category(toy_root, "toy")

@@ -7,8 +7,8 @@ from lightshift.eval.thresholds import conformal_threshold
 
 
 def test_k_th_smallest_score():
-    scores = np.arange(1, 21, dtype=float)[::-1]
-    assert conformal_threshold(scores, 0.1) == 19.0
+    s = np.arange(1, 21, dtype=float)[::-1]
+    assert conformal_threshold(s, 0.1) == 19.0
     assert conformal_threshold(np.arange(1, 5.0), 0.2) == 4.0
 
 

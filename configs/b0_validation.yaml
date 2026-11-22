@@ -1,0 +1,13 @@
+# B0, règle H-B0 : balance des blancs « monde gris » puis CLAHE, sur WideResNet-50, mêmes images,
+# conditions et graine que la phase A (pilot_validation.yaml). Seul le prétraitement change.
+run_name: b0_validation
+data_root: data/mvtec_ad
+categories: [bottle, carpet, capsule]
+seed: 0
+reserve: auto
+coreset_fraction: 0.1
+batch_size: 32
+conditions: validation
+output_dir: results
+channel_stats: true
+preprocess: grayworld_clahe

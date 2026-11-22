@@ -14,17 +14,16 @@ class ChannelStats:
         self._sums: dict[str, list] = {}
 
     def update(self, representation: str, x: torch.Tensor, channel_dim: int) -> None:
-        values = x.detach().to("cpu", torch.float64).movedim(channel_dim, -1)
-        values = values.reshape(-1, values.shape[-1])
-        total, squares, count = self._sums.setdefault(representation, [0.0, 0.0, 0])
-        self._sums[representation] = [total + values.sum(0), squares + (values ** 2).sum(0),
-                                      count + values.shape[0]]
+        v = x.detach().to("cpu", torch.float64).movedim(channel_dim, -1)
+        v = v.reshape(-1, v.shape[-1])
+        s1, s2, n = self._sums.setdefault(representation, [0.0, 0.0, 0])
+        self._sums[representation] = [s1 + v.sum(0), s2 + (v ** 2).sum(0), n + v.shape[0]]
 
     def to_frame(self) -> pd.DataFrame:
-        rows = []
-        for representation, (total, squares, count) in self._sums.items():
-            mean = total / count
-            std = (squares / count - mean ** 2).clamp(min=0).sqrt()
-            rows += [{"representation": representation, "channel": c, "mean": float(m), "std": float(s)}
-                     for c, (m, s) in enumerate(zip(mean.tolist(), std.tolist()))]
-        return pd.DataFrame(rows, columns=STATS_FIELDS)
+        rw = []
+        for rp, (s1, s2, n) in self._sums.items():
+            mu = s1 / n
+            sd = (s2 / n - mu ** 2).clamp(min=0).sqrt()
+            rw += [{"representation": rp, "channel": c, "mean": float(m), "std": float(s)}
+                   for c, (m, s) in enumerate(zip(mu.tolist(), sd.tolist()))]
+        return pd.DataFrame(rw, columns=STATS_FIELDS)

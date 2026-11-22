@@ -81,3 +81,21 @@ plusieurs et garder la meilleure.
 - **Rapporté à titre secondaire, sans effet sur les prédictions** : AUROC de B0 sous éclairage de
   référence comparée à vanilla, AUROC par type de défaut (en particulier les défauts de couleur),
   FPR au seuil source.
+
+## Précisions d'implémentation du 2026-11-22, consignées avant lecture des résultats SP2b et B0
+
+Les runs `sp2b_dinov2` et `b0_validation` ont été lancés sur Kaggle le 2026-11-22 ; ces précisions
+sont écrites avant d'avoir vu leurs résultats et ne modifient pas les règles H-B et H-B0.
+
+- **DINOv2** : les tokens de patch de la dernière couche ([B, 1024, 384] pour une entrée 448 px)
+  sont remis en carte 32 × 32 et passent par exactement le même pipeline que WideResNet-50 :
+  agrégation locale 3 × 3, réduction à 1024 dimensions, coreset 10 %, distance euclidienne au plus
+  proche voisin. Seul le backbone change ; ni la distance cosinus ni le masquage d'AnomalyDINO ne
+  sont repris. L'image est redimensionnée à 512 px puis recadrée à 448 px (même champ que 224 / 256
+  pour WideResNet-50) ; les cartes d'anomalie sont rendues en 224 × 224, la taille des masques.
+- **B0** : le CLAHE est réécrit en torch selon l'algorithme 8 bits d'OpenCV (le dépôt ne dépend ni
+  d'OpenCV ni de scikit-image). Le notebook Kaggle de B0 le compare d'abord à
+  `cv2.createCLAHE(2.0, (8, 8))` et consigne l'écart dans `clahe_vs_opencv.json`.
+- **Référence** : WideResNet-50 sans prétraitement est le run de phase A déjà existant
+  (`results/pilot_validation_20261116-091629/`) ; il n'est pas relancé. Les deux nouveaux runs
+  portent sur les mêmes images, découpages, conditions et graine, ce que l'analyse vérifie.

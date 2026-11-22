@@ -16,12 +16,12 @@ NOTEBOOK = Path(__file__).resolve().parent.parent / "notebooks" / "pilote_qr1_qr
 @pytest.fixture(scope="module")
 def pilot_run(tmp_path_factory):
     """Un seul petit run de pilote (catégorie jouet, sévérités de validation) pour les deux tests."""
-    root = tmp_path_factory.mktemp("data")
-    make_toy_category(root)
-    config = RunConfig(run_name="pilot_validation", data_root=str(root), categories=("toy",), seed=0,
-                       reserve=4, coreset_fraction=0.1, batch_size=4, conditions="validation",
-                       output_dir=str(root / "results"), channel_stats=True)
-    return run(config, extractor=FakeExtractor()), root
+    rt = tmp_path_factory.mktemp("data")
+    make_toy_category(rt)
+    cf = RunConfig(run_name="pilot_validation", data_root=str(rt), categories=("toy",), seed=0,
+                   reserve=4, coreset_fraction=0.1, batch_size=4, conditions="validation",
+                   output_dir=str(rt / "results"), channel_stats=True)
+    return run(cf, extractor=FakeExtractor()), rt
 
 
 def _execute(run_dir, data_root, monkeypatch):
@@ -29,24 +29,22 @@ def _execute(run_dir, data_root, monkeypatch):
     monkeypatch.setenv("PILOT_DATA_ROOT", str(data_root))
     monkeypatch.setenv("PILOT_N_BOOT", "50")
     monkeypatch.setenv("MPLBACKEND", "Agg")
-    notebook = nbformat.read(NOTEBOOK, as_version=4)
-    client = nbclient.NotebookClient(notebook, timeout=600, kernel_name="python3",
-                                     resources={"metadata": {"path": str(NOTEBOOK.parent.parent)}})
-    client.execute()
+    nb = nbformat.read(NOTEBOOK, as_version=4)
+    nbclient.NotebookClient(nb, timeout=600, kernel_name="python3",
+                            resources={"metadata": {"path": str(NOTEBOOK.parent.parent)}}).execute()
     return "\n".join(
-        output.get("text", "") for cell in notebook.cells if cell.cell_type == "code"
-        for output in cell.get("outputs", []) if output.get("output_type") == "stream"
+        o.get("text", "") for c in nb.cells if c.cell_type == "code"
+        for o in c.get("outputs", []) if o.get("output_type") == "stream"
     )
 
 
 def test_presentation_runs_end_to_end_without_the_images(pilot_run, monkeypatch):
-    run_dir, root = pilot_run
-    printed = _execute(run_dir, root / "absent", monkeypatch)
-    assert "Images MVTec introuvables" in printed
-    assert "Phase A" in printed and "Aucune image commune" in printed
+    rd, rt = pilot_run
+    pr = _execute(rd, rt / "absent", monkeypatch)
+    assert "Images MVTec introuvables" in pr
+    assert "Phase A" in pr and "Aucune image commune" in pr
 
 
 def test_presentation_shows_examples_when_images_are_present(pilot_run, monkeypatch):
-    run_dir, root = pilot_run
-    printed = _execute(run_dir, root, monkeypatch)
-    assert "Images MVTec introuvables" not in printed
+    rd, rt = pilot_run
+    assert "Images MVTec introuvables" not in _execute(rd, rt, monkeypatch)

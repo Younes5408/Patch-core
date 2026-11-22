@@ -1,0 +1,13 @@
+# SP2b, règle H-B : DINOv2 ViT-S/14 (448 px) sur les mêmes images, conditions et graine que la
+# phase A de WideResNet-50 (pilot_validation.yaml). Seul le backbone change.
+run_name: sp2b_dinov2
+data_root: data/mvtec_ad
+categories: [bottle, carpet, capsule]
+seed: 0
+reserve: auto
+coreset_fraction: 0.1
+batch_size: 32
+conditions: validation
+output_dir: results
+channel_stats: true
+backbone: dinov2_vits14

@@ -13,9 +13,9 @@ def conformal_threshold(scores, alpha: float) -> float:
     """
     if not 0 < alpha < 1:
         raise ValueError(f"alpha doit être dans ]0, 1[ ; reçu {alpha}")
-    scores = np.sort(np.asarray(scores, dtype=float).ravel())
-    if not np.isfinite(scores).all():
+    s = np.sort(np.asarray(scores, dtype=float).ravel())
+    if not np.isfinite(s).all():
         raise ValueError("Scores de calibration non finis")
     # L'arrondi évite qu'une erreur flottante (21 × 0,9 = 18,900000000000002) ne donne k + 1.
-    k = math.ceil(round((scores.size + 1) * (1 - alpha), 9))
-    return math.inf if k > scores.size else float(scores[k - 1])
+    k = math.ceil(round((s.size + 1) * (1 - alpha), 9))
+    return math.inf if k > s.size else float(s[k - 1])

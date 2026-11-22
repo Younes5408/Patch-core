@@ -22,18 +22,18 @@ def reserve_size(n_train: int, cap: int = 50) -> int:
 
 def assert_disjoint(split: Split) -> None:
     """Lève ValueError si un identifiant apparaît deux fois ou dans deux groupes."""
-    groups = {"banque": split.bank_ids, "calibration": split.calib_ids, "test": split.test_ids}
-    for name, ids in groups.items():
+    gr = {"banque": split.bank_ids, "calibration": split.calib_ids, "test": split.test_ids}
+    for nm, ids in gr.items():
         if len(set(ids)) != len(ids):
-            raise ValueError(f"Fuite de données : identifiants dupliqués dans {name}")
-    names = list(groups)
-    for i, first in enumerate(names):
-        for second in names[i + 1:]:
-            common = set(groups[first]) & set(groups[second])
-            if common:
+            raise ValueError(f"Fuite de données : identifiants dupliqués dans {nm}")
+    ks = list(gr)
+    for i, a in enumerate(ks):
+        for b in ks[i + 1:]:
+            cm = set(gr[a]) & set(gr[b])
+            if cm:
                 raise ValueError(
-                    f"Fuite de données : {len(common)} image(s) partagée(s) entre {first} et {second}, "
-                    f"par exemple {sorted(common)[0]}"
+                    f"Fuite de données : {len(cm)} image(s) partagée(s) entre {a} et {b}, "
+                    f"par exemple {sorted(cm)[0]}"
                 )
 
 
@@ -41,13 +41,12 @@ def make_split(samples: list[Sample], reserve: int, seed: int) -> Split:
     """Tire `reserve` images normales d'entraînement pour la calibration ; le reste forme la banque."""
     if any(s.label != 0 for s in samples if s.split == "train"):
         raise ValueError("Le jeu d'entraînement contient des images anormales")
-    train = sorted(s.image_id for s in samples if s.split == "train")
-    test = sorted(s.image_id for s in samples if s.split == "test")
-    if not 0 <= reserve < len(train):
-        raise ValueError(f"Réserve invalide : {reserve} pour {len(train)} images d'entraînement")
-    perm = np.random.default_rng(seed).permutation(len(train))
-    calib = sorted(train[i] for i in perm[:reserve])
-    bank = sorted(train[i] for i in perm[reserve:])
-    split = Split(tuple(bank), tuple(calib), tuple(test))
-    assert_disjoint(split)
-    return split
+    tr = sorted(s.image_id for s in samples if s.split == "train")
+    te = sorted(s.image_id for s in samples if s.split == "test")
+    if not 0 <= reserve < len(tr):
+        raise ValueError(f"Réserve invalide : {reserve} pour {len(tr)} images d'entraînement")
+    pm = np.random.default_rng(seed).permutation(len(tr))
+    sp = Split(tuple(sorted(tr[i] for i in pm[reserve:])), tuple(sorted(tr[i] for i in pm[:reserve])),
+               tuple(te))
+    assert_disjoint(sp)
+    return sp

@@ -12,20 +12,20 @@ def _bank(m=400, d=64, seed=0):
 
 
 def test_bank_members_are_at_distance_zero():
-    bank = _bank()
-    assert MemoryBank(bank).patch_scores(bank[:50]).abs().max() < 1e-4
+    bk = _bank()
+    assert MemoryBank(bk).patch_scores(bk[:50]).abs().max() < 1e-4
 
 
 def test_matches_brute_force_nearest_neighbour():
-    bank, queries = _bank(), _bank(120, seed=1)
-    expected = torch.cdist(queries.double(), bank.double()).min(dim=1).values.float()
-    assert torch.allclose(MemoryBank(bank).patch_scores(queries), expected, atol=1e-4)
+    bk, q = _bank(), _bank(120, seed=1)
+    ex = torch.cdist(q.double(), bk.double()).min(dim=1).values.float()
+    assert torch.allclose(MemoryBank(bk).patch_scores(q), ex, atol=1e-4)
 
 
 def test_chunking_does_not_change_scores():
-    bank, queries = _bank(), _bank(120, seed=1)
-    memory = MemoryBank(bank)
-    assert torch.allclose(memory.patch_scores(queries, max_elems=400), memory.patch_scores(queries), atol=1e-5)
+    bk, q = _bank(), _bank(120, seed=1)
+    mb = MemoryBank(bk)
+    assert torch.allclose(mb.patch_scores(q, max_elems=400), mb.patch_scores(q), atol=1e-5)
 
 
 def test_length_and_validation():
@@ -37,29 +37,27 @@ def test_length_and_validation():
 
 
 def test_image_score_is_the_maximum_patch_score():
-    patch = torch.tensor([[0.1, 0.9, 0.3], [0.2, 0.2, 0.5]])
-    assert torch.equal(image_scores(patch), torch.tensor([0.9, 0.5]))
+    p = torch.tensor([[0.1, 0.9, 0.3], [0.2, 0.2, 0.5]])
+    assert torch.equal(image_scores(p), torch.tensor([0.9, 0.5]))
 
 
 def test_anomaly_map_shape_and_peak_location():
-    patch = torch.zeros(2, 16)
-    patch[0, 1 * 4 + 2] = 1.0
-    maps = anomaly_maps(patch, grid=(4, 4), out_size=224, sigma=4.0)
-    assert maps.shape == (2, 224, 224) and maps.dtype == np.float32
-    row, col = np.unravel_index(maps[0].argmax(), maps[0].shape)
-    assert abs(row - 84) <= 2 and abs(col - 140) <= 2
-    assert maps[0].min() >= 0 and np.all(maps[1] == 0)
+    p = torch.zeros(2, 16)
+    p[0, 1 * 4 + 2] = 1.0
+    mp = anomaly_maps(p, grid=(4, 4), out_size=224, sigma=4.0)
+    assert mp.shape == (2, 224, 224) and mp.dtype == np.float32
+    r, c = np.unravel_index(mp[0].argmax(), mp[0].shape)
+    assert abs(r - 84) <= 2 and abs(c - 140) <= 2
+    assert mp[0].min() >= 0 and np.all(mp[1] == 0)
 
 
 def test_anomaly_map_is_bilinear_upsampling_then_gaussian_sigma_4():
-    patch = torch.rand(2, 16, generator=torch.Generator().manual_seed(0))
-    upsampled = F.interpolate(patch.reshape(2, 1, 4, 4), size=(64, 64), mode="bilinear", align_corners=False)
-    upsampled = upsampled[:, 0].numpy()
-    expected = np.stack([ndimage.gaussian_filter(m, sigma=4.0) for m in upsampled])
-    assert np.allclose(anomaly_maps(patch, grid=(4, 4), out_size=64), expected, atol=1e-6)
-    assert not np.allclose(expected, upsampled, atol=1e-3)
+    p = torch.rand(2, 16, generator=torch.Generator().manual_seed(0))
+    up = F.interpolate(p.reshape(2, 1, 4, 4), size=(64, 64), mode="bilinear", align_corners=False)[:, 0].numpy()
+    ex = np.stack([ndimage.gaussian_filter(m, sigma=4.0) for m in up])
+    assert np.allclose(anomaly_maps(p, grid=(4, 4), out_size=64), ex, atol=1e-6)
+    assert not np.allclose(ex, up, atol=1e-3)
 
 
 def test_constant_scores_give_a_constant_map():
-    maps = anomaly_maps(torch.full((1, 16), 2.5), grid=(4, 4), out_size=64)
-    assert np.allclose(maps, 2.5, atol=1e-5)
+    assert np.allclose(anomaly_maps(torch.full((1, 16), 2.5), grid=(4, 4), out_size=64), 2.5, atol=1e-5)

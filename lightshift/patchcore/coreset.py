@@ -21,23 +21,22 @@ def greedy_coreset(features: torch.Tensor, fraction: float, seed: int,
         raise ValueError(f"Fraction de coreset hors de ]0, 1] : {fraction}")
     if fraction == 1:
         return torch.arange(n)
-    n_select = max(1, int(n * fraction))
-    gen = torch.Generator().manual_seed(seed)
+    k = max(1, int(n * fraction))
+    g = torch.Generator().manual_seed(seed)
     z = features
     if d > proj_dim:
-        proj = torch.randn(d, proj_dim, generator=gen) / math.sqrt(proj_dim)
-        z = features @ proj.to(features)
-    squared = (z * z).sum(dim=1)
+        z = features @ (torch.randn(d, proj_dim, generator=g) / math.sqrt(proj_dim)).to(features)
+    sq = (z * z).sum(dim=1)
 
-    def distance_to(index: int) -> torch.Tensor:
-        return (squared + squared[index] - 2 * (z @ z[index])).clamp_min(0).sqrt()
+    def dst(j: int) -> torch.Tensor:
+        return (sq + sq[j] - 2 * (z @ z[j])).clamp_min(0).sqrt()
 
-    start = torch.randperm(n, generator=gen)[: min(n_start, n)].to(z.device)
-    min_dist = torch.cdist(z, z[start]).mean(dim=1)
-    selected = torch.empty(n_select, dtype=torch.long)
-    for i in tqdm(range(n_select), desc="coreset", leave=False, disable=n_select < 5000):
-        index = int(torch.argmax(min_dist))
-        selected[i] = index
-        min_dist = torch.minimum(min_dist, distance_to(index))
-        min_dist[index] = -1.0  # un descripteur retenu ne peut plus l'être, même parmi des doublons
-    return selected
+    st = torch.randperm(n, generator=g)[: min(n_start, n)].to(z.device)
+    md = torch.cdist(z, z[st]).mean(dim=1)
+    sel = torch.empty(k, dtype=torch.long)
+    for i in tqdm(range(k), desc="coreset", leave=False, disable=k < 5000):
+        j = int(torch.argmax(md))
+        sel[i] = j
+        md = torch.minimum(md, dst(j))
+        md[j] = -1.0  # un descripteur retenu ne peut plus l'être, même parmi des doublons
+    return sel

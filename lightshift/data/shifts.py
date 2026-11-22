@@ -41,46 +41,46 @@ def conditions_for(name: str) -> list[Condition]:
     """« reference » : la référence seule ; « test » et « validation » : référence puis conditions décalées."""
     if name == "reference":
         return [REFERENCE]
-    table = {"test": TEST_PARAMS, "validation": VALIDATION_PARAMS}.get(name)
-    if table is None:
+    tb = {"test": TEST_PARAMS, "validation": VALIDATION_PARAMS}.get(name)
+    if tb is None:
         raise ValueError(f"Jeu de conditions inconnu : {name!r}")
-    return [REFERENCE] + [Condition(family, p) for family, params in table.items() for p in params]
+    return [REFERENCE] + [Condition(f, p) for f, ps in tb.items() for p in ps]
 
 
 def image_seed(global_seed: int, condition: Condition, image_id: str) -> int:
     """Graine propre à une image, stable d'un processus à l'autre (contrairement à hash())."""
-    key = f"{global_seed}|{condition.family}|{condition.param!r}|{image_id}".encode()
-    return int.from_bytes(hashlib.sha256(key).digest()[:8], "big") >> 1
+    k = f"{global_seed}|{condition.family}|{condition.param!r}|{image_id}".encode()
+    return int.from_bytes(hashlib.sha256(k).digest()[:8], "big") >> 1
 
 
 def _ramp(height: int, width: int, seed: int) -> torch.Tensor:
     """Rampe linéaire dans [0, 1] le long d'une direction tirée de la graine."""
-    theta = torch.rand(1, generator=torch.Generator().manual_seed(seed)).item() * 2 * math.pi
+    th = torch.rand(1, generator=torch.Generator().manual_seed(seed)).item() * 2 * math.pi
     ys = torch.linspace(-1, 1, height).view(-1, 1)
     xs = torch.linspace(-1, 1, width).view(1, -1)
-    proj = xs * math.cos(theta) + ys * math.sin(theta)
-    return (proj - proj.min()) / (proj.max() - proj.min())
+    pj = xs * math.cos(th) + ys * math.sin(th)
+    return (pj - pj.min()) / (pj.max() - pj.min())
 
 
 def apply_shift(image: torch.Tensor, condition: Condition, seed: int = 0) -> torch.Tensor:
     """Applique un décalage à une image RVB en flottants [3, H, W] dans [0, 1] ; résultat borné à [0, 1]."""
     if image.ndim != 3 or image.shape[0] != 3 or not image.is_floating_point():
         raise ValueError(f"Image attendue : flottants [3, H, W], reçu {tuple(image.shape)} {image.dtype}")
-    family, p = condition.family, condition.param
-    if family == "reference":
-        out = image.clone()
-    elif family == "gamma":
-        out = image.clamp(0, 1) ** p
-    elif family == "brightness":
-        out = image * p
-    elif family == "contrast":
-        mean = image.mean()
-        out = mean + p * (image - mean)
-    elif family == "color_temp":
-        gains = torch.tensor([1 + p, 1.0, 1 - p], dtype=image.dtype, device=image.device)
-        out = image * gains.view(3, 1, 1)
-    elif family == "shading":
-        out = image * (1 - p * _ramp(image.shape[1], image.shape[2], seed).to(image))
+    f, p = condition.family, condition.param
+    if f == "reference":
+        o = image.clone()
+    elif f == "gamma":
+        o = image.clamp(0, 1) ** p
+    elif f == "brightness":
+        o = image * p
+    elif f == "contrast":
+        mu = image.mean()
+        o = mu + p * (image - mu)
+    elif f == "color_temp":
+        g = torch.tensor([1 + p, 1.0, 1 - p], dtype=image.dtype, device=image.device)
+        o = image * g.view(3, 1, 1)
+    elif f == "shading":
+        o = image * (1 - p * _ramp(image.shape[1], image.shape[2], seed).to(image))
     else:
-        raise ValueError(f"Famille de décalage inconnue : {family!r}")
-    return out.clamp(0, 1)
+        raise ValueError(f"Famille de décalage inconnue : {f!r}")
+    return o.clamp(0, 1)

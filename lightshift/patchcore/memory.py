@@ -23,13 +23,13 @@ class MemoryBank:
         La recherche se fait par blocs pour borner la mémoire ; la distance au voisin trouvé est
         ensuite recalculée directement, ce qui évite l'erreur d'annulation du produit matriciel.
         """
-        step = max(1, max_elems // len(self.bank))
-        out = []
-        for i in range(0, len(queries), step):
-            q = queries[i:i + step].to(self.bank)
-            nearest = torch.cdist(q, self.bank).argmin(dim=1)
-            out.append((q - self.bank[nearest]).norm(dim=1))
-        return torch.cat(out)
+        stp = max(1, max_elems // len(self.bank))
+        o = []
+        for i in range(0, len(queries), stp):
+            q = queries[i:i + stp].to(self.bank)
+            nn_ = torch.cdist(q, self.bank).argmin(dim=1)
+            o.append((q - self.bank[nn_]).norm(dim=1))
+        return torch.cat(o)
 
 
 def image_scores(patch_scores: torch.Tensor) -> torch.Tensor:
@@ -40,7 +40,6 @@ def image_scores(patch_scores: torch.Tensor) -> torch.Tensor:
 def anomaly_maps(patch_scores: torch.Tensor, grid: tuple[int, int], out_size: int = 224,
                  sigma: float = 4.0) -> np.ndarray:
     """[B, N] -> cartes [B, out_size, out_size] : suréchantillonnage bilinéaire puis lissage gaussien."""
-    maps = patch_scores.reshape(patch_scores.shape[0], 1, *grid).float()
-    maps = F.interpolate(maps, size=(out_size, out_size), mode="bilinear", align_corners=False)
-    maps = maps[:, 0].cpu().numpy()
-    return np.stack([ndimage.gaussian_filter(m, sigma=sigma) for m in maps])
+    m = patch_scores.reshape(patch_scores.shape[0], 1, *grid).float()
+    m = F.interpolate(m, size=(out_size, out_size), mode="bilinear", align_corners=False)[:, 0].cpu().numpy()
+    return np.stack([ndimage.gaussian_filter(x, sigma=sigma) for x in m])
