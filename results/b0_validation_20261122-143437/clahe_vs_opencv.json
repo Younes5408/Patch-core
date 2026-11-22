@@ -1,0 +1,127 @@
+[
+ {
+  "source": "aleatoire_0",
+  "max_diff": 1,
+  "part_diff": 0.0008569834183673469
+ },
+ {
+  "source": "aleatoire_1",
+  "max_diff": 1,
+  "part_diff": 0.001136001275510204
+ },
+ {
+  "source": "aleatoire_2",
+  "max_diff": 1,
+  "part_diff": 0.0006576849489795918
+ },
+ {
+  "source": "aleatoire_3",
+  "max_diff": 1,
+  "part_diff": 0.0007374043367346938
+ },
+ {
+  "source": "aleatoire_4",
+  "max_diff": 1,
+  "part_diff": 0.0007174744897959184
+ },
+ {
+  "source": "aleatoire_5",
+  "max_diff": 1,
+  "part_diff": 0.000896843112244898
+ },
+ {
+  "source": "aleatoire_6",
+  "max_diff": 1,
+  "part_diff": 0.0007971938775510204
+ },
+ {
+  "source": "aleatoire_7",
+  "max_diff": 1,
+  "part_diff": 0.0006178252551020409
+ },
+ {
+  "source": "aleatoire_8",
+  "max_diff": 1,
+  "part_diff": 0.0007174744897959184
+ },
+ {
+  "source": "aleatoire_9",
+  "max_diff": 1,
+  "part_diff": 0.0006776147959183673
+ },
+ {
+  "source": "bottle",
+  "max_diff": 1,
+  "part_diff": 0.0034478635204081634
+ },
+ {
+  "source": "cable",
+  "max_diff": 1,
+  "part_diff": 0.007174744897959184
+ },
+ {
+  "source": "capsule",
+  "max_diff": 1,
+  "part_diff": 0.004145408163265306
+ },
+ {
+  "source": "carpet",
+  "max_diff": 1,
+  "part_diff": 0.001175860969387755
+ },
+ {
+  "source": "grid",
+  "max_diff": 1,
+  "part_diff": 0.0008370535714285714
+ },
+ {
+  "source": "hazelnut",
+  "max_diff": 1,
+  "part_diff": 0.00332828443877551
+ },
+ {
+  "source": "leather",
+  "max_diff": 1,
+  "part_diff": 0.0007971938775510204
+ },
+ {
+  "source": "metal_nut",
+  "max_diff": 1,
+  "part_diff": 0.005181760204081632
+ },
+ {
+  "source": "pill",
+  "max_diff": 1,
+  "part_diff": 0.0021723533163265306
+ },
+ {
+  "source": "screw",
+  "max_diff": 1,
+  "part_diff": 0.002590880102040816
+ },
+ {
+  "source": "tile",
+  "max_diff": 1,
+  "part_diff": 0.0024314413265306123
+ },
+ {
+  "source": "toothbrush",
+  "max_diff": 1,
+  "part_diff": 0.0042849170918367345
+ },
+ {
+  "source": "transistor",
+  "max_diff": 1,
+  "part_diff": 0.004424426020408163
+ },
+ {
+  "source": "wood",
+  "max_diff": 1,
+  "part_diff": 0.001634247448979592
+ },
+ {
+  "source": "zipper",
+  "max_diff": 1,
+  "part_diff": 0.0027503188775510204
+ }
+]

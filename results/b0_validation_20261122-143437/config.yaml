@@ -1,0 +1,38 @@
+run_name: b0_validation
+data_root: /kaggle/input/datasets/ipythonx/mvtec-ad
+categories:
+- bottle
+- carpet
+- capsule
+seed: 0
+reserve: auto
+coreset_fraction: 0.1
+batch_size: 32
+conditions: validation
+output_dir: /kaggle/working/results
+channel_stats: true
+backbone: wrn50
+preprocess: grayworld_clahe
+resolved_conditions:
+- - reference
+  - 0.0
+- - gamma
+  - 1.25
+- - gamma
+  - 2.5
+- - brightness
+  - 1.35
+- - brightness
+  - 1.75
+- - contrast
+  - 0.6
+- - contrast
+  - 0.4
+- - color_temp
+  - 0.15
+- - color_temp
+  - 0.25
+- - shading
+  - 0.4
+- - shading
+  - 0.6

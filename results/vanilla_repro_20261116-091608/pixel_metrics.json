@@ -1,0 +1,29 @@
+[
+  {
+    "category": "bottle",
+    "condition": "reference",
+    "method": "vanilla",
+    "seed": 0,
+    "pixel_auroc": 0.9865150313483801,
+    "au_pro": 0.9493458455380764,
+    "bank_size": 16385
+  },
+  {
+    "category": "capsule",
+    "condition": "reference",
+    "method": "vanilla",
+    "seed": 0,
+    "pixel_auroc": 0.9885873010335018,
+    "au_pro": 0.9502383819371535,
+    "bank_size": 17169
+  },
+  {
+    "category": "carpet",
+    "condition": "reference",
+    "method": "vanilla",
+    "seed": 0,
+    "pixel_auroc": 0.9899417491129436,
+    "au_pro": 0.9503061529560027,
+    "bank_size": 21952
+  }
+]

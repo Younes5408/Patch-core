@@ -1,0 +1,16 @@
+run_name: vanilla_repro
+data_root: /kaggle/input/datasets/ipythonx/mvtec-ad
+categories:
+- bottle
+- carpet
+- capsule
+seed: 0
+reserve: 0
+coreset_fraction: 0.1
+batch_size: 32
+conditions: reference
+output_dir: /kaggle/working/results
+channel_stats: false
+resolved_conditions:
+- - reference
+  - 0.0

@@ -1,0 +1,60 @@
+{
+  "hb": {
+    "median_drop_ref": 1.819239996388923,
+    "median_drop_cand": 0.07936507936507553,
+    "reduction": 0.9563745962475483,
+    "ref_auroc_ref": 98.63563402889245,
+    "ref_auroc_cand": 99.83948635634029,
+    "ref_auroc_gap": 1.2038523274478337,
+    "n_pairs": 30,
+    "holds_hb": true,
+    "holds_guard": true,
+    "retained": true
+  },
+  "hb0": {
+    "recovery_global": 0.37091503267974046,
+    "n_global": 14,
+    "recovery_shading": -0.38878504672897396,
+    "n_shading": 4,
+    "ref_auroc_vanilla": 98.63563402889245,
+    "ref_auroc_b0": 98.4443558037495,
+    "holds_global": false,
+    "holds_shading": true,
+    "holds": false
+  },
+  "qr1": {
+    "wrn": {
+      "median": -0.7939393939393938,
+      "rho": {
+        "bottle": -0.21849239743965407,
+        "capsule": -0.7939393939393938,
+        "carpet": -0.9030303030303028
+      },
+      "holds": true
+    },
+    "dino": {
+      "median": -0.41612518928823944,
+      "rho": {
+        "bottle": -0.41612518928823944,
+        "capsule": -0.9151515151515152,
+        "carpet": -0.39601747035937296
+      },
+      "holds": false
+    },
+    "b0": {
+      "median": -0.8066439653301318,
+      "rho": {
+        "bottle": -0.8066439653301318,
+        "capsule": -0.8787878787878788,
+        "carpet": -0.22424242424242422
+      },
+      "holds": true
+    }
+  },
+  "fpr_median_shifted": {
+    "wrn": 100.0,
+    "dino": 25.0,
+    "b0": 89.90683229813665
+  },
+  "clahe_max_diff": 1
+}
