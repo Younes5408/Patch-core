@@ -28,6 +28,7 @@ Un résultat négatif (B2 + B3 insuffisants) reste un succès si les points 1, 2
 | Calcul | Développement et tests en local sur CPU ; extraction et expériences sur GPU Kaggle ou Colab | Machine locale sans GPU, i7-6600U double cœur, 16 Go de RAM, 26 Go de disque libre |
 | Base de code | PatchCore réécrit ; anomalib sert d'oracle et fournit EfficientAD | B2 s'insère entre extraction et kNN ; maîtrise du code pour la soutenance |
 | Backbone | WideResNet-50, layer2 + layer3 | Configuration de l'article, nécessaire au GO/NO-GO 1 |
+| Backbone alternatif (ajout du 2026-11-16) | DINOv2 ViT-S/14 à 448 px, comparé à WideResNet-50 dans SP2b ; règle de décision consignée dans `docs/hypotheses.md` | Entraînement auto-supervisé avec fortes augmentations de couleur : dérive attendue plus faible sous changement d'éclairage. Littérature : plus faible que WRN-50 en PatchCore à 224 px (environ −3 points d'AUROC image), compétitif à haute résolution (AnomalyDINO, WACV 2025) ; aucune comparaison publiée sous décalage d'éclairage |
 | Modèle de comparaison | EfficientAD (via anomalib), sur le sous-ensemble d'ablation, une graine | Choix de l'auteur ; entraînement long, donc périmètre réduit |
 | Méthode d'adaptation de la littérature | Adaptation des statistiques BatchNorm au test (Schneider et al., 2020), avec les chiffres publiés de RoDA (arXiv 2503.14910) cités à titre indicatif ; SPARC (arXiv 2608.18585) à évaluer comme alternative avant SP6 | Aucun dépôt public trouvé pour RoDA (recherches du 2026-10-07 et du 2026-10-08) |
 | Dépôt Git | Initialisé dans le sous-projet 1 ; aucun commit ni push sans demande explicite ; aucune attribution à une IA | Règles de l'auteur |
@@ -39,6 +40,7 @@ Un résultat négatif (B2 + B3 insuffisants) reste un succès si les points 1, 2
 - PatchCore vanilla, générateur de décalages photométriques, métriques image et pixel.
 - Étude diagnostique QR1/QR2.
 - B2 (variantes a, b, c), B3, B1 à budget de coreset égal.
+- B0 (ajout du 2026-11-22) : prétraitement photométrique par image, sans image cible, comme témoin simple des briques au niveau des caractéristiques.
 - Ablations obligatoires du sujet, courbe en n, 3 graines, intervalles de confiance par bootstrap, tests appariés.
 - EfficientAD et une méthode d'adaptation de la littérature.
 - MVTec AD 2 avec soumission au serveur.
@@ -60,7 +62,8 @@ Chaque sous-projet suit son propre cycle spec → plan → implémentation. Ce d
 |---|---|---|
 | 1 | SP1 Socle : dépôt, environnement, données, décalages, PatchCore vanilla, métriques, hypothèses consignées, lecture des règles du serveur MVTec AD 2 | GO/NO-GO 1 : vanilla à ± 1 point des valeurs publiées sur 3 catégories |
 | 2 | SP2 Pilote QR1/QR2 : dérive des statistiques par couche, AUROC contre F1 au seuil source et au seuil oracle | Dégradation établie ; sinon durcir les décalages ou reformuler |
-| 3 | SP3 B2 (a, b, c) et B3, tests de couverture sur données simulées | B2/B3 fonctionnels et testés |
+| 2-3 | SP2b Backbone (ajout du 2026-11-16) : DINOv2 ViT-S/14 contre WideResNet-50, conditions de validation de la phase A, 3 catégories de développement ; témoin facultatif ViT-S supervisé ImageNet | Règle H-B de `docs/hypotheses.md` : DINOv2 retenu ou écarté. Retenu : SP3 à SP5 portent sur les deux backbones (avant et après chaque brique). Écarté : résultat négatif rapporté, suite sur WRN-50 seul |
+| 3 | SP3 B0, B2 (a, b, c) et B3, tests de couverture sur données simulées | B0/B2/B3 fonctionnels et testés |
 | 4 | SP4 B1 à budget égal | GO/NO-GO 2 : au moins une brique améliore la métrique cible ; sinon bascule vers l'étude diagnostique |
 | 5 | SP5 Expériences complètes : ablations, courbe en n, graines, statistiques | Tableaux avec intervalles de confiance |
 | 6 | SP6 Comparateurs et soumission MVTec AD 2 | Résultats externes obtenus |
@@ -106,6 +109,7 @@ docs/         hypothèses, valeurs de référence, specs, guide
 
 ### 5.3 Points d'extension prévus dès le socle
 
+- **B0** (ajout du 2026-11-22) : une transformation d'image appliquée après le décalage et avant la normalisation ImageNet du backbone, identique pour la banque, la calibration et le test. Méthode fixée dans `docs/hypotheses.md`.
 - **B2** : une fonction `feature_transform` appliquée au dictionnaire de cartes entre l'extraction et l'agrégation de patchs. Identité dans SP1.
 - **B1** : la construction de la banque accepte une fonction d'augmentation d'image. Aucune dans SP1.
 - **B3** : opère sur les tables de scores, à l'étage 2. Rien à prévoir dans SP1 au-delà du format de table.
@@ -302,6 +306,10 @@ Propositions de départ, à confirmer ou modifier par l'auteur avant le commit d
 | Pas de code public pour RoDA | Constaté le 2026-10-08 | Adaptation BatchNorm au test, chiffres de RoDA cités à titre indicatif |
 | Travaux très proches publiés en août 2026 : SPARC (arXiv 2608.18585) et NFAD (arXiv 2608.29112) | Les lire avant SP3 ; situer B2-a par rapport à SPARC, B1 et B2-b par rapport à NFAD | Recentrer la contribution sur l'analyse classement contre calibration et sur B3 |
 | EfficientAD trop long à entraîner | Sous-ensemble d'ablation, une graine | Réduire à 3 catégories |
+| B0 annule les décalages globaux simulés parce qu'il en inverse la formule : le banc synthétique paraît résolu | Prédiction datée (H-B0) séparant familles globales et ombrage ; résultats sur les éclairages réels de MVTec AD 2 | Présenter ce résultat comme une limite du banc synthétique |
+| B0 efface des défauts de couleur (carpet « color », pill, metal_nut « color ») | AUROC par type de défaut, comparé à vanilla | Signaler les catégories où B0 dégrade |
+| DINOv2 moins bon que WRN-50 sous éclairage normal (petits défauts, défauts de couleur) | Résolution 448 px ; critère d'AUROC de référence dans la règle H-B ; résultats par type de défaut | Garder WRN-50 seul ; rapporter DINOv2 comme résultat négatif |
+| Le bras DINOv2 double le temps GPU de SP3 à SP5 | Bras DINOv2 limité au sous-ensemble d'ablation (5 à 6 catégories) | Ne garder que vanilla et la meilleure combinaison de briques pour DINOv2 |
 | Peu d'images normales de test par catégorie | FPR agrégé sur les catégories, avec intervalle | Rapporter la limite |
 
 ## 9. Points ouverts
@@ -311,4 +319,5 @@ Propositions de départ, à confirmer ou modifier par l'auteur avant le commit d
 - Relever la taille du jeu MVTec AD 2 et le nommage des éclairages dans `test_public`, au téléchargement.
 - Positionnement : d'après son résumé, SPARC calibre un détecteur à partir de quelques images normales vérifiées, en interceptant les caractéristiques de patch entre l'encodeur et le détecteur, sans rétropropagation. C'est très proche de B2-a. NFAD traite le cas sans données cibles. À lire, puis à signaler à l'encadrant avant de revendiquer une contribution.
 - Confirmer les prédictions chiffrées de la section 7.10 avant le pilote.
+- SP2b : lire Kromp (AIRoV 2023, « Robustness of One-Class Visual Anomaly Detection Methods », PatchCore sous éclairage simulé, travail le plus proche) et la table des backbones du supplément de PatchCore (table S6) avant de lancer la comparaison. Poids DINOv2 à téléverser comme jeu de données Kaggle (pas d'Internet dans les sessions).
 - Licences MVTec non commerciales, propriété intellectuelle et co-signature : à clarifier avec l'établissement, comme le demande le sujet.

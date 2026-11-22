@@ -6,7 +6,7 @@ Le projet part de [PatchCore](https://arxiv.org/abs/2106.08265) (Roth et al., CV
 
 ## État d'avancement
 
-**La base du projet existe (PatchCore sans adaptation et son outillage d'évaluation), et le code de l'étude pilote est prêt.** Les méthodes proposées (B1, B2, B3) ne sont pas encore implémentées et aucune expérience sous décalage d'éclairage n'a encore été lancée sur les vraies données.
+**La base du projet existe (PatchCore sans adaptation et son outillage d'évaluation), et le code de l'étude pilote est prêt.** Les méthodes proposées (B0, B1, B2, B3) ne sont pas encore implémentées et aucune expérience sous décalage d'éclairage n'a encore été lancée sur les vraies données.
 
 | Élément | État |
 |---|---|
@@ -16,7 +16,7 @@ Le projet part de [PatchCore](https://arxiv.org/abs/2106.08265) (Roth et al., CV
 | Run de bout en bout sur `bottle`, en local sur CPU | Fait (voir [Résultats](#résultats)) |
 | Reproduction sur `bottle`, `carpet` et `capsule` (GO/NO-GO 1) | **À lancer sur Kaggle** |
 | Étude pilote (QR1, QR2) : seuil conforme, statistiques de canal, verdicts, notebooks | Code fait et testé ; **phase A à lancer sur Kaggle** (voir [Étude pilote](#étude-pilote)) |
-| B1, B2, B3, comparateurs, MVTec AD 2, rapport | Pas commencé |
+| B0, B1, B2, B3, comparateurs, MVTec AD 2, rapport | Pas commencé |
 
 ## Le problème
 
@@ -35,6 +35,7 @@ Le projet sépare donc deux problèmes souvent confondus :
 
 | Brique | Principe | Images normales cibles nécessaires |
 |---|---|---|
+| **B0** Prétraitement photométrique (ajout du 2026-11-22) | Normaliser chaque image avant le réseau : balance des blancs « monde gris », puis CLAHE sur la luminance. Témoin simple : si B0 suffit, les briques au niveau des caractéristiques ne sont pas justifiées | Aucune |
 | **B1** Banque invariante | Construire la banque avec des augmentations photométriques, à budget de coreset constant | Aucune |
 | **B2** Alignement de statistiques | Aligner les statistiques des caractéristiques de test sur celles de la source : (a) statistiques estimées sur des images cibles, type AdaBN ; (b) normalisation par image ; (c) alignement de covariance, type CORAL | 0 à 20 |
 | **B3** Seuil conforme | Calibrer le seuil sur n images normales de la nouvelle condition, avec une garantie marginale FPR ≤ α si les images sont échangeables | 5 à 50 |
@@ -49,7 +50,7 @@ Le calcul est découpé en deux étages, pour que seule l'extraction demande un 
 
 ```
 Étage 1 (GPU Kaggle, ou CPU)
-  images → décalage → WideResNet-50 → feature_transform (B2) → patchs → kNN contre la banque (B1)
+  images → décalage → prétraitement (B0) → WideResNet-50 → feature_transform (B2) → patchs → kNN contre la banque (B1)
          → scores image, cartes d'anomalie, métriques pixel
 
 Étage 2 (CPU local, à partir de SP2)
@@ -219,7 +220,8 @@ Chaque sous-projet a son propre cycle : spec, plan, implémentation. Détails da
 |---|---|---|
 | **SP1 Socle** (en cours) | Dépôt, données, décalages, PatchCore vanilla, métriques, hypothèses | GO/NO-GO 1 : ± 1 point des valeurs publiées sur 3 catégories |
 | **SP2 Pilote** (code prêt, runs Kaggle à lancer) | QR1 et QR2 : dérive par couche, AUROC contre F1 au seuil source et au seuil oracle | Dégradation établie ; sinon durcir les décalages ou reformuler |
-| SP3 B2 et B3 | Variantes a, b, c ; tests de couverture sur données simulées | B2 et B3 fonctionnels et testés |
+| SP2b Backbone | DINOv2 ViT-S/14 (448 px) contre WideResNet-50 sous les éclairages de validation | Règle H-B : DINOv2 retenu (SP3 à SP5 sur les deux backbones) ou écarté |
+| SP3 B0, B2 et B3 | B0 (témoin), variantes a, b, c de B2 ; tests de couverture sur données simulées | B0, B2 et B3 fonctionnels et testés |
 | SP4 B1 | Comparaison à budget de banque égal | GO/NO-GO 2 : au moins une brique améliore la métrique cible ; sinon bascule vers l'étude diagnostique |
 | SP5 Expériences | Ablations, courbe en n, 3 graines, bootstrap, tests appariés | Tableaux avec intervalles de confiance |
 | SP6 Comparateurs | EfficientAD, adaptation BatchNorm au test, soumission MVTec AD 2 | Résultats externes obtenus |
