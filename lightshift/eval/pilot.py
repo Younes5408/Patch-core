@@ -121,13 +121,16 @@ def qr2_verdict(table: pd.DataFrame) -> dict:
         "n_pairs": len(pr), "n_recovery": len(dp),
         "auroc_drop": float(pr["auroc_drop"].median()), "f1_drop": float(pr["f1_drop"].median()),
         "recovery": float(rc.median()) if len(dp) else float("nan"),
-        # mesure secondaire ajoutée le 2026-11-23, hors règle QR2
+        # mesure ajoutée le 2026-11-23, hors règle QR2
         "fpr_rise": float(pr["fpr_rise"].median()),
     }
     o["holds_auroc"] = bool(o["auroc_drop"] < 5)
     o["holds_f1"] = bool(o["f1_drop"] > 20)
     o["holds_recovery"] = bool(o["recovery"] >= 0.5)
     o["holds"] = o["holds_auroc"] and o["holds_f1"] and o["holds_recovery"]
+    # QR2-FPR, hypothèse secondaire du 2026-11-23 : QR2 n'en dépend pas
+    o["holds_fpr"] = bool(o["fpr_rise"] > 20)
+    o["holds_qr2_fpr"] = o["holds_auroc"] and o["holds_fpr"]
     return o
 
 

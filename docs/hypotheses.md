@@ -147,3 +147,22 @@ Implémentée dans `phase_a_verdict` (clé `degraded_fpr`, la clé `degraded` ga
 d'origine) ; la hausse du FPR est aussi rapportée par `qr2_verdict` (clé `fpr_rise`), hors règle
 QR2. Appliquée à la phase A : hausse médiane de 90 points dans les cinq familles pour
 WideResNet-50, donc dégradation nette ; la phase B se lance sans changer les décalages.
+
+## Ajout du 2026-11-23 : QR2-FPR et lecture de QR1, avant lecture des résultats de la phase B
+
+À la rédaction, le run de phase B WideResNet-50 est terminé sur Kaggle mais ses sorties n'ont été
+ni téléchargées ni lues ; le run DINOv2 est en file d'attente. QR1 et QR2 ne sont pas modifiées.
+
+- **QR2-FPR (hypothèse secondaire).** Mêmes 75 couples (catégorie, famille) à sévérité 2 que QR2.
+  Tenue si la chute médiane d'AUROC image est < 5 points (première condition de QR2, inchangée)
+  **et** si la hausse médiane du FPR au seuil source dépasse 20 points (2α). Elle dit la même
+  chose que QR2 (le classement tient, le seuil casse) avec une métrique qui ne dépend pas de la
+  proportion de défauts. Motivée par la phase A (le F1 masque l'effondrement du seuil) ; QR2 reste
+  jugée et rapportée telle qu'écrite. Code : `qr2_verdict`, clé `holds_qr2_fpr`.
+- **QR1 est jugée sur WideResNet-50**, le backbone pour lequel elle a été écrite. Pour DINOv2,
+  ajouté le 2026-11-16, le ρ est rapporté à titre exploratoire, sans prédiction : en phase A il
+  valait −0,42, et l'AUROC de DINOv2 varie trop peu pour qu'une prédiction écrite maintenant ne
+  soit pas ajustée sur ces chiffres.
+- **Analyse exploratoire, sans règle** : ρ de Spearman entre la dérive `patch` et le FPR au seuil
+  source, par catégorie, pour les deux backbones. Elle teste si la dérive prédit la casse du seuil
+  même quand le classement tient. Elle sera présentée comme exploratoire.

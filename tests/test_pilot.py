@@ -128,10 +128,18 @@ def test_qr2_holds_and_is_refuted_on_toy_tables():
     assert v["n_pairs"] == 10 and v["holds"]
     assert v["auroc_drop"] == pytest.approx(2.0) and v["f1_drop"] == pytest.approx(30.0)
     assert v["recovery"] == pytest.approx(20 / 30)
-    assert v["fpr_rise"] == pytest.approx(50.0)
+    assert v["fpr_rise"] == pytest.approx(50.0) and v["holds_qr2_fpr"]
     assert not qr2_verdict(_qr2_table(auroc2=89.0))["holds_auroc"]
     assert not qr2_verdict(_qr2_table(f1_2=80.0, best2=85.0))["holds_f1"]
     assert not qr2_verdict(_qr2_table(best2=63.0))["holds_recovery"]
+
+
+def test_qr2_fpr_is_judged_apart_from_qr2():
+    # F1 stable mais FPR en hausse : QR2 réfutée, QR2-FPR tenue.
+    v = qr2_verdict(_qr2_table(f1_2=84.0, best2=88.0, fpr2=100.0))
+    assert not v["holds"] and v["holds_qr2_fpr"]
+    assert not qr2_verdict(_qr2_table(fpr2=25.0))["holds_qr2_fpr"]
+    assert not qr2_verdict(_qr2_table(auroc2=89.0, fpr2=100.0))["holds_qr2_fpr"]
 
 
 def test_qr2_recovery_skips_pairs_without_f1_drop():
