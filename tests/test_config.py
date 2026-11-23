@@ -83,6 +83,13 @@ def test_sp2b_and_b0_configs_change_one_thing_only():
         assert df == {"run_name", key}
 
 
+def test_pilot_dinov2_config_changes_backbone_only():
+    pl = load_config(CONFIGS / "pilot.yaml").to_dict()
+    cf = load_config(CONFIGS / "pilot_dinov2.yaml").to_dict()
+    assert cf["backbone"] == "dinov2_vits14"
+    assert {k for k in cf if cf[k] != pl[k]} == {"run_name", "backbone"}
+
+
 def test_channel_stats_needs_a_reserve(tmp_path):
     with pytest.raises(ValueError, match="réserve"):
         load_config(_write(tmp_path, "run_name: a\ndata_root: d\ncategories: [x]\nchannel_stats: true\n"))

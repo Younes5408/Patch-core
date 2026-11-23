@@ -219,9 +219,9 @@ Chaque sous-projet a son propre cycle : spec, plan, implémentation. Détails da
 
 | Sous-projet | Contenu | Point de contrôle |
 |---|---|---|
-| **SP1 Socle** (en cours) | Dépôt, données, décalages, PatchCore vanilla, métriques, hypothèses | GO/NO-GO 1 : ± 1 point des valeurs publiées sur 3 catégories |
-| **SP2 Pilote** (code prêt, runs Kaggle à lancer) | QR1 et QR2 : dérive par couche, AUROC contre F1 au seuil source et au seuil oracle | Dégradation établie ; sinon durcir les décalages ou reformuler |
-| SP2b Backbone | DINOv2 ViT-S/14 (448 px) contre WideResNet-50 sous les éclairages de validation | Règle H-B : DINOv2 retenu (SP3 à SP5 sur les deux backbones) ou écarté |
+| **SP1 Socle** (fait, recoupement anomalib en attente) | Dépôt, données, décalages, PatchCore vanilla, métriques, hypothèses | GO/NO-GO 1 : ± 1 point des valeurs publiées sur 3 catégories |
+| **SP2 Pilote** (phase A faite, phase B à lancer) | QR1 et QR2 : dérive par couche, AUROC contre F1 au seuil source et au seuil oracle | Dégradation établie ; sinon durcir les décalages ou reformuler |
+| **SP2b Backbone** (fait : DINOv2 retenu) | DINOv2 ViT-S/14 (448 px) contre WideResNet-50 sous les éclairages de validation | Règle H-B : DINOv2 retenu (SP3 à SP5 sur les deux backbones) ou écarté |
 | SP3 B0, B2 et B3 | B0 (témoin), variantes a, b, c de B2 ; tests de couverture sur données simulées | B0, B2 et B3 fonctionnels et testés |
 | SP4 B1 | Comparaison à budget de banque égal | GO/NO-GO 2 : au moins une brique améliore la métrique cible ; sinon bascule vers l'étude diagnostique |
 | SP5 Expériences | Ablations, courbe en n, 3 graines, bootstrap, tests appariés | Tableaux avec intervalles de confiance |

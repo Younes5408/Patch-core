@@ -107,6 +107,8 @@ def _drops(table: pd.DataFrame, rank: int) -> pd.DataFrame:
     sh = table[(table["severity"] == rank) & (table["condition"] != "reference")].copy()
     sh["auroc_drop"] = sh["category"].map(rf["auroc"]) - sh["auroc"]
     sh["f1_drop"] = sh["category"].map(rf["f1_source"]) - sh["f1_source"]
+    if "fpr_source" in sh:
+        sh["fpr_rise"] = sh["fpr_source"] - sh["category"].map(rf["fpr_source"])
     return sh
 
 
@@ -119,6 +121,8 @@ def qr2_verdict(table: pd.DataFrame) -> dict:
         "n_pairs": len(pr), "n_recovery": len(dp),
         "auroc_drop": float(pr["auroc_drop"].median()), "f1_drop": float(pr["f1_drop"].median()),
         "recovery": float(rc.median()) if len(dp) else float("nan"),
+        # mesure secondaire ajoutée le 2026-11-23, hors règle QR2
+        "fpr_rise": float(pr["fpr_rise"].median()),
     }
     o["holds_auroc"] = bool(o["auroc_drop"] < 5)
     o["holds_f1"] = bool(o["f1_drop"] > 20)
@@ -128,7 +132,14 @@ def qr2_verdict(table: pd.DataFrame) -> dict:
 
 
 def phase_a_verdict(table: pd.DataFrame) -> dict:
-    """Phase A : chute médiane de F1 au seuil source par famille, à la sévérité de validation 2."""
+    """Phase A à la sévérité de validation 2, médianes par famille.
+
+    `degraded` : règle d'origine (chute de F1 au seuil source > 10 points).
+    `degraded_fpr` : règle adoptée le 2026-11-23 (hausse du FPR au seuil source > 20 points).
+    """
     pr = _drops(table, 2)
-    fd = {f: float(g["f1_drop"].median()) for f, g in pr.groupby("family", sort=False)}
-    return {"f1_drop": fd, "degraded": any(v > 10 for v in fd.values())}
+    gp = pr.groupby("family", sort=False)
+    fd = {f: float(g["f1_drop"].median()) for f, g in gp}
+    fr = {f: float(g["fpr_rise"].median()) for f, g in gp}
+    return {"f1_drop": fd, "degraded": any(v > 10 for v in fd.values()),
+            "fpr_rise": fr, "degraded_fpr": any(v > 20 for v in fr.values())}

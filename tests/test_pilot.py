@@ -115,11 +115,11 @@ def test_qr1_excludes_a_category_with_constant_auroc():
     assert v["median"] == pytest.approx(-1.0)
 
 
-def _qr2_table(auroc2=97.0, f1_2=60.0, best2=80.0):
+def _qr2_table(auroc2=97.0, f1_2=60.0, best2=80.0, fpr2=55.0):
     def mt(f, rk):
         if rk == 2:
-            return {"auroc": auroc2, "f1_source": f1_2, "best_f1": best2}
-        return {"auroc": 99.0, "f1_source": 90.0, "best_f1": 92.0}
+            return {"auroc": auroc2, "f1_source": f1_2, "best_f1": best2, "fpr_source": fpr2}
+        return {"auroc": 99.0, "f1_source": 90.0, "best_f1": 92.0, "fpr_source": 5.0}
     return pd.DataFrame(_cond_rows("a", TEST_PARAMS, mt) + _cond_rows("b", TEST_PARAMS, mt))
 
 
@@ -128,6 +128,7 @@ def test_qr2_holds_and_is_refuted_on_toy_tables():
     assert v["n_pairs"] == 10 and v["holds"]
     assert v["auroc_drop"] == pytest.approx(2.0) and v["f1_drop"] == pytest.approx(30.0)
     assert v["recovery"] == pytest.approx(20 / 30)
+    assert v["fpr_rise"] == pytest.approx(50.0)
     assert not qr2_verdict(_qr2_table(auroc2=89.0))["holds_auroc"]
     assert not qr2_verdict(_qr2_table(f1_2=80.0, best2=85.0))["holds_f1"]
     assert not qr2_verdict(_qr2_table(best2=63.0))["holds_recovery"]
@@ -138,10 +139,25 @@ def test_qr2_recovery_skips_pairs_without_f1_drop():
     assert v["n_recovery"] == 0 and math.isnan(v["recovery"]) and not v["holds_recovery"]
 
 
-def test_phase_a_flags_a_degraded_family():
+def _phase_a_table(f1_gamma=68.0, fpr_gamma=10.0):
     def mt(f, rk):
-        return {"f1_source": 68.0 if (f == "gamma" and rk == 2) else 88.0, "auroc": 99.0, "best_f1": 90.0}
-    v = phase_a_verdict(pd.DataFrame(_cond_rows("a", VALIDATION_PARAMS, mt) + _cond_rows("b", VALIDATION_PARAMS, mt)))
+        hit = f == "gamma" and rk == 2
+        return {"f1_source": f1_gamma if hit else 88.0, "fpr_source": fpr_gamma if hit else 10.0,
+                "auroc": 99.0, "best_f1": 90.0}
+    return pd.DataFrame(_cond_rows("a", VALIDATION_PARAMS, mt) + _cond_rows("b", VALIDATION_PARAMS, mt))
+
+
+def test_phase_a_flags_a_degraded_family():
+    v = phase_a_verdict(_phase_a_table())
     assert v["f1_drop"]["gamma"] == pytest.approx(20.0)
     assert v["f1_drop"]["brightness"] == pytest.approx(0.0)
-    assert v["degraded"] is True
+    assert v["degraded"] is True and v["degraded_fpr"] is False
+
+
+def test_phase_a_fpr_rule_sees_what_f1_hides():
+    # Règle adoptée le 2026-11-23 : hausse médiane du FPR au seuil source > 20 points.
+    v = phase_a_verdict(_phase_a_table(f1_gamma=82.0, fpr_gamma=100.0))
+    assert v["fpr_rise"]["gamma"] == pytest.approx(90.0)
+    assert v["fpr_rise"]["brightness"] == pytest.approx(0.0)
+    assert v["degraded"] is False and v["degraded_fpr"] is True
+    assert phase_a_verdict(_phase_a_table(f1_gamma=82.0, fpr_gamma=30.0))["degraded_fpr"] is False

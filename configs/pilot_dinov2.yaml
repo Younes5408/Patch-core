@@ -1,0 +1,13 @@
+# Pilote, phase B avec DINOv2 ViT-S/14 : même config que pilot.yaml, seul le backbone change.
+# Statistiques de canal calculées sur la réserve de calibration uniquement.
+run_name: pilot_dinov2
+data_root: data/mvtec_ad
+categories: [bottle, cable, capsule, carpet, grid, hazelnut, leather, metal_nut, pill, screw, tile, toothbrush, transistor, wood, zipper]
+seed: 0
+reserve: auto
+coreset_fraction: 0.1
+batch_size: 32
+conditions: test
+output_dir: results
+channel_stats: true
+backbone: dinov2_vits14

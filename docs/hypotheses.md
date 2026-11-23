@@ -99,3 +99,51 @@ sont écrites avant d'avoir vu leurs résultats et ne modifient pas les règles 
 - **Référence** : WideResNet-50 sans prétraitement est le run de phase A déjà existant
   (`results/pilot_validation_20261116-091629/`) ; il n'est pas relancé. Les deux nouveaux runs
   portent sur les mêmes images, découpages, conditions et graine, ce que l'analyse vérifie.
+
+## Proposition du 2026-11-23 : critère complémentaire de la phase A (en attente de l'encadrant)
+
+**Statut : proposition, non adoptée.** Elle ne s'applique qu'après une ligne datée « Adoptée le … »
+ajoutée en bas de cette section, avant tout run de la phase B. Le critère de la phase A et le
+tableau ci-dessus ne sont pas modifiés.
+
+**Constat.** Avec WideResNet-50, la phase A conclut « pas de dégradation nette » : la chute médiane
+de F1 au seuil source est de 6,4 à 6,8 points selon la famille (seuil : 10). Pourtant, à
+sévérité 2, le taux de fausses alarmes (FPR) au seuil source vaut 100 % en médiane dans toutes les
+familles. Le F1 masque cet effondrement : le test de MVTec contient surtout des pièces
+défectueuses (63 contre 20 dans `bottle`), donc un modèle qui rejette tout garde un F1 d'environ
+86 %. Le même biais touche la deuxième condition de QR2 (chute de F1 > 20 points).
+
+**Option 1 : FPR au seuil source.** Dégradation nette si au moins une famille, à sévérité 2, fait
+monter le FPR au seuil source de plus de 20 points par rapport à la référence (médiane sur les
+3 catégories de développement). Le seuil de 20 points vaut 2α : le seuil source vise un FPR d'au
+plus α = 10 %, et une hausse de 2α le fait manquer d'un facteur 3 au moins.
+
+**Option 2 : exactitude équilibrée au seuil source.** Exactitude équilibrée = (TPR + TNR) / 2, qui
+ne dépend pas de la proportion de défauts. Dégradation nette si au moins une famille, à
+sévérité 2, la fait chuter de plus de 10 points (même seuil que le critère F1 d'origine).
+
+Valeurs de la phase A, déjà connues au moment de la rédaction (médianes à sévérité 2, en points) :
+
+| Run | Famille | Chute de F1 | Hausse du FPR | Chute d'exactitude équilibrée |
+|---|---|---|---|---|
+| WideResNet-50 | gamma, brightness, contrast, color_temp | 6,8 | 90,0 | 43,7 |
+| WideResNet-50 | shading | 6,4 | 90,0 | 43,7 |
+| DINOv2 | gamma | 3,3 | 60,9 | 28,1 |
+| DINOv2 | shading | 10,9 | 95,0 | 41,1 |
+
+Les deux options concluent à une dégradation nette pour WideResNet-50 (et pour DINOv2). Les seuils
+(2α, et 10 points comme le critère d'origine) découlent du protocole et non de ces chiffres.
+
+**Recommandation : option 1**, avec l'exactitude équilibrée rapportée à titre secondaire. Le FPR
+est exactement ce que le seuil source promet, il ne dépend pas de la proportion de défauts, et
+c'est la métrique de B3 (QR3) et celle déjà rapportée pour H-B.
+
+**QR2 n'est pas modifiée.** Elle sera jugée telle qu'écrite en phase B ; si la condition sur le F1
+échoue, la hausse du FPR au seuil source sera rapportée à côté, présentée comme une mesure ajoutée
+le 2026-11-23, après la phase A.
+
+**Adoptée le 2026-11-23 : option 1** (décision de l'auteur), avant tout run de la phase B.
+Implémentée dans `phase_a_verdict` (clé `degraded_fpr`, la clé `degraded` garde la règle F1
+d'origine) ; la hausse du FPR est aussi rapportée par `qr2_verdict` (clé `fpr_rise`), hors règle
+QR2. Appliquée à la phase A : hausse médiane de 90 points dans les cinq familles pour
+WideResNet-50, donc dégradation nette ; la phase B se lance sans changer les décalages.
