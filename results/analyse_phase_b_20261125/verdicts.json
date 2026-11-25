@@ -1,0 +1,175 @@
+{
+  "wrn": {
+    "qr1": {
+      "median": -0.6678627489605101,
+      "holds": false,
+      "excluded": [],
+      "rho": {
+        "bottle": -0.33895384034165027,
+        "cable": -0.7714285714285712,
+        "capsule": -0.807142857142857,
+        "carpet": -0.8926669024158533,
+        "grid": 0.39142106782640007,
+        "hazelnut": -0.7453862417234767,
+        "leather": -0.48337753997661714,
+        "metal_nut": -0.47346288004598236,
+        "pill": -0.8785714285714284,
+        "screw": -0.1714285714285714,
+        "tile": -0.3,
+        "toothbrush": -0.7141920313271782,
+        "transistor": -0.8400360816365663,
+        "wood": -0.6678627489605101,
+        "zipper": 0.0017873108119926943
+      }
+    },
+    "derive_fpr_exploratoire": {
+      "median": 0.7892731862393291,
+      "rho": {
+        "bottle": 0.6793566774190225,
+        "cable": 0.9309510643260923,
+        "capsule": 0.7892731862393291,
+        "carpet": 0.6017192066210255,
+        "grid": 0.8385747492900454,
+        "hazelnut": 0.6228419398977545,
+        "leather": 0.33917844390043816,
+        "metal_nut": 0.8422761498191151,
+        "pill": 0.836254648724676,
+        "screw": 0.5609377374256735,
+        "tile": 0.8773077715172403,
+        "toothbrush": 0.7503301103152239,
+        "transistor": 0.8576924644861722,
+        "wood": 0.8741042958121166,
+        "zipper": 0.5591860831872089
+      },
+      "excluded": []
+    },
+    "qr2": {
+      "n_pairs": 75,
+      "n_recovery": 63,
+      "auroc_drop": 0.5416666666666856,
+      "f1_drop": 6.364448984803985,
+      "recovery": 1.0522653135193907,
+      "fpr_rise": 53.57142857142857,
+      "holds_auroc": true,
+      "holds_f1": false,
+      "holds_recovery": true,
+      "holds": false,
+      "holds_fpr": true,
+      "holds_qr2_fpr": true
+    },
+    "regle_fpr": {
+      "f1_drop": {
+        "gamma": 8.972645002056765,
+        "brightness": 6.589673913043484,
+        "contrast": 4.024706116756306,
+        "color_temp": 7.051851851851836,
+        "shading": 2.066382539067547
+      },
+      "degraded": false,
+      "fpr_rise": {
+        "gamma": 71.42857142857142,
+        "brightness": 57.89473684210527,
+        "contrast": 30.000000000000007,
+        "color_temp": 62.5,
+        "shading": 17.24137931034483
+      },
+      "degraded_fpr": true
+    },
+    "auroc_ref_median": 99.36974789915966,
+    "fpr_ref_median": 14.285714285714285,
+    "fpr_shifted_median": 89.47368421052632
+  },
+  "dino": {
+    "qr1": {
+      "median": -0.6512849082739379,
+      "holds": false,
+      "excluded": [
+        "leather"
+      ],
+      "rho": {
+        "bottle": -0.49328217645257216,
+        "cable": -0.5808760138976257,
+        "capsule": -0.8999999999999999,
+        "carpet": -0.41492820286627247,
+        "grid": 0.028235908251840917,
+        "hazelnut": -0.5916079783099615,
+        "metal_nut": -0.7516927675631331,
+        "pill": -0.8428571428571429,
+        "screw": -0.8142857142857142,
+        "tile": -0.7109618382379144,
+        "toothbrush": -0.8132446941479704,
+        "transistor": -0.7717127206487395,
+        "wood": -0.552673399901584,
+        "zipper": -0.47185005436607136
+      }
+    },
+    "derive_fpr_exploratoire": {
+      "median": 0.855744891733448,
+      "rho": {
+        "bottle": 0.43250201330564575,
+        "cable": 0.8729888745068867,
+        "capsule": 0.855744891733448,
+        "carpet": 0.8940883723294983,
+        "grid": 0.8765084020833552,
+        "hazelnut": 0.027317918235407652,
+        "leather": 0.7349167432421883,
+        "metal_nut": 0.824128862109032,
+        "pill": 0.8370537455613039,
+        "screw": 0.9206316120859928,
+        "tile": 0.8973430906383906,
+        "toothbrush": 0.9321143428351032,
+        "transistor": 0.9475632863944703,
+        "wood": 0.746134600327786,
+        "zipper": 0.7232781667006934
+      },
+      "excluded": []
+    },
+    "qr2": {
+      "n_pairs": 75,
+      "n_recovery": 38,
+      "auroc_drop": 0.08354218880535313,
+      "f1_drop": 1.0240963855421654,
+      "recovery": 1.189721539679507,
+      "fpr_rise": 7.142857142857142,
+      "holds_auroc": true,
+      "holds_f1": false,
+      "holds_recovery": true,
+      "holds": false,
+      "holds_fpr": false,
+      "holds_qr2_fpr": false
+    },
+    "regle_fpr": {
+      "f1_drop": {
+        "gamma": 1.69388989715668,
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "color_temp": 1.0240963855421654,
+        "shading": 6.25
+      },
+      "degraded": false,
+      "fpr_rise": {
+        "gamma": 9.375,
+        "brightness": 4.761904761904763,
+        "contrast": 1.6666666666666665,
+        "color_temp": 7.142857142857142,
+        "shading": 52.631578947368425
+      },
+      "degraded_fpr": true
+    },
+    "auroc_ref_median": 99.74937343358397,
+    "fpr_ref_median": 6.25,
+    "fpr_shifted_median": 21.21212121212121
+  },
+  "hb": {
+    "median_drop_ref": 0.47140807542530183,
+    "median_drop_cand": 0.08354218880535313,
+    "reduction": 0.8227815916603002,
+    "ref_auroc_ref": 99.36974789915966,
+    "ref_auroc_cand": 99.74937343358397,
+    "ref_auroc_gap": 0.37962553442430647,
+    "n_pairs": 225,
+    "holds_hb": true,
+    "holds_guard": true,
+    "retained": true
+  }
+}

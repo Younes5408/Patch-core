@@ -14,9 +14,9 @@ Le projet part de [PatchCore](https://arxiv.org/abs/2106.08265) (Roth et al., CV
 | PatchCore vanilla réécrit, métriques image et pixel, journal de run avec reprise | Fait |
 | Hypothèses consignées avant toute expérience | Fait ([`docs/hypotheses.md`](docs/hypotheses.md)) |
 | Run de bout en bout sur `bottle`, en local sur CPU | Fait (voir [Résultats](#résultats)) |
-| Reproduction sur `bottle`, `carpet` et `capsule` (GO/NO-GO 1) | **À lancer sur Kaggle** |
-| Étude pilote (QR1, QR2) : seuil conforme, statistiques de canal, verdicts, notebooks | Code fait et testé ; phase A faite sur Kaggle (2026-11-16) ; phase B à lancer (voir [Étude pilote](#étude-pilote)) |
-| SP2b (DINOv2 ViT-S/14) et B0 (monde gris + CLAHE) : `backbone`, `preprocess`, `lightshift/eval/compare.py` | Code fait et testé ; runs de validation faits (2026-11-22) : H-B tenue (DINOv2 retenu), H-B0 réfutée |
+| Reproduction sur `bottle`, `carpet` et `capsule` (GO/NO-GO 1) | Fait sur Kaggle (2026-11-16) : écarts < 0,3 point ; recoupement anomalib en attente |
+| Étude pilote (QR1, QR2) : seuil conforme, statistiques de canal, verdicts, notebooks | Phase A (2026-11-16) et phase B (2026-11-23, 15 catégories) faites. Phase B, WRN-50 : QR1 réfutée de peu (ρ médian −0,67), QR2 réfutée sur sa condition F1, QR2-FPR tenue (FPR au seuil source +54 points, AUROC −0,5) ; voir `results/analyse_phase_b_20261125/` |
+| SP2b (DINOv2 ViT-S/14) et B0 (monde gris + CLAHE) : `backbone`, `preprocess`, `lightshift/eval/compare.py` | Runs de validation (2026-11-22) : H-B tenue (DINOv2 retenu), H-B0 réfutée. Phase B : H-B confirmée (chute médiane d'AUROC 0,08 contre 0,47 ; FPR médian sous décalage 21 % contre 90 %) |
 | B0, B1, B2, B3, comparateurs, MVTec AD 2, rapport | Pas commencé |
 
 ## Le problème
