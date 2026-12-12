@@ -1,0 +1,238 @@
+[
+  {
+    "n_target": 1,
+    "draw": 0,
+    "ids": [
+      "capsule/train/good/024"
+    ]
+  },
+  {
+    "n_target": 1,
+    "draw": 1,
+    "ids": [
+      "capsule/train/good/052"
+    ]
+  },
+  {
+    "n_target": 1,
+    "draw": 2,
+    "ids": [
+      "capsule/train/good/141"
+    ]
+  },
+  {
+    "n_target": 5,
+    "draw": 0,
+    "ids": [
+      "capsule/train/good/005",
+      "capsule/train/good/009",
+      "capsule/train/good/047",
+      "capsule/train/good/063",
+      "capsule/train/good/070"
+    ]
+  },
+  {
+    "n_target": 5,
+    "draw": 1,
+    "ids": [
+      "capsule/train/good/047",
+      "capsule/train/good/103",
+      "capsule/train/good/155",
+      "capsule/train/good/172",
+      "capsule/train/good/214"
+    ]
+  },
+  {
+    "n_target": 5,
+    "draw": 2,
+    "ids": [
+      "capsule/train/good/005",
+      "capsule/train/good/013",
+      "capsule/train/good/024",
+      "capsule/train/good/087",
+      "capsule/train/good/184"
+    ]
+  },
+  {
+    "n_target": 10,
+    "draw": 0,
+    "ids": [
+      "capsule/train/good/013",
+      "capsule/train/good/019",
+      "capsule/train/good/031",
+      "capsule/train/good/047",
+      "capsule/train/good/131",
+      "capsule/train/good/141",
+      "capsule/train/good/149",
+      "capsule/train/good/151",
+      "capsule/train/good/184",
+      "capsule/train/good/201"
+    ]
+  },
+  {
+    "n_target": 10,
+    "draw": 1,
+    "ids": [
+      "capsule/train/good/001",
+      "capsule/train/good/005",
+      "capsule/train/good/020",
+      "capsule/train/good/022",
+      "capsule/train/good/063",
+      "capsule/train/good/127",
+      "capsule/train/good/133",
+      "capsule/train/good/151",
+      "capsule/train/good/184",
+      "capsule/train/good/201"
+    ]
+  },
+  {
+    "n_target": 10,
+    "draw": 2,
+    "ids": [
+      "capsule/train/good/005",
+      "capsule/train/good/021",
+      "capsule/train/good/022",
+      "capsule/train/good/063",
+      "capsule/train/good/078",
+      "capsule/train/good/103",
+      "capsule/train/good/133",
+      "capsule/train/good/138",
+      "capsule/train/good/171",
+      "capsule/train/good/208"
+    ]
+  },
+  {
+    "n_target": 20,
+    "draw": 0,
+    "ids": [
+      "capsule/train/good/007",
+      "capsule/train/good/020",
+      "capsule/train/good/021",
+      "capsule/train/good/024",
+      "capsule/train/good/031",
+      "capsule/train/good/043",
+      "capsule/train/good/063",
+      "capsule/train/good/070",
+      "capsule/train/good/079",
+      "capsule/train/good/087",
+      "capsule/train/good/106",
+      "capsule/train/good/119",
+      "capsule/train/good/126",
+      "capsule/train/good/131",
+      "capsule/train/good/133",
+      "capsule/train/good/135",
+      "capsule/train/good/140",
+      "capsule/train/good/141",
+      "capsule/train/good/171",
+      "capsule/train/good/184"
+    ]
+  },
+  {
+    "n_target": 20,
+    "draw": 1,
+    "ids": [
+      "capsule/train/good/009",
+      "capsule/train/good/019",
+      "capsule/train/good/024",
+      "capsule/train/good/029",
+      "capsule/train/good/031",
+      "capsule/train/good/043",
+      "capsule/train/good/052",
+      "capsule/train/good/063",
+      "capsule/train/good/107",
+      "capsule/train/good/111",
+      "capsule/train/good/127",
+      "capsule/train/good/131",
+      "capsule/train/good/138",
+      "capsule/train/good/140",
+      "capsule/train/good/149",
+      "capsule/train/good/151",
+      "capsule/train/good/159",
+      "capsule/train/good/171",
+      "capsule/train/good/192",
+      "capsule/train/good/208"
+    ]
+  },
+  {
+    "n_target": 20,
+    "draw": 2,
+    "ids": [
+      "capsule/train/good/005",
+      "capsule/train/good/013",
+      "capsule/train/good/021",
+      "capsule/train/good/024",
+      "capsule/train/good/043",
+      "capsule/train/good/047",
+      "capsule/train/good/070",
+      "capsule/train/good/078",
+      "capsule/train/good/079",
+      "capsule/train/good/113",
+      "capsule/train/good/126",
+      "capsule/train/good/135",
+      "capsule/train/good/139",
+      "capsule/train/good/140",
+      "capsule/train/good/141",
+      "capsule/train/good/151",
+      "capsule/train/good/153",
+      "capsule/train/good/171",
+      "capsule/train/good/184",
+      "capsule/train/good/208"
+    ]
+  },
+  {
+    "n_target": 50,
+    "draw": 0,
+    "ids": [
+      "capsule/train/good/001",
+      "capsule/train/good/005",
+      "capsule/train/good/007",
+      "capsule/train/good/009",
+      "capsule/train/good/013",
+      "capsule/train/good/019",
+      "capsule/train/good/020",
+      "capsule/train/good/021",
+      "capsule/train/good/022",
+      "capsule/train/good/024",
+      "capsule/train/good/029",
+      "capsule/train/good/031",
+      "capsule/train/good/043",
+      "capsule/train/good/047",
+      "capsule/train/good/052",
+      "capsule/train/good/059",
+      "capsule/train/good/063",
+      "capsule/train/good/070",
+      "capsule/train/good/078",
+      "capsule/train/good/079",
+      "capsule/train/good/087",
+      "capsule/train/good/097",
+      "capsule/train/good/103",
+      "capsule/train/good/106",
+      "capsule/train/good/107",
+      "capsule/train/good/111",
+      "capsule/train/good/113",
+      "capsule/train/good/119",
+      "capsule/train/good/124",
+      "capsule/train/good/126",
+      "capsule/train/good/127",
+      "capsule/train/good/131",
+      "capsule/train/good/133",
+      "capsule/train/good/135",
+      "capsule/train/good/138",
+      "capsule/train/good/139",
+      "capsule/train/good/140",
+      "capsule/train/good/141",
+      "capsule/train/good/149",
+      "capsule/train/good/151",
+      "capsule/train/good/153",
+      "capsule/train/good/155",
+      "capsule/train/good/159",
+      "capsule/train/good/171",
+      "capsule/train/good/172",
+      "capsule/train/good/184",
+      "capsule/train/good/192",
+      "capsule/train/good/201",
+      "capsule/train/good/208",
+      "capsule/train/good/214"
+    ]
+  }
+]

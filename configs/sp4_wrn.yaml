@@ -1,0 +1,11 @@
+run_name: sp4_wrn
+protocol: sp4
+data_root: data/mvtec_ad
+categories: [bottle, cable, capsule, carpet, grid, hazelnut, leather, metal_nut, pill, screw, tile, toothbrush, transistor, wood, zipper]
+seed: 0
+reserve: auto
+coreset_fraction: 0.1
+batch_size: 8
+conditions: test
+output_dir: results
+backbone: wrn50

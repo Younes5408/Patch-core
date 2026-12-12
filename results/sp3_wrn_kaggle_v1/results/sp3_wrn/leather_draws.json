@@ -1,0 +1,238 @@
+[
+  {
+    "n_target": 1,
+    "draw": 0,
+    "ids": [
+      "leather/train/good/221"
+    ]
+  },
+  {
+    "n_target": 1,
+    "draw": 1,
+    "ids": [
+      "leather/train/good/133"
+    ]
+  },
+  {
+    "n_target": 1,
+    "draw": 2,
+    "ids": [
+      "leather/train/good/118"
+    ]
+  },
+  {
+    "n_target": 5,
+    "draw": 0,
+    "ids": [
+      "leather/train/good/017",
+      "leather/train/good/039",
+      "leather/train/good/109",
+      "leather/train/good/123",
+      "leather/train/good/195"
+    ]
+  },
+  {
+    "n_target": 5,
+    "draw": 1,
+    "ids": [
+      "leather/train/good/006",
+      "leather/train/good/103",
+      "leather/train/good/109",
+      "leather/train/good/177",
+      "leather/train/good/204"
+    ]
+  },
+  {
+    "n_target": 5,
+    "draw": 2,
+    "ids": [
+      "leather/train/good/036",
+      "leather/train/good/039",
+      "leather/train/good/097",
+      "leather/train/good/195",
+      "leather/train/good/242"
+    ]
+  },
+  {
+    "n_target": 10,
+    "draw": 0,
+    "ids": [
+      "leather/train/good/039",
+      "leather/train/good/041",
+      "leather/train/good/054",
+      "leather/train/good/065",
+      "leather/train/good/071",
+      "leather/train/good/109",
+      "leather/train/good/117",
+      "leather/train/good/119",
+      "leather/train/good/141",
+      "leather/train/good/197"
+    ]
+  },
+  {
+    "n_target": 10,
+    "draw": 1,
+    "ids": [
+      "leather/train/good/017",
+      "leather/train/good/083",
+      "leather/train/good/109",
+      "leather/train/good/117",
+      "leather/train/good/133",
+      "leather/train/good/149",
+      "leather/train/good/155",
+      "leather/train/good/171",
+      "leather/train/good/201",
+      "leather/train/good/219"
+    ]
+  },
+  {
+    "n_target": 10,
+    "draw": 2,
+    "ids": [
+      "leather/train/good/089",
+      "leather/train/good/119",
+      "leather/train/good/133",
+      "leather/train/good/141",
+      "leather/train/good/149",
+      "leather/train/good/204",
+      "leather/train/good/209",
+      "leather/train/good/221",
+      "leather/train/good/231",
+      "leather/train/good/235"
+    ]
+  },
+  {
+    "n_target": 20,
+    "draw": 0,
+    "ids": [
+      "leather/train/good/006",
+      "leather/train/good/013",
+      "leather/train/good/017",
+      "leather/train/good/039",
+      "leather/train/good/065",
+      "leather/train/good/089",
+      "leather/train/good/102",
+      "leather/train/good/106",
+      "leather/train/good/117",
+      "leather/train/good/123",
+      "leather/train/good/133",
+      "leather/train/good/149",
+      "leather/train/good/197",
+      "leather/train/good/203",
+      "leather/train/good/204",
+      "leather/train/good/218",
+      "leather/train/good/221",
+      "leather/train/good/222",
+      "leather/train/good/235",
+      "leather/train/good/242"
+    ]
+  },
+  {
+    "n_target": 20,
+    "draw": 1,
+    "ids": [
+      "leather/train/good/000",
+      "leather/train/good/006",
+      "leather/train/good/013",
+      "leather/train/good/036",
+      "leather/train/good/041",
+      "leather/train/good/072",
+      "leather/train/good/074",
+      "leather/train/good/097",
+      "leather/train/good/102",
+      "leather/train/good/103",
+      "leather/train/good/106",
+      "leather/train/good/123",
+      "leather/train/good/177",
+      "leather/train/good/195",
+      "leather/train/good/203",
+      "leather/train/good/209",
+      "leather/train/good/218",
+      "leather/train/good/219",
+      "leather/train/good/222",
+      "leather/train/good/242"
+    ]
+  },
+  {
+    "n_target": 20,
+    "draw": 2,
+    "ids": [
+      "leather/train/good/025",
+      "leather/train/good/071",
+      "leather/train/good/083",
+      "leather/train/good/097",
+      "leather/train/good/109",
+      "leather/train/good/122",
+      "leather/train/good/123",
+      "leather/train/good/133",
+      "leather/train/good/141",
+      "leather/train/good/155",
+      "leather/train/good/171",
+      "leather/train/good/177",
+      "leather/train/good/203",
+      "leather/train/good/204",
+      "leather/train/good/218",
+      "leather/train/good/219",
+      "leather/train/good/221",
+      "leather/train/good/222",
+      "leather/train/good/231",
+      "leather/train/good/242"
+    ]
+  },
+  {
+    "n_target": 50,
+    "draw": 0,
+    "ids": [
+      "leather/train/good/000",
+      "leather/train/good/005",
+      "leather/train/good/006",
+      "leather/train/good/013",
+      "leather/train/good/017",
+      "leather/train/good/025",
+      "leather/train/good/036",
+      "leather/train/good/039",
+      "leather/train/good/041",
+      "leather/train/good/054",
+      "leather/train/good/065",
+      "leather/train/good/068",
+      "leather/train/good/071",
+      "leather/train/good/072",
+      "leather/train/good/074",
+      "leather/train/good/083",
+      "leather/train/good/089",
+      "leather/train/good/097",
+      "leather/train/good/102",
+      "leather/train/good/103",
+      "leather/train/good/106",
+      "leather/train/good/109",
+      "leather/train/good/116",
+      "leather/train/good/117",
+      "leather/train/good/118",
+      "leather/train/good/119",
+      "leather/train/good/122",
+      "leather/train/good/123",
+      "leather/train/good/133",
+      "leather/train/good/141",
+      "leather/train/good/144",
+      "leather/train/good/149",
+      "leather/train/good/155",
+      "leather/train/good/171",
+      "leather/train/good/177",
+      "leather/train/good/179",
+      "leather/train/good/195",
+      "leather/train/good/197",
+      "leather/train/good/201",
+      "leather/train/good/203",
+      "leather/train/good/204",
+      "leather/train/good/209",
+      "leather/train/good/218",
+      "leather/train/good/219",
+      "leather/train/good/221",
+      "leather/train/good/222",
+      "leather/train/good/231",
+      "leather/train/good/235",
+      "leather/train/good/236",
+      "leather/train/good/242"
+    ]
+  }
+]

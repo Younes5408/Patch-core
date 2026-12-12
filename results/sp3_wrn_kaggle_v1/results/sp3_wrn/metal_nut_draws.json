@@ -1,0 +1,238 @@
+[
+  {
+    "n_target": 1,
+    "draw": 0,
+    "ids": [
+      "metal_nut/train/good/185"
+    ]
+  },
+  {
+    "n_target": 1,
+    "draw": 1,
+    "ids": [
+      "metal_nut/train/good/102"
+    ]
+  },
+  {
+    "n_target": 1,
+    "draw": 2,
+    "ids": [
+      "metal_nut/train/good/194"
+    ]
+  },
+  {
+    "n_target": 5,
+    "draw": 0,
+    "ids": [
+      "metal_nut/train/good/036",
+      "metal_nut/train/good/070",
+      "metal_nut/train/good/105",
+      "metal_nut/train/good/122",
+      "metal_nut/train/good/130"
+    ]
+  },
+  {
+    "n_target": 5,
+    "draw": 1,
+    "ids": [
+      "metal_nut/train/good/041",
+      "metal_nut/train/good/094",
+      "metal_nut/train/good/102",
+      "metal_nut/train/good/130",
+      "metal_nut/train/good/159"
+    ]
+  },
+  {
+    "n_target": 5,
+    "draw": 2,
+    "ids": [
+      "metal_nut/train/good/025",
+      "metal_nut/train/good/070",
+      "metal_nut/train/good/072",
+      "metal_nut/train/good/196",
+      "metal_nut/train/good/213"
+    ]
+  },
+  {
+    "n_target": 10,
+    "draw": 0,
+    "ids": [
+      "metal_nut/train/good/017",
+      "metal_nut/train/good/060",
+      "metal_nut/train/good/065",
+      "metal_nut/train/good/093",
+      "metal_nut/train/good/122",
+      "metal_nut/train/good/178",
+      "metal_nut/train/good/188",
+      "metal_nut/train/good/196",
+      "metal_nut/train/good/197",
+      "metal_nut/train/good/213"
+    ]
+  },
+  {
+    "n_target": 10,
+    "draw": 1,
+    "ids": [
+      "metal_nut/train/good/017",
+      "metal_nut/train/good/039",
+      "metal_nut/train/good/074",
+      "metal_nut/train/good/094",
+      "metal_nut/train/good/105",
+      "metal_nut/train/good/130",
+      "metal_nut/train/good/175",
+      "metal_nut/train/good/181",
+      "metal_nut/train/good/188",
+      "metal_nut/train/good/194"
+    ]
+  },
+  {
+    "n_target": 10,
+    "draw": 2,
+    "ids": [
+      "metal_nut/train/good/017",
+      "metal_nut/train/good/071",
+      "metal_nut/train/good/094",
+      "metal_nut/train/good/119",
+      "metal_nut/train/good/130",
+      "metal_nut/train/good/149",
+      "metal_nut/train/good/159",
+      "metal_nut/train/good/173",
+      "metal_nut/train/good/175",
+      "metal_nut/train/good/206"
+    ]
+  },
+  {
+    "n_target": 20,
+    "draw": 0,
+    "ids": [
+      "metal_nut/train/good/036",
+      "metal_nut/train/good/039",
+      "metal_nut/train/good/065",
+      "metal_nut/train/good/070",
+      "metal_nut/train/good/071",
+      "metal_nut/train/good/074",
+      "metal_nut/train/good/080",
+      "metal_nut/train/good/094",
+      "metal_nut/train/good/105",
+      "metal_nut/train/good/123",
+      "metal_nut/train/good/130",
+      "metal_nut/train/good/150",
+      "metal_nut/train/good/155",
+      "metal_nut/train/good/159",
+      "metal_nut/train/good/173",
+      "metal_nut/train/good/175",
+      "metal_nut/train/good/181",
+      "metal_nut/train/good/185",
+      "metal_nut/train/good/213",
+      "metal_nut/train/good/217"
+    ]
+  },
+  {
+    "n_target": 20,
+    "draw": 1,
+    "ids": [
+      "metal_nut/train/good/000",
+      "metal_nut/train/good/041",
+      "metal_nut/train/good/060",
+      "metal_nut/train/good/065",
+      "metal_nut/train/good/070",
+      "metal_nut/train/good/072",
+      "metal_nut/train/good/075",
+      "metal_nut/train/good/080",
+      "metal_nut/train/good/106",
+      "metal_nut/train/good/122",
+      "metal_nut/train/good/123",
+      "metal_nut/train/good/150",
+      "metal_nut/train/good/155",
+      "metal_nut/train/good/159",
+      "metal_nut/train/good/181",
+      "metal_nut/train/good/185",
+      "metal_nut/train/good/194",
+      "metal_nut/train/good/197",
+      "metal_nut/train/good/206",
+      "metal_nut/train/good/213"
+    ]
+  },
+  {
+    "n_target": 20,
+    "draw": 2,
+    "ids": [
+      "metal_nut/train/good/006",
+      "metal_nut/train/good/013",
+      "metal_nut/train/good/025",
+      "metal_nut/train/good/036",
+      "metal_nut/train/good/068",
+      "metal_nut/train/good/070",
+      "metal_nut/train/good/072",
+      "metal_nut/train/good/075",
+      "metal_nut/train/good/094",
+      "metal_nut/train/good/097",
+      "metal_nut/train/good/102",
+      "metal_nut/train/good/130",
+      "metal_nut/train/good/148",
+      "metal_nut/train/good/149",
+      "metal_nut/train/good/150",
+      "metal_nut/train/good/178",
+      "metal_nut/train/good/185",
+      "metal_nut/train/good/196",
+      "metal_nut/train/good/206",
+      "metal_nut/train/good/217"
+    ]
+  },
+  {
+    "n_target": 50,
+    "draw": 0,
+    "ids": [
+      "metal_nut/train/good/000",
+      "metal_nut/train/good/006",
+      "metal_nut/train/good/013",
+      "metal_nut/train/good/017",
+      "metal_nut/train/good/025",
+      "metal_nut/train/good/036",
+      "metal_nut/train/good/039",
+      "metal_nut/train/good/041",
+      "metal_nut/train/good/054",
+      "metal_nut/train/good/060",
+      "metal_nut/train/good/065",
+      "metal_nut/train/good/068",
+      "metal_nut/train/good/070",
+      "metal_nut/train/good/071",
+      "metal_nut/train/good/072",
+      "metal_nut/train/good/074",
+      "metal_nut/train/good/075",
+      "metal_nut/train/good/080",
+      "metal_nut/train/good/090",
+      "metal_nut/train/good/093",
+      "metal_nut/train/good/094",
+      "metal_nut/train/good/097",
+      "metal_nut/train/good/102",
+      "metal_nut/train/good/105",
+      "metal_nut/train/good/106",
+      "metal_nut/train/good/117",
+      "metal_nut/train/good/119",
+      "metal_nut/train/good/122",
+      "metal_nut/train/good/123",
+      "metal_nut/train/good/130",
+      "metal_nut/train/good/131",
+      "metal_nut/train/good/148",
+      "metal_nut/train/good/149",
+      "metal_nut/train/good/150",
+      "metal_nut/train/good/155",
+      "metal_nut/train/good/159",
+      "metal_nut/train/good/173",
+      "metal_nut/train/good/175",
+      "metal_nut/train/good/178",
+      "metal_nut/train/good/180",
+      "metal_nut/train/good/181",
+      "metal_nut/train/good/185",
+      "metal_nut/train/good/188",
+      "metal_nut/train/good/194",
+      "metal_nut/train/good/196",
+      "metal_nut/train/good/197",
+      "metal_nut/train/good/206",
+      "metal_nut/train/good/210",
+      "metal_nut/train/good/213",
+      "metal_nut/train/good/217"
+    ]
+  }
+]

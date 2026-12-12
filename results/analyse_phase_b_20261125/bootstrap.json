@@ -1,0 +1,12 @@
+{
+  "tables": {
+    "table_wrn.csv": "../pilot_20261123-083709/scores.parquet",
+    "table_dino.csv": "../pilot_dinov2_20261123-163145/scores.parquet"
+  },
+  "reference_function": "lightshift.eval.pilot.condition_table",
+  "n_boot": 1000,
+  "seed": 0,
+  "alpha": 0.1,
+  "confidence_level": 0.95,
+  "interval_columns": ["auroc_low", "auroc_high", "f1_low", "f1_high"]
+}

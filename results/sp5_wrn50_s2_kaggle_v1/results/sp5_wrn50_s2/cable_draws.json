@@ -1,0 +1,238 @@
+[
+  {
+    "n_target": 1,
+    "draw": 0,
+    "ids": [
+      "cable/train/good/107"
+    ]
+  },
+  {
+    "n_target": 1,
+    "draw": 1,
+    "ids": [
+      "cable/train/good/071"
+    ]
+  },
+  {
+    "n_target": 1,
+    "draw": 2,
+    "ids": [
+      "cable/train/good/071"
+    ]
+  },
+  {
+    "n_target": 5,
+    "draw": 0,
+    "ids": [
+      "cable/train/good/026",
+      "cable/train/good/038",
+      "cable/train/good/048",
+      "cable/train/good/183",
+      "cable/train/good/223"
+    ]
+  },
+  {
+    "n_target": 5,
+    "draw": 1,
+    "ids": [
+      "cable/train/good/032",
+      "cable/train/good/048",
+      "cable/train/good/082",
+      "cable/train/good/112",
+      "cable/train/good/186"
+    ]
+  },
+  {
+    "n_target": 5,
+    "draw": 2,
+    "ids": [
+      "cable/train/good/053",
+      "cable/train/good/081",
+      "cable/train/good/134",
+      "cable/train/good/144",
+      "cable/train/good/156"
+    ]
+  },
+  {
+    "n_target": 10,
+    "draw": 0,
+    "ids": [
+      "cable/train/good/032",
+      "cable/train/good/038",
+      "cable/train/good/052",
+      "cable/train/good/081",
+      "cable/train/good/089",
+      "cable/train/good/107",
+      "cable/train/good/155",
+      "cable/train/good/214",
+      "cable/train/good/218",
+      "cable/train/good/223"
+    ]
+  },
+  {
+    "n_target": 10,
+    "draw": 1,
+    "ids": [
+      "cable/train/good/038",
+      "cable/train/good/061",
+      "cable/train/good/119",
+      "cable/train/good/144",
+      "cable/train/good/155",
+      "cable/train/good/156",
+      "cable/train/good/171",
+      "cable/train/good/173",
+      "cable/train/good/174",
+      "cable/train/good/176"
+    ]
+  },
+  {
+    "n_target": 10,
+    "draw": 2,
+    "ids": [
+      "cable/train/good/026",
+      "cable/train/good/032",
+      "cable/train/good/045",
+      "cable/train/good/071",
+      "cable/train/good/119",
+      "cable/train/good/131",
+      "cable/train/good/174",
+      "cable/train/good/184",
+      "cable/train/good/218",
+      "cable/train/good/223"
+    ]
+  },
+  {
+    "n_target": 20,
+    "draw": 0,
+    "ids": [
+      "cable/train/good/000",
+      "cable/train/good/026",
+      "cable/train/good/039",
+      "cable/train/good/042",
+      "cable/train/good/059",
+      "cable/train/good/081",
+      "cable/train/good/089",
+      "cable/train/good/110",
+      "cable/train/good/115",
+      "cable/train/good/120",
+      "cable/train/good/131",
+      "cable/train/good/134",
+      "cable/train/good/135",
+      "cable/train/good/141",
+      "cable/train/good/146",
+      "cable/train/good/148",
+      "cable/train/good/155",
+      "cable/train/good/171",
+      "cable/train/good/177",
+      "cable/train/good/202"
+    ]
+  },
+  {
+    "n_target": 20,
+    "draw": 1,
+    "ids": [
+      "cable/train/good/026",
+      "cable/train/good/039",
+      "cable/train/good/042",
+      "cable/train/good/045",
+      "cable/train/good/048",
+      "cable/train/good/059",
+      "cable/train/good/074",
+      "cable/train/good/089",
+      "cable/train/good/107",
+      "cable/train/good/112",
+      "cable/train/good/120",
+      "cable/train/good/135",
+      "cable/train/good/144",
+      "cable/train/good/146",
+      "cable/train/good/148",
+      "cable/train/good/156",
+      "cable/train/good/171",
+      "cable/train/good/176",
+      "cable/train/good/186",
+      "cable/train/good/202"
+    ]
+  },
+  {
+    "n_target": 20,
+    "draw": 2,
+    "ids": [
+      "cable/train/good/000",
+      "cable/train/good/011",
+      "cable/train/good/026",
+      "cable/train/good/032",
+      "cable/train/good/039",
+      "cable/train/good/048",
+      "cable/train/good/059",
+      "cable/train/good/061",
+      "cable/train/good/071",
+      "cable/train/good/074",
+      "cable/train/good/082",
+      "cable/train/good/107",
+      "cable/train/good/112",
+      "cable/train/good/114",
+      "cable/train/good/134",
+      "cable/train/good/144",
+      "cable/train/good/146",
+      "cable/train/good/148",
+      "cable/train/good/176",
+      "cable/train/good/177"
+    ]
+  },
+  {
+    "n_target": 50,
+    "draw": 0,
+    "ids": [
+      "cable/train/good/000",
+      "cable/train/good/011",
+      "cable/train/good/026",
+      "cable/train/good/032",
+      "cable/train/good/038",
+      "cable/train/good/039",
+      "cable/train/good/042",
+      "cable/train/good/045",
+      "cable/train/good/048",
+      "cable/train/good/052",
+      "cable/train/good/053",
+      "cable/train/good/059",
+      "cable/train/good/061",
+      "cable/train/good/067",
+      "cable/train/good/071",
+      "cable/train/good/074",
+      "cable/train/good/081",
+      "cable/train/good/082",
+      "cable/train/good/089",
+      "cable/train/good/107",
+      "cable/train/good/110",
+      "cable/train/good/112",
+      "cable/train/good/114",
+      "cable/train/good/115",
+      "cable/train/good/116",
+      "cable/train/good/119",
+      "cable/train/good/120",
+      "cable/train/good/131",
+      "cable/train/good/134",
+      "cable/train/good/135",
+      "cable/train/good/141",
+      "cable/train/good/144",
+      "cable/train/good/145",
+      "cable/train/good/146",
+      "cable/train/good/148",
+      "cable/train/good/155",
+      "cable/train/good/156",
+      "cable/train/good/171",
+      "cable/train/good/173",
+      "cable/train/good/174",
+      "cable/train/good/176",
+      "cable/train/good/177",
+      "cable/train/good/183",
+      "cable/train/good/184",
+      "cable/train/good/186",
+      "cable/train/good/189",
+      "cable/train/good/202",
+      "cable/train/good/214",
+      "cable/train/good/218",
+      "cable/train/good/223"
+    ]
+  }
+]

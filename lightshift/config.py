@@ -25,8 +25,17 @@ class RunConfig:
     channel_stats: bool = False
     backbone: str = "wrn50"
     preprocess: str = "none"
+    protocol: str = "pilot"
 
     def __post_init__(self):
+        if self.protocol not in ("pilot", "sp3", "sp4", "sp5"):
+            raise ValueError(f"Protocole inconnu : {self.protocol}")
+        if self.protocol == "sp4" and self.preprocess != "none":
+            raise ValueError("La comparaison B1 utilise le prétraitement de référence")
+        if self.protocol == "sp5" and (self.preprocess != "none" or self.channel_stats):
+            raise ValueError("La confirmation SP5 utilise les cartes du backbone sans B0")
+        if self.protocol == "sp3" and (self.backbone != "wrn50" or self.preprocess != "none" or self.channel_stats):
+            raise ValueError("SP3 utilise WideResNet-50 sans B0 ni export des statistiques du pilote")
         if not self.run_name or not self.categories:
             raise ValueError("run_name et categories sont obligatoires")
         ok = self.reserve == "auto" or (
@@ -47,7 +56,10 @@ class RunConfig:
             raise ValueError(f"preprocess inconnu : {self.preprocess!r} (attendu : {', '.join(PREPROCESSES)})")
 
     def to_dict(self) -> dict:
-        return {**asdict(self), "categories": list(self.categories)}
+        data = {**asdict(self), "categories": list(self.categories)}
+        if self.protocol == "pilot":
+            del data["protocol"]  # Compatibilité avec les dossiers de phase B existants.
+        return data
 
 
 def load_config(path: Path | str) -> RunConfig:

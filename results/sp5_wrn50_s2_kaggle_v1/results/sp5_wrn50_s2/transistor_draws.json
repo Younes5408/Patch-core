@@ -1,0 +1,238 @@
+[
+  {
+    "n_target": 1,
+    "draw": 0,
+    "ids": [
+      "transistor/train/good/179"
+    ]
+  },
+  {
+    "n_target": 1,
+    "draw": 1,
+    "ids": [
+      "transistor/train/good/143"
+    ]
+  },
+  {
+    "n_target": 1,
+    "draw": 2,
+    "ids": [
+      "transistor/train/good/210"
+    ]
+  },
+  {
+    "n_target": 5,
+    "draw": 0,
+    "ids": [
+      "transistor/train/good/053",
+      "transistor/train/good/071",
+      "transistor/train/good/120",
+      "transistor/train/good/179",
+      "transistor/train/good/180"
+    ]
+  },
+  {
+    "n_target": 5,
+    "draw": 1,
+    "ids": [
+      "transistor/train/good/061",
+      "transistor/train/good/071",
+      "transistor/train/good/078",
+      "transistor/train/good/141",
+      "transistor/train/good/200"
+    ]
+  },
+  {
+    "n_target": 5,
+    "draw": 2,
+    "ids": [
+      "transistor/train/good/052",
+      "transistor/train/good/082",
+      "transistor/train/good/151",
+      "transistor/train/good/167",
+      "transistor/train/good/212"
+    ]
+  },
+  {
+    "n_target": 10,
+    "draw": 0,
+    "ids": [
+      "transistor/train/good/039",
+      "transistor/train/good/059",
+      "transistor/train/good/075",
+      "transistor/train/good/082",
+      "transistor/train/good/098",
+      "transistor/train/good/120",
+      "transistor/train/good/148",
+      "transistor/train/good/153",
+      "transistor/train/good/162",
+      "transistor/train/good/180"
+    ]
+  },
+  {
+    "n_target": 10,
+    "draw": 1,
+    "ids": [
+      "transistor/train/good/052",
+      "transistor/train/good/080",
+      "transistor/train/good/089",
+      "transistor/train/good/093",
+      "transistor/train/good/113",
+      "transistor/train/good/143",
+      "transistor/train/good/148",
+      "transistor/train/good/175",
+      "transistor/train/good/179",
+      "transistor/train/good/184"
+    ]
+  },
+  {
+    "n_target": 10,
+    "draw": 2,
+    "ids": [
+      "transistor/train/good/011",
+      "transistor/train/good/052",
+      "transistor/train/good/059",
+      "transistor/train/good/069",
+      "transistor/train/good/071",
+      "transistor/train/good/086",
+      "transistor/train/good/089",
+      "transistor/train/good/108",
+      "transistor/train/good/134",
+      "transistor/train/good/167"
+    ]
+  },
+  {
+    "n_target": 20,
+    "draw": 0,
+    "ids": [
+      "transistor/train/good/039",
+      "transistor/train/good/042",
+      "transistor/train/good/061",
+      "transistor/train/good/067",
+      "transistor/train/good/069",
+      "transistor/train/good/071",
+      "transistor/train/good/080",
+      "transistor/train/good/098",
+      "transistor/train/good/120",
+      "transistor/train/good/134",
+      "transistor/train/good/138",
+      "transistor/train/good/143",
+      "transistor/train/good/148",
+      "transistor/train/good/153",
+      "transistor/train/good/162",
+      "transistor/train/good/177",
+      "transistor/train/good/184",
+      "transistor/train/good/200",
+      "transistor/train/good/204",
+      "transistor/train/good/210"
+    ]
+  },
+  {
+    "n_target": 20,
+    "draw": 1,
+    "ids": [
+      "transistor/train/good/000",
+      "transistor/train/good/026",
+      "transistor/train/good/032",
+      "transistor/train/good/038",
+      "transistor/train/good/042",
+      "transistor/train/good/045",
+      "transistor/train/good/067",
+      "transistor/train/good/069",
+      "transistor/train/good/071",
+      "transistor/train/good/086",
+      "transistor/train/good/120",
+      "transistor/train/good/134",
+      "transistor/train/good/151",
+      "transistor/train/good/154",
+      "transistor/train/good/162",
+      "transistor/train/good/175",
+      "transistor/train/good/180",
+      "transistor/train/good/184",
+      "transistor/train/good/200",
+      "transistor/train/good/207"
+    ]
+  },
+  {
+    "n_target": 20,
+    "draw": 2,
+    "ids": [
+      "transistor/train/good/011",
+      "transistor/train/good/032",
+      "transistor/train/good/039",
+      "transistor/train/good/048",
+      "transistor/train/good/059",
+      "transistor/train/good/067",
+      "transistor/train/good/069",
+      "transistor/train/good/080",
+      "transistor/train/good/089",
+      "transistor/train/good/107",
+      "transistor/train/good/120",
+      "transistor/train/good/142",
+      "transistor/train/good/143",
+      "transistor/train/good/148",
+      "transistor/train/good/154",
+      "transistor/train/good/167",
+      "transistor/train/good/179",
+      "transistor/train/good/200",
+      "transistor/train/good/210",
+      "transistor/train/good/212"
+    ]
+  },
+  {
+    "n_target": 50,
+    "draw": 0,
+    "ids": [
+      "transistor/train/good/000",
+      "transistor/train/good/011",
+      "transistor/train/good/026",
+      "transistor/train/good/032",
+      "transistor/train/good/038",
+      "transistor/train/good/039",
+      "transistor/train/good/042",
+      "transistor/train/good/045",
+      "transistor/train/good/048",
+      "transistor/train/good/052",
+      "transistor/train/good/053",
+      "transistor/train/good/059",
+      "transistor/train/good/061",
+      "transistor/train/good/067",
+      "transistor/train/good/069",
+      "transistor/train/good/071",
+      "transistor/train/good/075",
+      "transistor/train/good/078",
+      "transistor/train/good/080",
+      "transistor/train/good/082",
+      "transistor/train/good/086",
+      "transistor/train/good/089",
+      "transistor/train/good/093",
+      "transistor/train/good/098",
+      "transistor/train/good/107",
+      "transistor/train/good/108",
+      "transistor/train/good/113",
+      "transistor/train/good/120",
+      "transistor/train/good/127",
+      "transistor/train/good/134",
+      "transistor/train/good/138",
+      "transistor/train/good/141",
+      "transistor/train/good/142",
+      "transistor/train/good/143",
+      "transistor/train/good/148",
+      "transistor/train/good/151",
+      "transistor/train/good/153",
+      "transistor/train/good/154",
+      "transistor/train/good/162",
+      "transistor/train/good/167",
+      "transistor/train/good/175",
+      "transistor/train/good/177",
+      "transistor/train/good/179",
+      "transistor/train/good/180",
+      "transistor/train/good/184",
+      "transistor/train/good/200",
+      "transistor/train/good/204",
+      "transistor/train/good/207",
+      "transistor/train/good/210",
+      "transistor/train/good/212"
+    ]
+  }
+]

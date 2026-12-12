@@ -1,0 +1,156 @@
+LightShift-PatchCore : ce qu'on a fait et ce qu'on a obtenu
+=============================================================
+(état au 2026-11-16, après les premiers runs sur Kaggle)
+
+1. LE PROBLÈME
+--------------
+On veut détecter automatiquement les pièces défectueuses à partir de photos (jeu de données
+MVTec AD). Le modèle apprend uniquement à quoi ressemble une pièce normale ; tout ce qui s'en
+écarte est signalé. La question du projet : que se passe-t-il quand l'éclairage change entre
+le moment où le modèle a appris et le moment où il inspecte les pièces ?
+
+2. LA MÉTHODE
+-------------
+- Modèle : PatchCore. Un réseau WideResNet-50 déjà entraîné sur ImageNet (et figé) décrit chaque
+  petit morceau d'image. On garde les descriptions des images normales dans une « banque de
+  mémoire ». Une pièce est suspecte si l'un de ses morceaux est loin de tout ce que contient la
+  banque. Pas d'entraînement par gradient : le modèle est déterministe et reproductible.
+- Les images sont séparées en trois groupes disjoints (vérifié automatiquement) :
+  la banque (apprentissage), une réserve de calibration (images normales qui servent à fixer le
+  seuil de décision) et le test. Le seuil n'est jamais réglé sur le test.
+- On simule des changements d'éclairage par calcul : gamma, luminosité, contraste, température de
+  couleur, ombrage, chacun à plusieurs intensités.
+- Les règles pour juger les résultats ont été écrites et datées AVANT toute mesure
+  (docs/hypotheses.md), pour ne pas pouvoir les ajuster après coup.
+
+3. ÉTAPE 1 : VÉRIFIER QUE NOTRE PATCHCORE EST CORRECT (GO/NO-GO 1)
+-----------------------------------------------------------------
+Sous éclairage normal, sur GPU Kaggle (Tesla T4), comparé aux chiffres de l'article original
+(Roth et al., CVPR 2022). Critère : moins de 1 point d'écart.
+
+  Catégorie   AUROC image (nous / article)   AUROC pixel (nous / article)
+  bottle      100,00 / 100                   98,65 / 98,6
+  capsule      98,09 / 97,8                  98,86 / 98,9
+  carpet       98,72 / 98,7                  98,99 / 99,1
+
+Tous les écarts sont inférieurs à 0,3 point : notre implémentation reproduit l'article.
+Reste à faire : le recoupement avec la bibliothèque anomalib (bloqué, la session Kaggle n'avait
+pas accès à Internet pour l'installer).
+
+4. ÉTAPE 2 : PHASE A DU PILOTE (3 catégories, 11 éclairages de validation)
+-------------------------------------------------------------------------
+Deux mesures complémentaires :
+- AUROC : le modèle range-t-il encore les pièces défectueuses au-dessus des normales ?
+  (100 = parfait, 50 = hasard)
+- Le seuil fixé sous éclairage normal : combien de pièces NORMALES sont rejetées à tort
+  (taux de fausses alarmes) une fois l'éclairage changé ?
+
+Résultats principaux (intervalles de confiance à 95 % dans le visuel) :
+
+a) Le seuil s'effondre presque partout.
+   Sous éclairage normal, 4 à 46 % de fausses alarmes selon la catégorie. Dès que l'éclairage
+   change un peu plus fort (sévérité 2), on passe à 100 % de fausses alarmes dans la grande
+   majorité des cas : TOUTES les pièces normales sont rejetées. En usine, la ligne s'arrêterait.
+
+b) Le classement résiste souvent, mais pas toujours.
+   - bottle et carpet : l'AUROC reste entre 84 et 100 ; le modèle « voit » encore les défauts,
+     c'est le seuil qui est faux.
+   - capsule : sous gamma fort et sous forte luminosité, l'AUROC tombe à 43-53, c'est-à-dire au
+     niveau du hasard. Là, le modèle lui-même est aveuglé.
+   - L'ombrage est le décalage le plus nuisible au classement (chute médiane de 16 points d'AUROC).
+
+c) QR1 : la dérive des statistiques du réseau prédit la perte de performance.
+   Corrélation de Spearman entre la dérive des caractéristiques et l'AUROC :
+   médiane -0,79 (prédiction : <= -0,7) -> tenue sur ces 3 catégories.
+   (carpet -0,90, capsule -0,79, bottle -0,22 : bottle est presque toujours à 100, donc peu de
+   variation à expliquer.)
+
+5. UN POINT IMPORTANT À DÉCIDER
+------------------------------
+La règle de la phase A, écrite à l'avance, mesure la dégradation par la chute du score F1 au seuil
+fixé (seuil de 10 points). Selon cette règle, la dégradation n'est PAS nette (chute médiane
+d'environ 7 points). Pourtant les fausses alarmes passent à 100 %.
+
+Pourquoi ? Dans le test de MVTec, les pièces défectueuses sont majoritaires (par exemple 63
+défectueuses pour 20 normales dans bottle). Un modèle qui rejette TOUT obtient quand même un F1
+d'environ 86 %. Le F1 cache donc l'effondrement du seuil.
+
+C'est exactement le cas prévu par le protocole : la phase A sert à régler les choses avant de
+mesurer pour de bon. Proposition : consigner, datée, une règle complémentaire basée sur le taux
+de fausses alarmes (ou un F1 équilibré entre classes) AVANT la phase B, sans toucher aux
+résultats déjà obtenus. Décision à prendre avec l'encadrant.
+
+6. CE QUI RESTE
+---------------
+- Recoupement anomalib (nécessite Internet sur Kaggle : vérification du téléphone du compte).
+- Décision sur la règle du point 5, puis phase B : 15 catégories, conditions de test.
+- Ensuite les corrections : B1 (banque enrichie), B2 (alignement des statistiques),
+  B3 (seuil conforme), et B4 (adaptateur) si elles ne suffisent pas.
+
+7. ÉTAPE 3 (2026-11-22) : CHANGER DE RÉSEAU (DINOv2) ET NORMALISER L'IMAGE (B0)
+--------------------------------------------------------------------------------
+Mêmes 3 catégories, mêmes 11 éclairages de validation, mêmes images que la phase A. Les règles de
+décision (H-B et H-B0) avaient été écrites et datées dans docs/hypotheses.md AVANT les runs.
+
+a) DINOv2 ViT-S/14 à la place de WideResNet-50 (tout le reste de PatchCore inchangé).
+   - Sous éclairage normal : AUROC médiane 99,8 contre 98,6 (pas de perte, même un léger gain).
+   - Sous éclairage changé : chute médiane d'AUROC 0,08 point contre 1,82 (-96 %).
+   - Fausses alarmes au seuil d'origine sous éclairage changé : 25 % (médiane) contre 100 %.
+   - Seul l'ombrage dégrade encore un peu le classement (chute médiane 1,6 point contre 4,3).
+   -> Règle H-B tenue : DINOv2 est retenu. La suite (B2, B3, B1) se fera sur les deux réseaux.
+   Explication : DINOv2 a été entraîné à reconnaître la même image malgré des changements de
+   couleur et de luminosité ; ses descriptions bougent donc beaucoup moins quand l'éclairage change.
+
+b) B0 : balance des blancs + égalisation locale du contraste (CLAHE) avant le réseau.
+   - Corrige bien le changement de couleur (75 % de la perte récupérée), un peu le gamma (33 %),
+     presque pas la luminosité forte (les pixels saturés sont perdus) ni le contraste (26 %).
+   - Aggrave l'ombrage (chute 7,1 points contre 4,3).
+   -> Règle H-B0 réfutée (37 % récupérés en médiane sur les décalages globaux, il en fallait 50 %).
+   Ce résultat négatif est utile : une simple normalisation de l'image ne suffit pas, il faut agir
+   sur les caractéristiques du réseau (B2) ou changer de réseau.
+
+c) Limites : 3 catégories, une graine, conditions de validation. La confirmation se fera sur les
+   15 catégories et les conditions de test (phase B), avec les mêmes règles.
+
+Fichiers :
+- Résultats bruts : results/vanilla_repro_20261116-091608/,
+  results/pilot_validation_20261116-091629/, results/sp2b_dinov2_20261122-143501/ et
+  results/b0_validation_20261122-143437/
+- Comparaison et graphiques : results/analyse_sp2b_b0_20261122/
+- Graphiques et explications détaillées : notebooks/pilote_qr1_qr2.ipynb
+
+8. ÉTAPE 4 (2026-11-23 à 2026-11-25) : PHASE B, LES 15 CATÉGORIES
+-----------------------------------------------------------------
+Avant les runs, deux règles ont été ajoutées et datées dans docs/hypotheses.md (commits 4f8de2a et
+833f3db, poussés sur GitHub avant toute lecture des résultats) :
+- phase A : la dégradation se juge aussi par la hausse des fausses alarmes (> 20 points) ;
+- QR2-FPR : « le classement tient (AUROC −5 points au plus) mais les fausses alarmes montent de plus
+  de 20 points ». QR1 et QR2 n'ont pas été modifiées.
+
+Résultats, 15 catégories, 15 éclairages de test, sévérité 2 pour QR2 :
+
+  Mesure                                   WRN-50     DINOv2
+  AUROC sous éclairage normal (médiane)    99,4       99,7
+  Chute d'AUROC sous décalage (médiane)    0,47       0,08
+  Fausses alarmes, éclairage normal        14 %       6 %
+  Fausses alarmes sous décalage            90 %       21 %
+
+a) QR2 (règle d'origine) : réfutée pour les deux réseaux, sur la seule condition du F1 (chute de 6,4
+   points au lieu de 20). C'est le biais du F1 identifié en phase A.
+b) QR2-FPR : tenue pour WRN-50. Le classement ne bouge presque pas (−0,5 point d'AUROC) mais les
+   fausses alarmes montent de 54 points : c'est le seuil qui casse, pas le modèle.
+   Pour DINOv2 : non tenue (+7 points seulement), parce que DINOv2 casse beaucoup moins, sauf sous
+   l'ombrage (+53 points).
+c) QR1 : réfutée de peu pour WRN-50 (ρ médian −0,67, il fallait −0,7). Elle marche bien sur 7
+   catégories (carpet −0,89, pill −0,88…), pas sur celles dont l'AUROC ne bouge pas (grid, zipper,
+   screw).
+   Exploratoire : la dérive prédit très bien les fausses alarmes (ρ médian +0,79 pour WRN-50, +0,86
+   pour DINOv2). Surveiller la dérive avertirait donc que le seuil va casser.
+d) H-B confirmée sur les 15 catégories : DINOv2 réduit la chute d'AUROC de 82 %. Il reste deux
+   points faibles : capsule sous forte luminosité (AUROC au niveau du hasard) et screw (chute de 7,9).
+e) Problème découvert : même sans changement d'éclairage, le seuil rate sa cible de 10 % de fausses
+   alarmes dans plusieurs catégories (leather 88 %, carpet 46 %, wood 42 %). Les images normales du
+   test ne ressemblent pas tout à fait à celles de l'entraînement. Ce point compte pour B3.
+
+Fichiers : results/pilot_20261123-083709/, results/pilot_dinov2_20261123-163145/,
+results/analyse_phase_b_20261125/ (verdicts.json, tableaux, deux figures).

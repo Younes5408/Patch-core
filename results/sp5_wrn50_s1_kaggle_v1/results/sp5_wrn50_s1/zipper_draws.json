@@ -1,0 +1,238 @@
+[
+  {
+    "n_target": 1,
+    "draw": 0,
+    "ids": [
+      "zipper/train/good/222"
+    ]
+  },
+  {
+    "n_target": 1,
+    "draw": 1,
+    "ids": [
+      "zipper/train/good/158"
+    ]
+  },
+  {
+    "n_target": 1,
+    "draw": 2,
+    "ids": [
+      "zipper/train/good/143"
+    ]
+  },
+  {
+    "n_target": 5,
+    "draw": 0,
+    "ids": [
+      "zipper/train/good/013",
+      "zipper/train/good/019",
+      "zipper/train/good/108",
+      "zipper/train/good/125",
+      "zipper/train/good/177"
+    ]
+  },
+  {
+    "n_target": 5,
+    "draw": 1,
+    "ids": [
+      "zipper/train/good/008",
+      "zipper/train/good/024",
+      "zipper/train/good/043",
+      "zipper/train/good/070",
+      "zipper/train/good/105"
+    ]
+  },
+  {
+    "n_target": 5,
+    "draw": 2,
+    "ids": [
+      "zipper/train/good/001",
+      "zipper/train/good/014",
+      "zipper/train/good/113",
+      "zipper/train/good/140",
+      "zipper/train/good/204"
+    ]
+  },
+  {
+    "n_target": 10,
+    "draw": 0,
+    "ids": [
+      "zipper/train/good/001",
+      "zipper/train/good/020",
+      "zipper/train/good/031",
+      "zipper/train/good/059",
+      "zipper/train/good/108",
+      "zipper/train/good/125",
+      "zipper/train/good/130",
+      "zipper/train/good/134",
+      "zipper/train/good/173",
+      "zipper/train/good/182"
+    ]
+  },
+  {
+    "n_target": 10,
+    "draw": 1,
+    "ids": [
+      "zipper/train/good/019",
+      "zipper/train/good/078",
+      "zipper/train/good/099",
+      "zipper/train/good/108",
+      "zipper/train/good/125",
+      "zipper/train/good/134",
+      "zipper/train/good/158",
+      "zipper/train/good/173",
+      "zipper/train/good/177",
+      "zipper/train/good/213"
+    ]
+  },
+  {
+    "n_target": 10,
+    "draw": 2,
+    "ids": [
+      "zipper/train/good/005",
+      "zipper/train/good/022",
+      "zipper/train/good/024",
+      "zipper/train/good/105",
+      "zipper/train/good/124",
+      "zipper/train/good/134",
+      "zipper/train/good/140",
+      "zipper/train/good/156",
+      "zipper/train/good/158",
+      "zipper/train/good/213"
+    ]
+  },
+  {
+    "n_target": 20,
+    "draw": 0,
+    "ids": [
+      "zipper/train/good/001",
+      "zipper/train/good/007",
+      "zipper/train/good/008",
+      "zipper/train/good/013",
+      "zipper/train/good/014",
+      "zipper/train/good/019",
+      "zipper/train/good/020",
+      "zipper/train/good/022",
+      "zipper/train/good/023",
+      "zipper/train/good/052",
+      "zipper/train/good/059",
+      "zipper/train/good/063",
+      "zipper/train/good/108",
+      "zipper/train/good/111",
+      "zipper/train/good/140",
+      "zipper/train/good/158",
+      "zipper/train/good/173",
+      "zipper/train/good/177",
+      "zipper/train/good/190",
+      "zipper/train/good/204"
+    ]
+  },
+  {
+    "n_target": 20,
+    "draw": 1,
+    "ids": [
+      "zipper/train/good/005",
+      "zipper/train/good/007",
+      "zipper/train/good/013",
+      "zipper/train/good/019",
+      "zipper/train/good/023",
+      "zipper/train/good/024",
+      "zipper/train/good/029",
+      "zipper/train/good/031",
+      "zipper/train/good/059",
+      "zipper/train/good/063",
+      "zipper/train/good/086",
+      "zipper/train/good/088",
+      "zipper/train/good/134",
+      "zipper/train/good/140",
+      "zipper/train/good/143",
+      "zipper/train/good/156",
+      "zipper/train/good/190",
+      "zipper/train/good/219",
+      "zipper/train/good/222",
+      "zipper/train/good/237"
+    ]
+  },
+  {
+    "n_target": 20,
+    "draw": 2,
+    "ids": [
+      "zipper/train/good/001",
+      "zipper/train/good/008",
+      "zipper/train/good/020",
+      "zipper/train/good/021",
+      "zipper/train/good/031",
+      "zipper/train/good/059",
+      "zipper/train/good/063",
+      "zipper/train/good/086",
+      "zipper/train/good/099",
+      "zipper/train/good/108",
+      "zipper/train/good/134",
+      "zipper/train/good/143",
+      "zipper/train/good/157",
+      "zipper/train/good/158",
+      "zipper/train/good/166",
+      "zipper/train/good/190",
+      "zipper/train/good/191",
+      "zipper/train/good/213",
+      "zipper/train/good/236",
+      "zipper/train/good/237"
+    ]
+  },
+  {
+    "n_target": 50,
+    "draw": 0,
+    "ids": [
+      "zipper/train/good/001",
+      "zipper/train/good/005",
+      "zipper/train/good/007",
+      "zipper/train/good/008",
+      "zipper/train/good/013",
+      "zipper/train/good/014",
+      "zipper/train/good/019",
+      "zipper/train/good/020",
+      "zipper/train/good/021",
+      "zipper/train/good/022",
+      "zipper/train/good/023",
+      "zipper/train/good/024",
+      "zipper/train/good/029",
+      "zipper/train/good/031",
+      "zipper/train/good/043",
+      "zipper/train/good/052",
+      "zipper/train/good/059",
+      "zipper/train/good/063",
+      "zipper/train/good/070",
+      "zipper/train/good/078",
+      "zipper/train/good/086",
+      "zipper/train/good/088",
+      "zipper/train/good/099",
+      "zipper/train/good/105",
+      "zipper/train/good/108",
+      "zipper/train/good/111",
+      "zipper/train/good/113",
+      "zipper/train/good/124",
+      "zipper/train/good/125",
+      "zipper/train/good/130",
+      "zipper/train/good/134",
+      "zipper/train/good/140",
+      "zipper/train/good/143",
+      "zipper/train/good/156",
+      "zipper/train/good/157",
+      "zipper/train/good/158",
+      "zipper/train/good/166",
+      "zipper/train/good/171",
+      "zipper/train/good/173",
+      "zipper/train/good/177",
+      "zipper/train/good/182",
+      "zipper/train/good/190",
+      "zipper/train/good/191",
+      "zipper/train/good/204",
+      "zipper/train/good/211",
+      "zipper/train/good/213",
+      "zipper/train/good/219",
+      "zipper/train/good/222",
+      "zipper/train/good/236",
+      "zipper/train/good/237"
+    ]
+  }
+]

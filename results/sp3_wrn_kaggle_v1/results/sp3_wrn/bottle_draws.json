@@ -1,0 +1,238 @@
+[
+  {
+    "n_target": 1,
+    "draw": 0,
+    "ids": [
+      "bottle/train/good/142"
+    ]
+  },
+  {
+    "n_target": 1,
+    "draw": 1,
+    "ids": [
+      "bottle/train/good/080"
+    ]
+  },
+  {
+    "n_target": 1,
+    "draw": 2,
+    "ids": [
+      "bottle/train/good/185"
+    ]
+  },
+  {
+    "n_target": 5,
+    "draw": 0,
+    "ids": [
+      "bottle/train/good/006",
+      "bottle/train/good/091",
+      "bottle/train/good/124",
+      "bottle/train/good/179",
+      "bottle/train/good/195"
+    ]
+  },
+  {
+    "n_target": 5,
+    "draw": 1,
+    "ids": [
+      "bottle/train/good/065",
+      "bottle/train/good/116",
+      "bottle/train/good/119",
+      "bottle/train/good/160",
+      "bottle/train/good/165"
+    ]
+  },
+  {
+    "n_target": 5,
+    "draw": 2,
+    "ids": [
+      "bottle/train/good/005",
+      "bottle/train/good/039",
+      "bottle/train/good/116",
+      "bottle/train/good/119",
+      "bottle/train/good/142"
+    ]
+  },
+  {
+    "n_target": 10,
+    "draw": 0,
+    "ids": [
+      "bottle/train/good/005",
+      "bottle/train/good/017",
+      "bottle/train/good/041",
+      "bottle/train/good/080",
+      "bottle/train/good/091",
+      "bottle/train/good/137",
+      "bottle/train/good/141",
+      "bottle/train/good/163",
+      "bottle/train/good/164",
+      "bottle/train/good/195"
+    ]
+  },
+  {
+    "n_target": 10,
+    "draw": 1,
+    "ids": [
+      "bottle/train/good/000",
+      "bottle/train/good/017",
+      "bottle/train/good/091",
+      "bottle/train/good/116",
+      "bottle/train/good/137",
+      "bottle/train/good/160",
+      "bottle/train/good/162",
+      "bottle/train/good/163",
+      "bottle/train/good/175",
+      "bottle/train/good/194"
+    ]
+  },
+  {
+    "n_target": 10,
+    "draw": 2,
+    "ids": [
+      "bottle/train/good/065",
+      "bottle/train/good/072",
+      "bottle/train/good/084",
+      "bottle/train/good/090",
+      "bottle/train/good/091",
+      "bottle/train/good/140",
+      "bottle/train/good/149",
+      "bottle/train/good/162",
+      "bottle/train/good/163",
+      "bottle/train/good/194"
+    ]
+  },
+  {
+    "n_target": 20,
+    "draw": 0,
+    "ids": [
+      "bottle/train/good/005",
+      "bottle/train/good/041",
+      "bottle/train/good/072",
+      "bottle/train/good/083",
+      "bottle/train/good/084",
+      "bottle/train/good/090",
+      "bottle/train/good/091",
+      "bottle/train/good/093",
+      "bottle/train/good/094",
+      "bottle/train/good/109",
+      "bottle/train/good/119",
+      "bottle/train/good/137",
+      "bottle/train/good/140",
+      "bottle/train/good/149",
+      "bottle/train/good/160",
+      "bottle/train/good/164",
+      "bottle/train/good/178",
+      "bottle/train/good/185",
+      "bottle/train/good/194",
+      "bottle/train/good/200"
+    ]
+  },
+  {
+    "n_target": 20,
+    "draw": 1,
+    "ids": [
+      "bottle/train/good/006",
+      "bottle/train/good/041",
+      "bottle/train/good/054",
+      "bottle/train/good/060",
+      "bottle/train/good/065",
+      "bottle/train/good/072",
+      "bottle/train/good/083",
+      "bottle/train/good/093",
+      "bottle/train/good/109",
+      "bottle/train/good/112",
+      "bottle/train/good/119",
+      "bottle/train/good/140",
+      "bottle/train/good/142",
+      "bottle/train/good/152",
+      "bottle/train/good/160",
+      "bottle/train/good/162",
+      "bottle/train/good/179",
+      "bottle/train/good/187",
+      "bottle/train/good/194",
+      "bottle/train/good/206"
+    ]
+  },
+  {
+    "n_target": 20,
+    "draw": 2,
+    "ids": [
+      "bottle/train/good/000",
+      "bottle/train/good/005",
+      "bottle/train/good/017",
+      "bottle/train/good/039",
+      "bottle/train/good/054",
+      "bottle/train/good/071",
+      "bottle/train/good/080",
+      "bottle/train/good/105",
+      "bottle/train/good/112",
+      "bottle/train/good/116",
+      "bottle/train/good/131",
+      "bottle/train/good/137",
+      "bottle/train/good/152",
+      "bottle/train/good/159",
+      "bottle/train/good/160",
+      "bottle/train/good/163",
+      "bottle/train/good/164",
+      "bottle/train/good/179",
+      "bottle/train/good/187",
+      "bottle/train/good/206"
+    ]
+  },
+  {
+    "n_target": 50,
+    "draw": 0,
+    "ids": [
+      "bottle/train/good/000",
+      "bottle/train/good/005",
+      "bottle/train/good/006",
+      "bottle/train/good/017",
+      "bottle/train/good/025",
+      "bottle/train/good/039",
+      "bottle/train/good/041",
+      "bottle/train/good/054",
+      "bottle/train/good/060",
+      "bottle/train/good/065",
+      "bottle/train/good/068",
+      "bottle/train/good/071",
+      "bottle/train/good/072",
+      "bottle/train/good/080",
+      "bottle/train/good/083",
+      "bottle/train/good/084",
+      "bottle/train/good/090",
+      "bottle/train/good/091",
+      "bottle/train/good/092",
+      "bottle/train/good/093",
+      "bottle/train/good/094",
+      "bottle/train/good/105",
+      "bottle/train/good/109",
+      "bottle/train/good/112",
+      "bottle/train/good/116",
+      "bottle/train/good/119",
+      "bottle/train/good/124",
+      "bottle/train/good/131",
+      "bottle/train/good/137",
+      "bottle/train/good/140",
+      "bottle/train/good/141",
+      "bottle/train/good/142",
+      "bottle/train/good/149",
+      "bottle/train/good/152",
+      "bottle/train/good/158",
+      "bottle/train/good/159",
+      "bottle/train/good/160",
+      "bottle/train/good/162",
+      "bottle/train/good/163",
+      "bottle/train/good/164",
+      "bottle/train/good/165",
+      "bottle/train/good/175",
+      "bottle/train/good/178",
+      "bottle/train/good/179",
+      "bottle/train/good/185",
+      "bottle/train/good/187",
+      "bottle/train/good/194",
+      "bottle/train/good/195",
+      "bottle/train/good/200",
+      "bottle/train/good/206"
+    ]
+  }
+]

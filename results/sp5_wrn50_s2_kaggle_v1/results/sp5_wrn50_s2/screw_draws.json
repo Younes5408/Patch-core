@@ -1,0 +1,238 @@
+[
+  {
+    "n_target": 1,
+    "draw": 0,
+    "ids": [
+      "screw/train/good/289"
+    ]
+  },
+  {
+    "n_target": 1,
+    "draw": 1,
+    "ids": [
+      "screw/train/good/081"
+    ]
+  },
+  {
+    "n_target": 1,
+    "draw": 2,
+    "ids": [
+      "screw/train/good/011"
+    ]
+  },
+  {
+    "n_target": 5,
+    "draw": 0,
+    "ids": [
+      "screw/train/good/053",
+      "screw/train/good/078",
+      "screw/train/good/179",
+      "screw/train/good/210",
+      "screw/train/good/215"
+    ]
+  },
+  {
+    "n_target": 5,
+    "draw": 1,
+    "ids": [
+      "screw/train/good/071",
+      "screw/train/good/200",
+      "screw/train/good/238",
+      "screw/train/good/291",
+      "screw/train/good/298"
+    ]
+  },
+  {
+    "n_target": 5,
+    "draw": 2,
+    "ids": [
+      "screw/train/good/032",
+      "screw/train/good/210",
+      "screw/train/good/238",
+      "screw/train/good/308",
+      "screw/train/good/310"
+    ]
+  },
+  {
+    "n_target": 10,
+    "draw": 0,
+    "ids": [
+      "screw/train/good/071",
+      "screw/train/good/079",
+      "screw/train/good/081",
+      "screw/train/good/130",
+      "screw/train/good/186",
+      "screw/train/good/196",
+      "screw/train/good/222",
+      "screw/train/good/279",
+      "screw/train/good/308",
+      "screw/train/good/310"
+    ]
+  },
+  {
+    "n_target": 10,
+    "draw": 1,
+    "ids": [
+      "screw/train/good/032",
+      "screw/train/good/090",
+      "screw/train/good/114",
+      "screw/train/good/126",
+      "screw/train/good/134",
+      "screw/train/good/155",
+      "screw/train/good/186",
+      "screw/train/good/215",
+      "screw/train/good/263",
+      "screw/train/good/271"
+    ]
+  },
+  {
+    "n_target": 10,
+    "draw": 2,
+    "ids": [
+      "screw/train/good/011",
+      "screw/train/good/031",
+      "screw/train/good/053",
+      "screw/train/good/082",
+      "screw/train/good/130",
+      "screw/train/good/155",
+      "screw/train/good/271",
+      "screw/train/good/289",
+      "screw/train/good/291",
+      "screw/train/good/300"
+    ]
+  },
+  {
+    "n_target": 20,
+    "draw": 0,
+    "ids": [
+      "screw/train/good/023",
+      "screw/train/good/032",
+      "screw/train/good/071",
+      "screw/train/good/078",
+      "screw/train/good/079",
+      "screw/train/good/081",
+      "screw/train/good/082",
+      "screw/train/good/130",
+      "screw/train/good/166",
+      "screw/train/good/168",
+      "screw/train/good/186",
+      "screw/train/good/196",
+      "screw/train/good/209",
+      "screw/train/good/215",
+      "screw/train/good/238",
+      "screw/train/good/244",
+      "screw/train/good/289",
+      "screw/train/good/300",
+      "screw/train/good/305",
+      "screw/train/good/310"
+    ]
+  },
+  {
+    "n_target": 20,
+    "draw": 1,
+    "ids": [
+      "screw/train/good/052",
+      "screw/train/good/067",
+      "screw/train/good/082",
+      "screw/train/good/126",
+      "screw/train/good/134",
+      "screw/train/good/168",
+      "screw/train/good/172",
+      "screw/train/good/179",
+      "screw/train/good/196",
+      "screw/train/good/200",
+      "screw/train/good/209",
+      "screw/train/good/210",
+      "screw/train/good/215",
+      "screw/train/good/229",
+      "screw/train/good/269",
+      "screw/train/good/271",
+      "screw/train/good/279",
+      "screw/train/good/291",
+      "screw/train/good/308",
+      "screw/train/good/310"
+    ]
+  },
+  {
+    "n_target": 20,
+    "draw": 2,
+    "ids": [
+      "screw/train/good/023",
+      "screw/train/good/052",
+      "screw/train/good/053",
+      "screw/train/good/081",
+      "screw/train/good/082",
+      "screw/train/good/134",
+      "screw/train/good/166",
+      "screw/train/good/172",
+      "screw/train/good/179",
+      "screw/train/good/196",
+      "screw/train/good/200",
+      "screw/train/good/210",
+      "screw/train/good/215",
+      "screw/train/good/229",
+      "screw/train/good/238",
+      "screw/train/good/244",
+      "screw/train/good/275",
+      "screw/train/good/282",
+      "screw/train/good/289",
+      "screw/train/good/310"
+    ]
+  },
+  {
+    "n_target": 50,
+    "draw": 0,
+    "ids": [
+      "screw/train/good/011",
+      "screw/train/good/012",
+      "screw/train/good/023",
+      "screw/train/good/031",
+      "screw/train/good/032",
+      "screw/train/good/048",
+      "screw/train/good/052",
+      "screw/train/good/053",
+      "screw/train/good/067",
+      "screw/train/good/071",
+      "screw/train/good/078",
+      "screw/train/good/079",
+      "screw/train/good/081",
+      "screw/train/good/082",
+      "screw/train/good/090",
+      "screw/train/good/113",
+      "screw/train/good/114",
+      "screw/train/good/118",
+      "screw/train/good/126",
+      "screw/train/good/130",
+      "screw/train/good/134",
+      "screw/train/good/155",
+      "screw/train/good/166",
+      "screw/train/good/168",
+      "screw/train/good/172",
+      "screw/train/good/179",
+      "screw/train/good/186",
+      "screw/train/good/196",
+      "screw/train/good/200",
+      "screw/train/good/209",
+      "screw/train/good/210",
+      "screw/train/good/215",
+      "screw/train/good/222",
+      "screw/train/good/229",
+      "screw/train/good/238",
+      "screw/train/good/244",
+      "screw/train/good/263",
+      "screw/train/good/269",
+      "screw/train/good/271",
+      "screw/train/good/272",
+      "screw/train/good/275",
+      "screw/train/good/279",
+      "screw/train/good/282",
+      "screw/train/good/289",
+      "screw/train/good/291",
+      "screw/train/good/298",
+      "screw/train/good/300",
+      "screw/train/good/305",
+      "screw/train/good/308",
+      "screw/train/good/310"
+    ]
+  }
+]

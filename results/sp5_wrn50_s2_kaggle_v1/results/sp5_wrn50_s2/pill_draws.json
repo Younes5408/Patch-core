@@ -1,0 +1,238 @@
+[
+  {
+    "n_target": 1,
+    "draw": 0,
+    "ids": [
+      "pill/train/good/114"
+    ]
+  },
+  {
+    "n_target": 1,
+    "draw": 1,
+    "ids": [
+      "pill/train/good/162"
+    ]
+  },
+  {
+    "n_target": 1,
+    "draw": 2,
+    "ids": [
+      "pill/train/good/067"
+    ]
+  },
+  {
+    "n_target": 5,
+    "draw": 0,
+    "ids": [
+      "pill/train/good/042",
+      "pill/train/good/071",
+      "pill/train/good/082",
+      "pill/train/good/147",
+      "pill/train/good/211"
+    ]
+  },
+  {
+    "n_target": 5,
+    "draw": 1,
+    "ids": [
+      "pill/train/good/038",
+      "pill/train/good/151",
+      "pill/train/good/162",
+      "pill/train/good/243",
+      "pill/train/good/250"
+    ]
+  },
+  {
+    "n_target": 5,
+    "draw": 2,
+    "ids": [
+      "pill/train/good/129",
+      "pill/train/good/142",
+      "pill/train/good/150",
+      "pill/train/good/169",
+      "pill/train/good/197"
+    ]
+  },
+  {
+    "n_target": 10,
+    "draw": 0,
+    "ids": [
+      "pill/train/good/005",
+      "pill/train/good/026",
+      "pill/train/good/031",
+      "pill/train/good/048",
+      "pill/train/good/052",
+      "pill/train/good/134",
+      "pill/train/good/142",
+      "pill/train/good/184",
+      "pill/train/good/201",
+      "pill/train/good/252"
+    ]
+  },
+  {
+    "n_target": 10,
+    "draw": 1,
+    "ids": [
+      "pill/train/good/026",
+      "pill/train/good/042",
+      "pill/train/good/067",
+      "pill/train/good/142",
+      "pill/train/good/147",
+      "pill/train/good/173",
+      "pill/train/good/176",
+      "pill/train/good/197",
+      "pill/train/good/211",
+      "pill/train/good/243"
+    ]
+  },
+  {
+    "n_target": 10,
+    "draw": 2,
+    "ids": [
+      "pill/train/good/005",
+      "pill/train/good/053",
+      "pill/train/good/071",
+      "pill/train/good/082",
+      "pill/train/good/118",
+      "pill/train/good/150",
+      "pill/train/good/176",
+      "pill/train/good/184",
+      "pill/train/good/199",
+      "pill/train/good/255"
+    ]
+  },
+  {
+    "n_target": 20,
+    "draw": 0,
+    "ids": [
+      "pill/train/good/005",
+      "pill/train/good/011",
+      "pill/train/good/038",
+      "pill/train/good/042",
+      "pill/train/good/048",
+      "pill/train/good/053",
+      "pill/train/good/071",
+      "pill/train/good/097",
+      "pill/train/good/108",
+      "pill/train/good/123",
+      "pill/train/good/129",
+      "pill/train/good/138",
+      "pill/train/good/150",
+      "pill/train/good/151",
+      "pill/train/good/176",
+      "pill/train/good/184",
+      "pill/train/good/199",
+      "pill/train/good/243",
+      "pill/train/good/257",
+      "pill/train/good/258"
+    ]
+  },
+  {
+    "n_target": 20,
+    "draw": 1,
+    "ids": [
+      "pill/train/good/026",
+      "pill/train/good/031",
+      "pill/train/good/038",
+      "pill/train/good/042",
+      "pill/train/good/047",
+      "pill/train/good/067",
+      "pill/train/good/071",
+      "pill/train/good/081",
+      "pill/train/good/082",
+      "pill/train/good/089",
+      "pill/train/good/097",
+      "pill/train/good/107",
+      "pill/train/good/134",
+      "pill/train/good/146",
+      "pill/train/good/150",
+      "pill/train/good/151",
+      "pill/train/good/173",
+      "pill/train/good/201",
+      "pill/train/good/257",
+      "pill/train/good/262"
+    ]
+  },
+  {
+    "n_target": 20,
+    "draw": 2,
+    "ids": [
+      "pill/train/good/038",
+      "pill/train/good/053",
+      "pill/train/good/067",
+      "pill/train/good/071",
+      "pill/train/good/081",
+      "pill/train/good/082",
+      "pill/train/good/108",
+      "pill/train/good/112",
+      "pill/train/good/129",
+      "pill/train/good/134",
+      "pill/train/good/138",
+      "pill/train/good/139",
+      "pill/train/good/155",
+      "pill/train/good/162",
+      "pill/train/good/173",
+      "pill/train/good/176",
+      "pill/train/good/199",
+      "pill/train/good/211",
+      "pill/train/good/252",
+      "pill/train/good/258"
+    ]
+  },
+  {
+    "n_target": 50,
+    "draw": 0,
+    "ids": [
+      "pill/train/good/005",
+      "pill/train/good/011",
+      "pill/train/good/026",
+      "pill/train/good/031",
+      "pill/train/good/038",
+      "pill/train/good/042",
+      "pill/train/good/047",
+      "pill/train/good/048",
+      "pill/train/good/052",
+      "pill/train/good/053",
+      "pill/train/good/061",
+      "pill/train/good/067",
+      "pill/train/good/071",
+      "pill/train/good/081",
+      "pill/train/good/082",
+      "pill/train/good/089",
+      "pill/train/good/097",
+      "pill/train/good/098",
+      "pill/train/good/107",
+      "pill/train/good/108",
+      "pill/train/good/112",
+      "pill/train/good/114",
+      "pill/train/good/118",
+      "pill/train/good/123",
+      "pill/train/good/129",
+      "pill/train/good/134",
+      "pill/train/good/138",
+      "pill/train/good/139",
+      "pill/train/good/142",
+      "pill/train/good/146",
+      "pill/train/good/147",
+      "pill/train/good/150",
+      "pill/train/good/151",
+      "pill/train/good/155",
+      "pill/train/good/162",
+      "pill/train/good/169",
+      "pill/train/good/173",
+      "pill/train/good/176",
+      "pill/train/good/184",
+      "pill/train/good/197",
+      "pill/train/good/199",
+      "pill/train/good/201",
+      "pill/train/good/211",
+      "pill/train/good/243",
+      "pill/train/good/250",
+      "pill/train/good/252",
+      "pill/train/good/255",
+      "pill/train/good/257",
+      "pill/train/good/258",
+      "pill/train/good/262"
+    ]
+  }
+]

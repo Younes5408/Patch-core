@@ -88,7 +88,7 @@ def _null_if_nan(record: dict) -> dict:
 def write_category(run_dir: Path | str, category: str, scores: pd.DataFrame,
                    pixel_metrics: list[dict], channel_stats: pd.DataFrame | None = None) -> None:
     """Écrit les sorties d'une catégorie. Le fichier JSON, écrit en dernier, la marque terminée."""
-    if list(scores.columns) != SCORE_COLUMNS:
+    if list(scores.columns) not in (SCORE_COLUMNS, SCORE_COLUMNS + ["n_target", "draw"]):
         raise ValueError(f"Colonnes attendues : {SCORE_COLUMNS}")
     if not np.isfinite(scores["score"].to_numpy(dtype=float)).all():
         raise ValueError(f"Scores non finis pour la catégorie {category}")
@@ -137,13 +137,14 @@ def summarize(run_dir: Path | str) -> pd.DataFrame:
     rd = Path(run_dir)
     sc = pd.read_parquet(rd / "scores.parquet")
     rw = []
-    for k, g in sc[sc["role"] == "test"].groupby(KEYS, sort=True):
+    keys = KEYS + [c for c in ("n_target", "draw") if c in sc]
+    for k, g in sc[sc["role"] == "test"].groupby(keys, sort=True):
         v, y = g["score"].to_numpy(), g["label"].to_numpy()
         rw.append({
-            **dict(zip(KEYS, k)),
+            **dict(zip(keys, k)),
             "image_auroc": 100 * image_auroc(v, y),
             "average_precision": 100 * average_precision(v, y),
         })
     px = pd.DataFrame(json.loads((rd / "pixel_metrics.json").read_text(encoding="utf-8")))
     px[["pixel_auroc", "au_pro"]] = 100 * px[["pixel_auroc", "au_pro"]].astype(float)
-    return pd.DataFrame(rw).merge(px, on=KEYS, how="left")
+    return pd.DataFrame(rw).merge(px, on=keys, how="left")

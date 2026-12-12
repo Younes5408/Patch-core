@@ -1,0 +1,130 @@
+[
+  {
+    "n_target": 1,
+    "draw": 0,
+    "ids": [
+      "toothbrush/train/good/004"
+    ]
+  },
+  {
+    "n_target": 1,
+    "draw": 1,
+    "ids": [
+      "toothbrush/train/good/053"
+    ]
+  },
+  {
+    "n_target": 1,
+    "draw": 2,
+    "ids": [
+      "toothbrush/train/good/025"
+    ]
+  },
+  {
+    "n_target": 5,
+    "draw": 0,
+    "ids": [
+      "toothbrush/train/good/014",
+      "toothbrush/train/good/038",
+      "toothbrush/train/good/040",
+      "toothbrush/train/good/043",
+      "toothbrush/train/good/047"
+    ]
+  },
+  {
+    "n_target": 5,
+    "draw": 1,
+    "ids": [
+      "toothbrush/train/good/014",
+      "toothbrush/train/good/042",
+      "toothbrush/train/good/043",
+      "toothbrush/train/good/048",
+      "toothbrush/train/good/049"
+    ]
+  },
+  {
+    "n_target": 5,
+    "draw": 2,
+    "ids": [
+      "toothbrush/train/good/006",
+      "toothbrush/train/good/007",
+      "toothbrush/train/good/014",
+      "toothbrush/train/good/027",
+      "toothbrush/train/good/056"
+    ]
+  },
+  {
+    "n_target": 10,
+    "draw": 0,
+    "ids": [
+      "toothbrush/train/good/006",
+      "toothbrush/train/good/014",
+      "toothbrush/train/good/023",
+      "toothbrush/train/good/025",
+      "toothbrush/train/good/027",
+      "toothbrush/train/good/028",
+      "toothbrush/train/good/040",
+      "toothbrush/train/good/043",
+      "toothbrush/train/good/048",
+      "toothbrush/train/good/052"
+    ]
+  },
+  {
+    "n_target": 10,
+    "draw": 1,
+    "ids": [
+      "toothbrush/train/good/004",
+      "toothbrush/train/good/007",
+      "toothbrush/train/good/023",
+      "toothbrush/train/good/025",
+      "toothbrush/train/good/027",
+      "toothbrush/train/good/038",
+      "toothbrush/train/good/040",
+      "toothbrush/train/good/042",
+      "toothbrush/train/good/043",
+      "toothbrush/train/good/047"
+    ]
+  },
+  {
+    "n_target": 10,
+    "draw": 2,
+    "ids": [
+      "toothbrush/train/good/004",
+      "toothbrush/train/good/006",
+      "toothbrush/train/good/014",
+      "toothbrush/train/good/027",
+      "toothbrush/train/good/028",
+      "toothbrush/train/good/042",
+      "toothbrush/train/good/047",
+      "toothbrush/train/good/049",
+      "toothbrush/train/good/050",
+      "toothbrush/train/good/056"
+    ]
+  },
+  {
+    "n_target": 20,
+    "draw": 0,
+    "ids": [
+      "toothbrush/train/good/004",
+      "toothbrush/train/good/006",
+      "toothbrush/train/good/007",
+      "toothbrush/train/good/014",
+      "toothbrush/train/good/023",
+      "toothbrush/train/good/025",
+      "toothbrush/train/good/027",
+      "toothbrush/train/good/028",
+      "toothbrush/train/good/038",
+      "toothbrush/train/good/040",
+      "toothbrush/train/good/042",
+      "toothbrush/train/good/043",
+      "toothbrush/train/good/046",
+      "toothbrush/train/good/047",
+      "toothbrush/train/good/048",
+      "toothbrush/train/good/049",
+      "toothbrush/train/good/050",
+      "toothbrush/train/good/052",
+      "toothbrush/train/good/053",
+      "toothbrush/train/good/056"
+    ]
+  }
+]

@@ -1,0 +1,238 @@
+[
+  {
+    "n_target": 1,
+    "draw": 0,
+    "ids": [
+      "wood/train/good/129"
+    ]
+  },
+  {
+    "n_target": 1,
+    "draw": 1,
+    "ids": [
+      "wood/train/good/042"
+    ]
+  },
+  {
+    "n_target": 1,
+    "draw": 2,
+    "ids": [
+      "wood/train/good/142"
+    ]
+  },
+  {
+    "n_target": 5,
+    "draw": 0,
+    "ids": [
+      "wood/train/good/059",
+      "wood/train/good/078",
+      "wood/train/good/104",
+      "wood/train/good/114",
+      "wood/train/good/155"
+    ]
+  },
+  {
+    "n_target": 5,
+    "draw": 1,
+    "ids": [
+      "wood/train/good/042",
+      "wood/train/good/069",
+      "wood/train/good/123",
+      "wood/train/good/142",
+      "wood/train/good/226"
+    ]
+  },
+  {
+    "n_target": 5,
+    "draw": 2,
+    "ids": [
+      "wood/train/good/032",
+      "wood/train/good/067",
+      "wood/train/good/114",
+      "wood/train/good/119",
+      "wood/train/good/151"
+    ]
+  },
+  {
+    "n_target": 10,
+    "draw": 0,
+    "ids": [
+      "wood/train/good/047",
+      "wood/train/good/053",
+      "wood/train/good/123",
+      "wood/train/good/155",
+      "wood/train/good/176",
+      "wood/train/good/182",
+      "wood/train/good/205",
+      "wood/train/good/217",
+      "wood/train/good/219",
+      "wood/train/good/246"
+    ]
+  },
+  {
+    "n_target": 10,
+    "draw": 1,
+    "ids": [
+      "wood/train/good/053",
+      "wood/train/good/112",
+      "wood/train/good/115",
+      "wood/train/good/155",
+      "wood/train/good/219",
+      "wood/train/good/221",
+      "wood/train/good/223",
+      "wood/train/good/235",
+      "wood/train/good/241",
+      "wood/train/good/246"
+    ]
+  },
+  {
+    "n_target": 10,
+    "draw": 2,
+    "ids": [
+      "wood/train/good/052",
+      "wood/train/good/081",
+      "wood/train/good/086",
+      "wood/train/good/098",
+      "wood/train/good/123",
+      "wood/train/good/129",
+      "wood/train/good/155",
+      "wood/train/good/174",
+      "wood/train/good/226",
+      "wood/train/good/227"
+    ]
+  },
+  {
+    "n_target": 20,
+    "draw": 0,
+    "ids": [
+      "wood/train/good/000",
+      "wood/train/good/026",
+      "wood/train/good/042",
+      "wood/train/good/047",
+      "wood/train/good/052",
+      "wood/train/good/053",
+      "wood/train/good/069",
+      "wood/train/good/098",
+      "wood/train/good/104",
+      "wood/train/good/112",
+      "wood/train/good/119",
+      "wood/train/good/129",
+      "wood/train/good/142",
+      "wood/train/good/151",
+      "wood/train/good/174",
+      "wood/train/good/199",
+      "wood/train/good/219",
+      "wood/train/good/235",
+      "wood/train/good/241",
+      "wood/train/good/246"
+    ]
+  },
+  {
+    "n_target": 20,
+    "draw": 1,
+    "ids": [
+      "wood/train/good/000",
+      "wood/train/good/011",
+      "wood/train/good/026",
+      "wood/train/good/032",
+      "wood/train/good/047",
+      "wood/train/good/059",
+      "wood/train/good/081",
+      "wood/train/good/097",
+      "wood/train/good/104",
+      "wood/train/good/114",
+      "wood/train/good/115",
+      "wood/train/good/174",
+      "wood/train/good/176",
+      "wood/train/good/182",
+      "wood/train/good/223",
+      "wood/train/good/226",
+      "wood/train/good/227",
+      "wood/train/good/235",
+      "wood/train/good/241",
+      "wood/train/good/246"
+    ]
+  },
+  {
+    "n_target": 20,
+    "draw": 2,
+    "ids": [
+      "wood/train/good/026",
+      "wood/train/good/039",
+      "wood/train/good/042",
+      "wood/train/good/048",
+      "wood/train/good/069",
+      "wood/train/good/071",
+      "wood/train/good/078",
+      "wood/train/good/097",
+      "wood/train/good/098",
+      "wood/train/good/104",
+      "wood/train/good/114",
+      "wood/train/good/118",
+      "wood/train/good/119",
+      "wood/train/good/123",
+      "wood/train/good/129",
+      "wood/train/good/155",
+      "wood/train/good/196",
+      "wood/train/good/205",
+      "wood/train/good/221",
+      "wood/train/good/226"
+    ]
+  },
+  {
+    "n_target": 50,
+    "draw": 0,
+    "ids": [
+      "wood/train/good/000",
+      "wood/train/good/011",
+      "wood/train/good/026",
+      "wood/train/good/032",
+      "wood/train/good/039",
+      "wood/train/good/042",
+      "wood/train/good/047",
+      "wood/train/good/048",
+      "wood/train/good/052",
+      "wood/train/good/053",
+      "wood/train/good/059",
+      "wood/train/good/061",
+      "wood/train/good/067",
+      "wood/train/good/069",
+      "wood/train/good/071",
+      "wood/train/good/078",
+      "wood/train/good/081",
+      "wood/train/good/086",
+      "wood/train/good/097",
+      "wood/train/good/098",
+      "wood/train/good/104",
+      "wood/train/good/112",
+      "wood/train/good/114",
+      "wood/train/good/115",
+      "wood/train/good/118",
+      "wood/train/good/119",
+      "wood/train/good/123",
+      "wood/train/good/127",
+      "wood/train/good/129",
+      "wood/train/good/136",
+      "wood/train/good/141",
+      "wood/train/good/142",
+      "wood/train/good/151",
+      "wood/train/good/153",
+      "wood/train/good/155",
+      "wood/train/good/174",
+      "wood/train/good/176",
+      "wood/train/good/182",
+      "wood/train/good/196",
+      "wood/train/good/199",
+      "wood/train/good/205",
+      "wood/train/good/217",
+      "wood/train/good/219",
+      "wood/train/good/221",
+      "wood/train/good/223",
+      "wood/train/good/226",
+      "wood/train/good/227",
+      "wood/train/good/235",
+      "wood/train/good/241",
+      "wood/train/good/246"
+    ]
+  }
+]

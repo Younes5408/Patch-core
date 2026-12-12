@@ -1,0 +1,238 @@
+[
+  {
+    "n_target": 1,
+    "draw": 0,
+    "ids": [
+      "hazelnut/train/good/209"
+    ]
+  },
+  {
+    "n_target": 1,
+    "draw": 1,
+    "ids": [
+      "hazelnut/train/good/210"
+    ]
+  },
+  {
+    "n_target": 1,
+    "draw": 2,
+    "ids": [
+      "hazelnut/train/good/126"
+    ]
+  },
+  {
+    "n_target": 5,
+    "draw": 0,
+    "ids": [
+      "hazelnut/train/good/023",
+      "hazelnut/train/good/153",
+      "hazelnut/train/good/166",
+      "hazelnut/train/good/210",
+      "hazelnut/train/good/380"
+    ]
+  },
+  {
+    "n_target": 5,
+    "draw": 1,
+    "ids": [
+      "hazelnut/train/good/011",
+      "hazelnut/train/good/023",
+      "hazelnut/train/good/126",
+      "hazelnut/train/good/210",
+      "hazelnut/train/good/327"
+    ]
+  },
+  {
+    "n_target": 5,
+    "draw": 2,
+    "ids": [
+      "hazelnut/train/good/098",
+      "hazelnut/train/good/222",
+      "hazelnut/train/good/303",
+      "hazelnut/train/good/307",
+      "hazelnut/train/good/345"
+    ]
+  },
+  {
+    "n_target": 10,
+    "draw": 0,
+    "ids": [
+      "hazelnut/train/good/023",
+      "hazelnut/train/good/032",
+      "hazelnut/train/good/145",
+      "hazelnut/train/good/171",
+      "hazelnut/train/good/174",
+      "hazelnut/train/good/253",
+      "hazelnut/train/good/277",
+      "hazelnut/train/good/294",
+      "hazelnut/train/good/301",
+      "hazelnut/train/good/310"
+    ]
+  },
+  {
+    "n_target": 10,
+    "draw": 1,
+    "ids": [
+      "hazelnut/train/good/011",
+      "hazelnut/train/good/145",
+      "hazelnut/train/good/210",
+      "hazelnut/train/good/222",
+      "hazelnut/train/good/247",
+      "hazelnut/train/good/303",
+      "hazelnut/train/good/310",
+      "hazelnut/train/good/363",
+      "hazelnut/train/good/374",
+      "hazelnut/train/good/384"
+    ]
+  },
+  {
+    "n_target": 10,
+    "draw": 2,
+    "ids": [
+      "hazelnut/train/good/032",
+      "hazelnut/train/good/108",
+      "hazelnut/train/good/210",
+      "hazelnut/train/good/214",
+      "hazelnut/train/good/222",
+      "hazelnut/train/good/261",
+      "hazelnut/train/good/293",
+      "hazelnut/train/good/301",
+      "hazelnut/train/good/345",
+      "hazelnut/train/good/380"
+    ]
+  },
+  {
+    "n_target": 20,
+    "draw": 0,
+    "ids": [
+      "hazelnut/train/good/089",
+      "hazelnut/train/good/098",
+      "hazelnut/train/good/136",
+      "hazelnut/train/good/145",
+      "hazelnut/train/good/166",
+      "hazelnut/train/good/171",
+      "hazelnut/train/good/174",
+      "hazelnut/train/good/209",
+      "hazelnut/train/good/214",
+      "hazelnut/train/good/253",
+      "hazelnut/train/good/261",
+      "hazelnut/train/good/277",
+      "hazelnut/train/good/294",
+      "hazelnut/train/good/297",
+      "hazelnut/train/good/324",
+      "hazelnut/train/good/327",
+      "hazelnut/train/good/329",
+      "hazelnut/train/good/345",
+      "hazelnut/train/good/355",
+      "hazelnut/train/good/385"
+    ]
+  },
+  {
+    "n_target": 20,
+    "draw": 1,
+    "ids": [
+      "hazelnut/train/good/032",
+      "hazelnut/train/good/052",
+      "hazelnut/train/good/126",
+      "hazelnut/train/good/144",
+      "hazelnut/train/good/148",
+      "hazelnut/train/good/171",
+      "hazelnut/train/good/209",
+      "hazelnut/train/good/210",
+      "hazelnut/train/good/247",
+      "hazelnut/train/good/297",
+      "hazelnut/train/good/303",
+      "hazelnut/train/good/309",
+      "hazelnut/train/good/310",
+      "hazelnut/train/good/315",
+      "hazelnut/train/good/327",
+      "hazelnut/train/good/355",
+      "hazelnut/train/good/363",
+      "hazelnut/train/good/374",
+      "hazelnut/train/good/380",
+      "hazelnut/train/good/385"
+    ]
+  },
+  {
+    "n_target": 20,
+    "draw": 2,
+    "ids": [
+      "hazelnut/train/good/032",
+      "hazelnut/train/good/048",
+      "hazelnut/train/good/052",
+      "hazelnut/train/good/071",
+      "hazelnut/train/good/090",
+      "hazelnut/train/good/098",
+      "hazelnut/train/good/108",
+      "hazelnut/train/good/136",
+      "hazelnut/train/good/144",
+      "hazelnut/train/good/210",
+      "hazelnut/train/good/231",
+      "hazelnut/train/good/253",
+      "hazelnut/train/good/297",
+      "hazelnut/train/good/301",
+      "hazelnut/train/good/324",
+      "hazelnut/train/good/345",
+      "hazelnut/train/good/355",
+      "hazelnut/train/good/363",
+      "hazelnut/train/good/384",
+      "hazelnut/train/good/385"
+    ]
+  },
+  {
+    "n_target": 50,
+    "draw": 0,
+    "ids": [
+      "hazelnut/train/good/011",
+      "hazelnut/train/good/023",
+      "hazelnut/train/good/032",
+      "hazelnut/train/good/048",
+      "hazelnut/train/good/052",
+      "hazelnut/train/good/071",
+      "hazelnut/train/good/086",
+      "hazelnut/train/good/089",
+      "hazelnut/train/good/090",
+      "hazelnut/train/good/098",
+      "hazelnut/train/good/108",
+      "hazelnut/train/good/126",
+      "hazelnut/train/good/136",
+      "hazelnut/train/good/144",
+      "hazelnut/train/good/145",
+      "hazelnut/train/good/148",
+      "hazelnut/train/good/153",
+      "hazelnut/train/good/166",
+      "hazelnut/train/good/171",
+      "hazelnut/train/good/174",
+      "hazelnut/train/good/209",
+      "hazelnut/train/good/210",
+      "hazelnut/train/good/214",
+      "hazelnut/train/good/222",
+      "hazelnut/train/good/227",
+      "hazelnut/train/good/231",
+      "hazelnut/train/good/247",
+      "hazelnut/train/good/253",
+      "hazelnut/train/good/261",
+      "hazelnut/train/good/277",
+      "hazelnut/train/good/293",
+      "hazelnut/train/good/294",
+      "hazelnut/train/good/297",
+      "hazelnut/train/good/301",
+      "hazelnut/train/good/303",
+      "hazelnut/train/good/304",
+      "hazelnut/train/good/307",
+      "hazelnut/train/good/309",
+      "hazelnut/train/good/310",
+      "hazelnut/train/good/315",
+      "hazelnut/train/good/324",
+      "hazelnut/train/good/327",
+      "hazelnut/train/good/329",
+      "hazelnut/train/good/345",
+      "hazelnut/train/good/355",
+      "hazelnut/train/good/363",
+      "hazelnut/train/good/374",
+      "hazelnut/train/good/380",
+      "hazelnut/train/good/384",
+      "hazelnut/train/good/385"
+    ]
+  }
+]

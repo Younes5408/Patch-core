@@ -166,3 +166,12 @@ ni téléchargées ni lues ; le run DINOv2 est en file d'attente. QR1 et QR2 ne 
 - **Analyse exploratoire, sans règle** : ρ de Spearman entre la dérive `patch` et le FPR au seuil
   source, par catégorie, pour les deux backbones. Elle teste si la dérive prédit la casse du seuil
   même quand le classement tient. Elle sera présentée comme exploratoire.
+
+## Précisions du 2026-12-10 pour SP3
+
+Ces précisions sont consignées avant le run B2 et après l'aperçu B3 sur les scores de phase B. Le protocole détaillé figure en section 8 de `docs/specs/2026-11-30-sp3-b2-b3-design.md`.
+
+- QR3-B2 : à sévérité 2 et n = 20, récupération médiane d'au moins 50 % sur les couples où vanilla perd plus d'un point d'AUROC. Pour B2-a/c, moyenner les trois tirages avant la médiane.
+- QR3-B3 : à n = 20 et α = 0,1, FPR moyen ≤ 12 %, après moyenne sur les 100 tirages, les 15 conditions décalées puis les 15 catégories. Rapporter également le TPR, le F1 et les résultats par catégorie.
+- QR4 : le gain moyen de B2-a à n = 20 atteint 95 % du gain à n = 50. Si le gain à 50 est inférieur à 0,1 point, QR4 est sans objet. Signaler le plafonnement à 20 pour toothbrush.
+- Rapporter l'AUROC en référence pour chaque variante B2 et signaler toute perte moyenne supérieure à un point. Les verdicts à la graine 0 sont provisoires jusqu'à SP5.
