@@ -15,7 +15,7 @@ Le projet part de [PatchCore](https://arxiv.org/abs/2106.08265) (Roth et al., CV
 | Hypothèses consignées avant toute expérience | Fait ([`docs/hypotheses.md`](docs/hypotheses.md)) |
 | Run de bout en bout sur `bottle`, en local sur CPU | Fait (voir [Résultats](#résultats)) |
 | Reproduction sur `bottle`, `carpet` et `capsule` (GO/NO-GO 1) | Fait sur Kaggle (2026-11-16) : écarts < 0,3 point ; recoupement anomalib en attente |
-| Étude pilote (QR1, QR2) : seuil conforme, statistiques de canal, verdicts, notebooks | Phase A (2026-11-16) et phase B (2026-11-23, 15 catégories) faites. Phase B, WRN-50 : QR1 réfutée de peu (ρ médian −0,67), QR2 réfutée sur sa condition F1, QR2-FPR tenue (FPR au seuil source +54 points, AUROC −0,5) ; voir `results/analyse_phase_b_20261125/` |
+| Étude pilote QR1 et QR2 | Phases A et B exécutées. [Table de validation sur trois catégories](results/pilot_validation_20261116-091629/table_pilote.csv) · [Phase B WideResNet](results/analyse_phase_b_20261125/table_wrn.csv) · [Phase B DINOv2](results/analyse_phase_b_20261125/table_dino.csv) |
 | SP2b (DINOv2 ViT-S/14) et B0 (monde gris + CLAHE) : `backbone`, `preprocess`, `lightshift/eval/compare.py` | Runs de validation (2026-11-22) : H-B tenue (DINOv2 retenu), H-B0 réfutée. Phase B : H-B confirmée (chute médiane d'AUROC 0,08 contre 0,47 ; FPR médian sous décalage 21 % contre 90 %) |
 | SP3 et SP4 | Analyses de B2 et B3 sur WideResNet, puis de l’augmentation de banque B1. [Résultats SP3](results/analyse_sp3_wrn_kaggle_v1/) · [Résultats SP4](results/analyse_sp4_wrn_kaggle_v1/) |
 | SP5 | Cinq sessions terminées, plus la graine 0 WideResNet réutilisée de SP3. Les 1 008 comparaisons catégorie × condition × graine × backbone incluent la référence. Les ablations de couches et de fraction de coreset restent ouvertes. [Protocole et reproduction](docs/specs/2026-12-11-sp5-confirmation.md) |
@@ -34,7 +34,7 @@ Le projet sépare donc deux problèmes souvent confondus :
 
 **Hypothèse de travail** : une grande part de la dégradation est une dérive de calibration, donc corrigeable sans réentraîner de modèle. Si ce n'est pas le cas, l'analyse explique pourquoi, et l'étude diagnostique devient le livrable principal.
 
-## Les méthodes prévues
+## Les méthodes évaluées
 
 | Brique | Principe | Images normales cibles nécessaires |
 |---|---|---|
@@ -60,7 +60,7 @@ Le calcul est découpé en deux étages, pour que seule l'extraction demande un 
   tables de scores → seuils (source, oracle, conforme) → métriques, statistiques, figures
 ```
 
-Les cartes du backbone ne sont jamais écrites sur disque (environ 2,5 Go par catégorie pour 16 conditions, selon l'estimation de la spec). L'étage 1 ne conserve que les tables de scores et les métriques pixel. `feature_transform` et `bank_augment` existent déjà dans `lightshift/pipeline.py` et ne font rien pour l'instant : B2 et B1 s'y brancheront.
+Les cartes de caractéristiques sont calculées en mémoire. L’étage 1 conserve les scores et les métriques pixel. SP3 applique B2 aux représentations et SP4 utilise deux vues par image pour B1. La fraction retenue par vue est divisée par deux pour conserver le même nombre de vecteurs que vanilla.
 
 ```
 lightshift/
@@ -205,7 +205,32 @@ Les tests utilisent des images synthétiques. La suite rapide peut dépasser plu
 
 ## Résultats
 
-Un seul run existe à ce jour : `results/vanilla_bottle_local_20261008-154448/`, PatchCore vanilla sur `bottle`, condition de référence, graine 0, coreset à 10 %, banque de 16 385 patchs.
+### Pilote et expériences d’adaptation
+
+**Pilote.** À sévérité 2, sur 75 couples catégorie–famille, le seuil source de WideResNet donne une hausse médiane de FPR de **53,57 points**. La perte médiane d’AUROC est de **0,54 point** et celle de F1 de **6,36 points**. L’hypothèse QR2 exigeait plus de 20 points de perte de F1. Seule sa variante secondaire sur les fausses alarmes est retenue. Pour QR1, le ρ médian publié de −0,67 manque la cible de −0,70. Les tables par condition contiennent les IC à 95 % de l’AUROC et du F1. Les intervalles des verdicts ci-dessous rééchantillonnent les images de test 1 000 fois par classe, en conservant les mêmes pièces entre éclairages et les catégories fixes. [Verdicts du pilote](results/analyse_phase_b_20261125/verdicts.json) · [IC des verdicts WideResNet](results/analyse_phase_b_20261125/intervalles_wrn.csv) · [IC des verdicts DINOv2](results/analyse_phase_b_20261125/intervalles_dino.csv)
+
+**Adaptation.** Sur les 33 couples WideResNet de sévérité 2 où vanilla perd plus d’un point d’AUROC à la graine 0, B2-b récupère en médiane **80,37 %** de cette perte. Le témoin photométrique B0 échoue à atteindre son objectif de récupération sur les perturbations globales. [Verdicts B2](results/analyse_sp3_wrn_kaggle_v1/verdicts.json) · [Comparaison B0 et backbones](results/analyse_sp2b_b0_20261122/verdicts.json)
+
+| WideResNet, graine 0 | Normales rejetées (FPR) | Défauts détectés (TPR) | Défauts manqués |
+|---|---:|---:|---:|
+| Vanilla, seuil source | 67,64 % | 99,37 % | 0,63 % |
+| B2-b seul, seuil source | 45,56 % | 98,54 % | 1,46 % |
+| B3 seul sur vanilla | 16,51 % | 84,80 % | 15,20 % |
+| B2-b et B3 | 11,47 % | 90,51 % | 9,49 % |
+
+Chaque catégorie et chacun des 15 éclairages perturbés ont le même poids. B3 utilise 20 normales cibles, avec un risque nominal de 10 %. **B3 seul échoue au critère QR3** de FPR moyen ≤ 12 %. Le FPR atteint **47,47 % sur leather**, **44,76 % sur carpet** et **32,58 % sur wood**. Une dérive existe déjà sans perturbation. Au seuil source, en référence, le FPR est respectivement de 87,50 %, 46,43 % et 42,11 %. [Écart en référence](results/analyse_sp3_wrn_kaggle_v1/reference_gap.csv)
+
+Sur **capsule**, B3 seul manque en moyenne **45,39 défauts sur 109** par condition, contre **2,27** avec le seuil source. Sur **pill**, il en manque **56,38 sur 141**. Il s’agit de moyennes sur les éclairages et tirages de calibration. Le seuil modifie les décisions à classement fixé. [Quatre variantes par catégorie](results/analyse_sp3_wrn_kaggle_v1/b2_b3_par_categorie.csv) · [Tous les budgets à risque 10 %](results/analyse_sp3_wrn_kaggle_v1/calibration_0.1.csv) · [Risque 20 %](results/analyse_sp3_wrn_kaggle_v1/calibration_0.2.csv)
+
+**Banque et graines.** À nombre de vecteurs égal, B1 réduit le FPR de **14,46 points en médiane** sur les familles présentes dans ses augmentations. Sur l’ombrage tenu à l’écart, la variation médiane de FPR est nulle. Ce test de B1 porte sur la graine 0. La confirmation à trois graines concerne principalement B2-b et B3. Les intervalles appariés mesurent l’incertitude des images à graine fixée, les écarts types mesurent la dispersion entre graines. [B1, 240 comparaisons](results/analyse_sp4_wrn_kaggle_v1/comparaison.csv) · [Médianes B1](results/analyse_sp4_wrn_kaggle_v1/medianes.csv) · [IC appariés SP5](results/analyse_sp5_confirmation/comparaisons_appariees.csv) · [Dispersion entre graines](results/analyse_sp5_confirmation/ecarts_types_entre_graines.csv)
+
+La [démonstration sur les scores du projet](notebooks/demonstration_eclairage.ipynb) permet de choisir une catégorie et un éclairage puis de comparer les quatre variantes, jusqu’à la décision sur chaque pièce.
+
+Pour WideResNet, l’IC à 95 % de la hausse médiane du FPR est **[46,43 ; 62,50] points**. Celui de la perte de F1 est **[4,87 ; 7,28] points** et celui de QR1 est **[−0,74 ; −0,43]**. Le seuil préenregistré de −0,70 se trouve dans cet intervalle. Les verdicts utilisent la règle sur l’estimation ponctuelle.
+
+### Première reproduction locale
+
+Le premier run CPU sur `bottle` utilise la condition de référence, la graine 0 et une banque de 16 385 patchs. [Métriques pixel](results/vanilla_bottle_local_20261008-154448/pixel_metrics.json)
 
 | Métrique | Ce run | Publié (PatchCore-10 %) | Écart |
 |---|---|---|---|
@@ -222,7 +247,7 @@ Chaque sous-projet a son propre cycle : spec, plan, implémentation. Détails da
 | Sous-projet | Contenu | Point de contrôle |
 |---|---|---|
 | **SP1 Socle** (fait, recoupement anomalib en attente) | Dépôt, données, décalages, PatchCore vanilla, métriques, hypothèses | GO/NO-GO 1 : ± 1 point des valeurs publiées sur 3 catégories |
-| **SP2 Pilote** (phase A faite, phase B à lancer) | QR1 et QR2 : dérive par couche, AUROC contre F1 au seuil source et au seuil oracle | Dégradation établie ; sinon durcir les décalages ou reformuler |
+| **SP2 Pilote** (phases A et B exécutées) | QR1 et QR2 sur 15 catégories en phase B | Verdicts et intervalles publiés dans les tableaux ci-dessus |
 | **SP2b Backbone** (fait : DINOv2 retenu) | DINOv2 ViT-S/14 (448 px) contre WideResNet-50 sous les éclairages de validation | Règle H-B : DINOv2 retenu (SP3 à SP5 sur les deux backbones) ou écarté |
 | SP3 B0, B2 et B3 | B0 (témoin), variantes a, b, c de B2 ; tests de couverture sur données simulées | B0, B2 et B3 fonctionnels et testés |
 | SP4 B1 | Comparaison à budget de banque égal | GO/NO-GO 2 : au moins une brique améliore la métrique cible ; sinon bascule vers l'étude diagnostique |
@@ -237,7 +262,7 @@ Le sujet d'origine ([`sujet_LightShift_PatchCore.docx`](sujet_LightShift_PatchCo
 
 - **Exclus** : B4 (adaptateur appris) et VisA.
 - **Réduits** : l'API et l'application web deviennent une démo légère ; Docker, CI et MLflow sont remplacés par `pytest` en local et un journal en fichiers.
-- **Corrigé** : la règle du seuil conforme (voir [Les méthodes prévues](#les-méthodes-prévues)).
+- **Corrigé** : la règle du seuil conforme (voir [Les méthodes évaluées](#les-méthodes-évaluées)).
 
 ## Documentation
 
