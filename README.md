@@ -312,9 +312,19 @@ Le recoupement sur trois catégories est terminé. Le projet est à moins de 0,3
 
 Ces essais exploratoires reprennent les catégories de développement à la graine 0. Ils ne modifient pas les résultats de confirmation à trois graines.
 
-**DINOv2 sur bottle, capsule et carpet.** À sévérité 2, la moyenne sur les 15 couples catégorie et éclairage atteint 94,21 % pour la base, 98,07 % pour B1, 97,07 % pour B2-a et 96,37 % pour B2-c. B1 donne le meilleur classement dans ce sous-ensemble. Ces résultats ne permettent pas de départager les méthodes sous éclairage réel. [Synthèse](results/complements/dino_severity2_s0/summary.csv) · [Détail](results/complements/dino_severity2_s0/comparison.csv)
+**DINOv2 sur bottle, capsule et carpet.** À sévérité 2, la moyenne sur les 15 couples catégorie et éclairage atteint 94,21 % pour la base, 98,07 % pour B1, 97,07 % pour B2-a et 96,37 % pour B2-c. Le gain de B1 se concentre sur capsule (83,23 à 94,65 %), alors que la base dépasse déjà 99 % sur bottle et carpet. Ces résultats ne permettent pas de départager les méthodes sous éclairage réel. [Synthèse](results/complements/dino_severity2_s0/summary.csv) · [Détail](results/complements/dino_severity2_s0/comparison.csv)
 
-**B0 avec DINOv2.** Sur les mêmes catégories et les dix perturbations de validation, l’AUROC moyenne baisse de 93,51 à 89,30 %. Pour les pertes de plus d’un point, la récupération médiane est de 12,76 % sur les transformations globales (5 couples) et de −14,70 % sur l’ombrage (3 couples). Le seuil de 50 % sur les transformations globales est manqué. H-B0 est donc aussi réfutée avec DINOv2. [Verdict](results/complements/dino_b0_s0/hb0.csv) · [Moyennes](results/complements/dino_b0_s0/summary.csv)
+**B0 avec DINOv2.** Sur les mêmes catégories et les dix perturbations de validation, l’AUROC moyenne baisse de 93,51 à 89,30 %. Pour les pertes de plus d’un point, la récupération médiane est de 12,76 % sur les transformations globales (5 couples) et de −14,70 % sur l’ombrage (3 couples). Le seuil de 50 % sur les transformations globales est manqué. H-B0 est donc aussi réfutée avec DINOv2. Sur bottle, l’AUROC moyenne chute de 99,73 à 84,56 %. [Verdict](results/complements/dino_b0_s0/hb0.csv) · [Moyennes](results/complements/dino_b0_s0/summary.csv)
+
+**WideResNet sur bottle et capsule.** Les ablations à sévérité 2 couvrent 10 couples catégorie et éclairage. La grille complète de chaque catégorie inclut aussi la référence. [Table par condition](results/complements/ablation_severity2_s0/comparison.csv) · [Moyennes](results/complements/ablation_severity2_s0/summary.csv)
+
+| Fraction de la banque | Base, AUROC | B1, AUROC |
+|---|---:|---:|
+| 1 % | 89,50 % | 96,71 % |
+| 10 % | 90,00 % | 97,80 % |
+| 25 % | 90,21 % | 97,88 % |
+
+À 10 %, la couche 2 seule atteint 92,23 % et la couche 3 seule 86,15 %. La grille de la couche 3 fournit quatre fois moins de positions, ce qui réduit aussi la taille de la banque. Les augmentations B1 par famille isolée atteignent 91,19 % pour le gamma, 93,38 % pour la luminosité, 92,55 % pour le contraste et 90,95 % pour la température de couleur. Sur ces deux catégories, B1 avec les quatre familles dépasse toutes les variantes isolées. Le passage de 10 à 25 % apporte seulement 0,08 point à B1. Cette ablation ne couvre pas carpet.
 
 ## Décisions et limites
 
