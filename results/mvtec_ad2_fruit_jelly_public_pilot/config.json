@@ -1,0 +1,31 @@
+{
+  "category": "fruit_jelly",
+  "split": "test_public",
+  "seed": 0,
+  "backbone": "wrn50_imagenet1k_v1",
+  "image_size": [
+    224,
+    224
+  ],
+  "resize": "full-frame bilinear",
+  "mask_resize": "nonzero box reduction",
+  "threshold_fit": "regular-light validation only, mean plus three population standard deviations",
+  "archive_checksum_verified": true,
+  "thresholds": {
+    "vanilla": {
+      "image": 2.483469009399414,
+      "pixel": 2.1048197746276855,
+      "bank_vectors": 20619
+    },
+    "b1": {
+      "image": 2.456686019897461,
+      "pixel": 2.0790762901306152,
+      "bank_vectors": 20619
+    },
+    "b2b": {
+      "image": 2.2844040393829346,
+      "pixel": 2.0192434787750244,
+      "bank_vectors": 20619
+    }
+  }
+}

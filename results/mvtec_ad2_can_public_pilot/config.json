@@ -1,0 +1,31 @@
+{
+  "category": "can",
+  "split": "test_public",
+  "seed": 0,
+  "backbone": "wrn50_imagenet1k_v1",
+  "image_size": [
+    224,
+    224
+  ],
+  "resize": "full-frame bilinear",
+  "mask_resize": "nonzero box reduction",
+  "threshold_fit": "regular-light validation only, mean plus three population standard deviations",
+  "archive_checksum_verified": false,
+  "thresholds": {
+    "vanilla": {
+      "image": 2.1412205696105957,
+      "pixel": 1.3861812353134155,
+      "bank_vectors": 32300
+    },
+    "b1": {
+      "image": 2.074197769165039,
+      "pixel": 1.5318715572357178,
+      "bank_vectors": 32300
+    },
+    "b2b": {
+      "image": 1.9971979856491089,
+      "pixel": 1.325448989868164,
+      "bank_vectors": 32300
+    }
+  }
+}

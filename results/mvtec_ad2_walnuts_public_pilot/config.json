@@ -1,0 +1,31 @@
+{
+  "category": "walnuts",
+  "split": "test_public",
+  "seed": 0,
+  "backbone": "wrn50_imagenet1k_v1",
+  "image_size": [
+    224,
+    224
+  ],
+  "resize": "full-frame bilinear",
+  "mask_resize": "nonzero box reduction",
+  "threshold_fit": "regular-light validation only, mean plus three population standard deviations",
+  "archive_checksum_verified": true,
+  "thresholds": {
+    "vanilla": {
+      "image": 2.0222978591918945,
+      "pixel": 1.7207720279693604,
+      "bank_vectors": 33868
+    },
+    "b1": {
+      "image": 2.038015842437744,
+      "pixel": 1.7527427673339844,
+      "bank_vectors": 33868
+    },
+    "b2b": {
+      "image": 2.7259469032287598,
+      "pixel": 1.7133815288543701,
+      "bank_vectors": 33868
+    }
+  }
+}

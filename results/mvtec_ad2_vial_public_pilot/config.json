@@ -1,0 +1,31 @@
+{
+  "category": "vial",
+  "split": "test_public",
+  "seed": 0,
+  "backbone": "wrn50_imagenet1k_v1",
+  "image_size": [
+    224,
+    224
+  ],
+  "resize": "full-frame bilinear",
+  "mask_resize": "nonzero box reduction",
+  "threshold_fit": "regular-light validation only, mean plus three population standard deviations",
+  "archive_checksum_verified": true,
+  "thresholds": {
+    "vanilla": {
+      "image": 2.018955707550049,
+      "pixel": 1.5843861103057861,
+      "bank_vectors": 22814
+    },
+    "b1": {
+      "image": 2.0713863372802734,
+      "pixel": 1.6569299697875977,
+      "bank_vectors": 22814
+    },
+    "b2b": {
+      "image": 1.9327833652496338,
+      "pixel": 1.4849694967269897,
+      "bank_vectors": 22814
+    }
+  }
+}

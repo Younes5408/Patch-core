@@ -1,0 +1,31 @@
+{
+  "category": "wallplugs",
+  "split": "test_public",
+  "seed": 0,
+  "backbone": "wrn50_imagenet1k_v1",
+  "image_size": [
+    224,
+    224
+  ],
+  "resize": "full-frame bilinear",
+  "mask_resize": "nonzero box reduction",
+  "threshold_fit": "regular-light validation only, mean plus three population standard deviations",
+  "archive_checksum_verified": true,
+  "thresholds": {
+    "vanilla": {
+      "image": 2.365121364593506,
+      "pixel": 2.112560510635376,
+      "bank_vectors": 22971
+    },
+    "b1": {
+      "image": 2.3684847354888916,
+      "pixel": 2.165964126586914,
+      "bank_vectors": 22971
+    },
+    "b2b": {
+      "image": 2.7435190677642822,
+      "pixel": 2.094128131866455,
+      "bank_vectors": 22971
+    }
+  }
+}

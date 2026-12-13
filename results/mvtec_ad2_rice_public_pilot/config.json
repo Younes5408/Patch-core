@@ -1,0 +1,31 @@
+{
+  "category": "rice",
+  "split": "test_public",
+  "seed": 0,
+  "backbone": "wrn50_imagenet1k_v1",
+  "image_size": [
+    224,
+    224
+  ],
+  "resize": "full-frame bilinear",
+  "mask_resize": "nonzero box reduction",
+  "threshold_fit": "regular-light validation only, mean plus three population standard deviations",
+  "archive_checksum_verified": true,
+  "thresholds": {
+    "vanilla": {
+      "image": 1.4709763526916504,
+      "pixel": 1.3094055652618408,
+      "bank_vectors": 24539
+    },
+    "b1": {
+      "image": 1.5012580156326294,
+      "pixel": 1.3366469144821167,
+      "bank_vectors": 24539
+    },
+    "b2b": {
+      "image": 1.459460735321045,
+      "pixel": 1.2817983627319336,
+      "bank_vectors": 24539
+    }
+  }
+}

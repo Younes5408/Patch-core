@@ -1,0 +1,31 @@
+{
+  "category": "fabric",
+  "split": "test_public",
+  "seed": 0,
+  "backbone": "wrn50_imagenet1k_v1",
+  "image_size": [
+    224,
+    224
+  ],
+  "resize": "full-frame bilinear",
+  "mask_resize": "nonzero box reduction",
+  "threshold_fit": "regular-light validation only, mean plus three population standard deviations",
+  "archive_checksum_verified": false,
+  "thresholds": {
+    "vanilla": {
+      "image": 1.9282724857330322,
+      "pixel": 1.6223574876785278,
+      "bank_vectors": 30340
+    },
+    "b1": {
+      "image": 1.9514334201812744,
+      "pixel": 1.7026375532150269,
+      "bank_vectors": 30340
+    },
+    "b2b": {
+      "image": 1.9184144735336304,
+      "pixel": 1.616315484046936,
+      "bank_vectors": 30340
+    }
+  }
+}
