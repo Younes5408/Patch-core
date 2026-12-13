@@ -116,3 +116,10 @@ def test_dino_no_overlap(toy, b0):
     pd.testing.assert_frame_equal(result, table)
     assert len(summary) == (2 if b0 else 4)
     assert (out / "hb0.csv").exists() == b0
+    if b0:
+        regenerate(out, write=False)
+        verdict = pd.read_csv(out / "hb0.csv")
+        verdict["n_global"] += 1
+        verdict.to_csv(out / "hb0.csv", index=False)
+        with pytest.raises(AssertionError):
+            regenerate(out, write=False)

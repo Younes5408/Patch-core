@@ -46,9 +46,19 @@ def verify(root):
         directory = "analyse_sp5_wrn50_s" + str(row.seed) if row.seed else "analyse_sp3_wrn_kaggle_v1"
         verdict = json.loads((root / directory / "verdicts.json").read_text(encoding="utf-8"))
         np.testing.assert_allclose(row.fpr_vanilla_b3_n20, verdict["qr3_b3"]["mean_fpr"])
+        if verdict["qr3_b3"]["holds"] != (row.fpr_vanilla_b3_n20 <= .12):
+            raise ValueError("Verdict QR3-B3 incohérent")
+        for method in ("b2a", "b2b", "b2c"):
+            expected = (verdict[method]["recovery"] >= .5) if verdict[method]["pairs"] else None
+            if verdict[method]["holds"] != expected:
+                raise ValueError(f"Verdict QR3 incohérent pour {method}")
         q4 = verdict["qr4"]
+        expected = None if q4["gain50"] < .1 else q4["gain20"] >= .95 * q4["gain50"]
+        if q4["holds"] != expected:
+            raise ValueError("Verdict QR4 incohérent")
+        ratio = "non estimable" if expected is None else f"{q4['gain20']/q4['gain50']:.2%}"
         print(f"Graine {row.seed} : FPR de B3 seul {row.fpr_vanilla_b3_n20:.2%}, "
-              f"gain relatif QR4 {q4['gain20']/q4['gain50']:.2%}")
+              f"gain relatif QR4 {ratio}")
     directories = sorted((root / "complements").glob("*_s[0-9]*"))
     if not directories:
         raise ValueError("Aucun complément trouvé")

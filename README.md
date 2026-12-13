@@ -308,6 +308,14 @@ Le premier run CPU sur `bottle` utilise la condition de référence, la graine 0
 
 Le recoupement sur trois catégories est terminé. Le projet est à moins de 0,30 point des valeurs publiées pour les six AUROC. Face à anomalib 2.1.0, les deux AUROC de bottle et de carpet et l’AUROC pixel de capsule respectent la tolérance. Sur capsule, l’AUROC image vaut **98,09 % pour le projet et 96,97 % pour anomalib**, soit **+1,12 point** pour une tolérance de ±1,00. Le GO/NO-GO 1 reste donc négatif. L’AU-PRO est indicatif. [Comparaison complète](results/anomalib_oracle/recoupement.csv) · [Sortie brute anomalib](results/anomalib_oracle/anomalib_oracle.json)
 
+### Compléments après audit
+
+Ces essais exploratoires reprennent les catégories de développement à la graine 0. Ils ne modifient pas les résultats de confirmation à trois graines.
+
+**DINOv2 sur bottle, capsule et carpet.** À sévérité 2, la moyenne sur les 15 couples catégorie et éclairage atteint 94,21 % pour la base, 98,07 % pour B1, 97,07 % pour B2-a et 96,37 % pour B2-c. B1 donne le meilleur classement dans ce sous-ensemble. Ces résultats ne permettent pas de départager les méthodes sous éclairage réel. [Synthèse](results/complements/dino_severity2_s0/summary.csv) · [Détail](results/complements/dino_severity2_s0/comparison.csv)
+
+**B0 avec DINOv2.** Sur les mêmes catégories et les dix perturbations de validation, l’AUROC moyenne baisse de 93,51 à 89,30 %. Pour les pertes de plus d’un point, la récupération médiane est de 12,76 % sur les transformations globales (5 couples) et de −14,70 % sur l’ombrage (3 couples). Le seuil de 50 % sur les transformations globales est manqué. H-B0 est donc aussi réfutée avec DINOv2. [Verdict](results/complements/dino_b0_s0/hb0.csv) · [Moyennes](results/complements/dino_b0_s0/summary.csv)
+
 ## Décisions et limites
 
 **GO/NO-GO 1 négatif.** Le 14 décembre, nous documentons rétrospectivement la poursuite des comparaisons internes. Les six écarts aux valeurs publiées restent inférieurs à 0,30 point. L’écart de capsule avec anomalib reste inexpliqué. La réduction à 1 024 composantes diffère de la concaténation à 1 536 d’anomalib. Les deux mesures viennent de sessions séparées sur CPU et GPU, contrairement au contrôle initial prévu. Il manque un recoupement des cartes et des descripteurs à environnement constant pour isoler la cause.

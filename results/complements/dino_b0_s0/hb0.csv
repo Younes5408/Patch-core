@@ -1,0 +1,2 @@
+recovery_global,n_global,recovery_shading,n_shading,ref_auroc_vanilla,ref_auroc_b0,holds_global,holds_shading,holds
+0.12761506276150603,5,-0.1469594594594589,3,99.83948635634029,99.87961476725522,False,True,False

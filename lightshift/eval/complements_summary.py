@@ -88,6 +88,9 @@ def regenerate(directory: Path, write=True):
         print(verdict)
         if write:
             pd.DataFrame([verdict]).to_csv(directory / "hb0.csv", index=False)
+        else:
+            pd.testing.assert_frame_equal(pd.DataFrame([verdict]), pd.read_csv(directory / "hb0.csv"),
+                                          check_dtype=False, rtol=1e-9, atol=1e-10)
     return table, summary
 
 
