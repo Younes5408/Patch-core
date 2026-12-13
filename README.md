@@ -16,7 +16,9 @@ Ouvrir [LightShift](http://127.0.0.1:8000/). Choisir **Cassure nº 011**, puis p
 
 Dans **Expériences**, choisir un ombrage et cliquer sur **Comparer dans MLflow** pour ouvrir les deux méthodes côte à côte sur la catégorie bouteille. Le lien **MLflow** de l’en-tête ouvre les 120 exécutions importées dans `LightShift-SP5` (WideResNet-50, graine 0, 15 catégories, 4 éclairages, 2 méthodes). Le premier démarrage peut prendre quelques minutes. Les dates MLflow correspondent à l'import.
 
-Dans [les résultats SP5](results/analyse_sp5_confirmation/comparaisons_appariees.csv) et dans MLflow, l'AUROC est en pourcentage, les taux de fausses alertes et de détection en proportions. Ces taux utilisent les tirages de calibration SP5. La galerie applique un seuil distinct par modèle et éclairage sur les 20 premières images de calibration.
+Dans [les résultats SP5](results/analyse_sp5_confirmation/comparaisons_appariees.csv) et dans MLflow, l'AUROC est en pourcentage et les taux de fausses alertes et de détection sont en proportions. Le suffixe `_b3_n20` identifie les taux obtenus avec B3 sur 20 normales cibles, moyennés sur les tirages de calibration. L'API abrège ces noms sans changer les valeurs. La galerie applique un seuil distinct par modèle et éclairage sur les 20 premières images de calibration.
+
+Au redémarrage, l'import vérifie les paramètres et les métriques déjà enregistrés. En cas de doublon ou de désaccord avec le CSV, consulter `docker compose logs mlflow` et vérifier la révision du fichier SP5. Pour conserver l'ancien historique et tester la version courante dans un volume séparé, arrêter la démo avec `docker compose down`, puis lancer `docker compose -p lightshift-verification up -d --wait`. Ne pas ajouter `-v` si l'historique doit être conservé.
 
 ### Préparer ou régénérer les cartes
 
@@ -82,7 +84,7 @@ Le calcul est découpé en deux étages, pour que seule l'extraction demande un 
 
 ```
 Étage 1 (GPU Kaggle, ou CPU)
-  images → décalage → prétraitement (B0) → WideResNet-50 → feature_transform (B2) → patchs → kNN contre la banque (B1)
+  images → décalage → prétraitement (B0) → WideResNet-50 ou DINOv2 → alignement (B2) → patchs → kNN contre la banque (B1)
          → scores image, cartes d'anomalie, métriques pixel
 
 Étage 2 (CPU local, à partir de SP2)
@@ -94,7 +96,8 @@ Les cartes de caractéristiques sont calculées en mémoire. L’étage 1 conser
 ```
 lightshift/
   data/       index MVTec AD, chargement, découpages, décalages photométriques
-  features/   WideResNet-50 gelé, extraction de layer2 et layer3
+  features/   WideResNet-50 (layer2 et layer3) et DINOv2 ViT-S/14 (jetons spatiaux)
+  adapt/      corrections photométriques, augmentation de la banque et alignement
   patchcore/  agrégation de patchs, coreset, banque mémoire et scoring kNN
   eval/       métriques image et pixel
   pipeline.py construction de la banque et scoring sous une condition
@@ -102,8 +105,10 @@ lightshift/
   journal.py  dossier de run, reprise, synthèse
   run.py      ligne de commande
 configs/      une config YAML par expérience
-notebooks/    lanceurs Kaggle, sans logique métier
-tests/        suite pytest, sans jeu de données
+demo/         préparation des exemples, API FastAPI, interface et import MLflow
+compose.yaml  services locaux de la démonstration
+notebooks/    lanceurs Kaggle, pilote et démonstration sur les scores publiés
+tests/        suite rapide, contrôles des modèles et tests HTTP facultatifs
 results/      un dossier par run
 docs/         spec, plan, hypothèses, valeurs de référence
 ```

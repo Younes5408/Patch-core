@@ -34,6 +34,29 @@ def test_invalid_selection(tmp_path, duplicate):
         rows(path)
 
 
+def test_legacy_sp5_headers_and_ambiguous_rates(tmp_path):
+    path = tmp_path / "metrics.csv"
+    original = SOURCE.read_text(encoding="utf-8")
+    path.write_text(original.replace("_b3_n20", ""), encoding="utf-8")
+    assert rows(path) == rows()
+    path.write_text(original.replace("fpr_b2b_b3_n20", "fpr_b2b,fpr_b2b_b3_n20"), encoding="utf-8")
+    with pytest.raises(ValueError, match="ambiguës"):
+        rows(path)
+
+
+@pytest.mark.parametrize("field", ["fpr_b2b_b3_n20", "delta_auroc"])
+def test_inconsistent_sp5_value(tmp_path, field):
+    path = tmp_path / "metrics.csv"
+    lines = SOURCE.read_text(encoding="utf-8").splitlines()
+    index = next(i for i, line in enumerate(lines) if line.startswith("bottle,reference,wrn50,0,"))
+    row = lines[index].split(",")
+    row[lines[0].split(",").index(field)] = "25"
+    lines[index] = ",".join(row)
+    path.write_text("\n".join(lines), encoding="utf-8")
+    with pytest.raises(ValueError, match="Unité|incohérent"):
+        rows(path)
+
+
 @pytest.fixture
 def demo():
     if not os.getenv("LIGHTSHIFT_DEMO_URL"):

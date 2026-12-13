@@ -85,6 +85,30 @@ def test_restart_imports_both_methods_once_in_csv_units():
     assert not pending
 
 
+@pytest.mark.parametrize("status", ["RUNNING", "FINISHED"])
+def test_existing_metric_conflict_preserves_history(status):
+    client = FakeClient()
+    records = rows()[:1]
+    import_runs(client, records)
+    run = client.runs["0"]
+    run.info.status = status
+    run.data.metrics["fpr"] = 0.99
+    with pytest.raises(ValueError, match="Conflit SP5.*fpr"):
+        import_runs(client, records)
+    assert run.data.metrics["fpr"] == 0.99
+    assert run.info.status == status
+    assert len(client.runs) == 2
+
+
+def test_duplicate_tracking_key_rejected():
+    client = FakeClient()
+    records = rows()[:1]
+    import_runs(client, records)
+    client.runs["1"].data.tags = client.runs["0"].data.tags.copy()
+    with pytest.raises(ValueError, match="dupliquée"):
+        import_runs(client, records)
+
+
 def test_interrupted_import_completes_same_run(monkeypatch):
     client = FakeClient()
     records = rows()[:1]
