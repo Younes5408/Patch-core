@@ -1,0 +1,17 @@
+{
+  "bottle": {
+    "image_AUROC": 1.0,
+    "pixel_AUROC": 0.9815170168876648,
+    "pixel_AUPRO": 0.9292688965797424
+  },
+  "carpet": {
+    "image_AUROC": 0.9911717772483826,
+    "pixel_AUROC": 0.9886348247528076,
+    "pixel_AUPRO": 0.9388236999511719
+  },
+  "capsule": {
+    "image_AUROC": 0.9696849584579468,
+    "pixel_AUROC": 0.9873948097229004,
+    "pixel_AUPRO": 0.9194881319999695
+  }
+}

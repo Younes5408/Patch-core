@@ -14,7 +14,7 @@ Le projet part de [PatchCore](https://arxiv.org/abs/2106.08265) (Roth et al., CV
 | PatchCore vanilla réécrit, métriques image et pixel, journal de run avec reprise | Fait |
 | Hypothèses consignées avant toute expérience | Fait ([`docs/hypotheses.md`](docs/hypotheses.md)) |
 | Run de bout en bout sur `bottle`, en local sur CPU | Fait (voir [Résultats](#résultats)) |
-| Reproduction sur `bottle`, `carpet` et `capsule` (GO/NO-GO 1) | Fait sur Kaggle (2026-11-16) : écarts < 0,3 point ; recoupement anomalib en attente |
+| Reproduction sur `bottle`, `carpet` et `capsule` (GO/NO-GO 1) | Recoupement terminé. Cinq contrôles AUROC image/pixel sur six sont dans la tolérance. Le contrôle global échoue sur l’AUROC image de capsule. [Écarts par catégorie](results/anomalib_oracle/recoupement.csv) |
 | Étude pilote QR1 et QR2 | Phases A et B exécutées. [Table de validation sur trois catégories](results/pilot_validation_20261116-091629/table_pilote.csv) · [Phase B WideResNet](results/analyse_phase_b_20261125/table_wrn.csv) · [Phase B DINOv2](results/analyse_phase_b_20261125/table_dino.csv) |
 | SP2b (DINOv2 ViT-S/14) et B0 (monde gris + CLAHE) : `backbone`, `preprocess`, `lightshift/eval/compare.py` | Runs de validation (2026-11-22) : H-B tenue (DINOv2 retenu), H-B0 réfutée. Phase B : H-B confirmée (chute médiane d'AUROC 0,08 contre 0,47 ; FPR médian sous décalage 21 % contre 90 %) |
 | SP3 et SP4 | Analyses de B2 et B3 sur WideResNet, puis de l’augmentation de banque B1. [Résultats SP3](results/analyse_sp3_wrn_kaggle_v1/) · [Résultats SP4](results/analyse_sp4_wrn_kaggle_v1/) |
@@ -171,12 +171,12 @@ uv run python -c "from lightshift.journal import summarize; print(summarize('res
 
 ## Reproduire sur Kaggle
 
-Deux notebooks servent au GO/NO-GO 1. Dans les deux cas : accélérateur GPU, Internet activé, jeu de données `ipythonx/mvtec-ad` attaché.
+Deux notebooks servent au GO/NO-GO 1. Attacher `ipythonx/mvtec-ad` et activer Internet pour les dépendances. La reproduction du projet utilise le GPU et l’oracle anomalib publié a été exécuté sur CPU.
 
 1. **`notebooks/kaggle_vanilla_repro.ipynb`** lance `configs/vanilla_repro.yaml` sur `bottle`, `carpet` et `capsule`. Dans la première cellule de code, renseigner `REPO_URL`. Tant que le dépôt est privé, créer aussi un secret Kaggle contenant un jeton GitHub et mettre son nom dans `GITHUB_TOKEN_SECRET`. Les résultats arrivent dans `/kaggle/working/results`.
 2. **`notebooks/kaggle_anomalib_oracle.ipynb`** recoupe avec anomalib 2.1.0 et écrit `/kaggle/working/anomalib_oracle.json`.
 
-Le GO/NO-GO 1 est validé si, sur les trois catégories, l'AUROC image et l'AUROC pixel sont à ± 1,0 point des [valeurs publiées](docs/reference_values.md) et des valeurs d'anomalib obtenues dans la même session. L'AU-PRO est comparé à titre indicatif.
+Le GO/NO-GO 1 est validé si, sur les trois catégories, l'AUROC image et l'AUROC pixel sont à ± 1,0 point des [valeurs publiées](docs/reference_values.md) et des valeurs d'anomalib. Le tableau publié compare deux sessions Kaggle distinctes, avec les mêmes trois catégories. L'AU-PRO est comparé à titre indicatif.
 
 ## Étude pilote
 
@@ -254,7 +254,7 @@ Le premier run CPU sur `bottle` utilise la condition de référence, la graine 0
 | AUROC pixel | 98,65 | 98,6 | +0,05 |
 | AU-PRO (FPR ≤ 0,3) | 94,94 | 96,1 | −1,16 (indicatif) |
 
-C'est une seule catégorie sur CPU : cela ne valide pas encore le GO/NO-GO 1, qui demande trois catégories et le recoupement avec anomalib.
+Le recoupement sur trois catégories est terminé. Le projet est à moins de 0,30 point des valeurs publiées pour les six AUROC. Face à anomalib 2.1.0, les deux AUROC de bottle et de carpet et l’AUROC pixel de capsule respectent la tolérance. Sur capsule, l’AUROC image vaut **98,09 % pour le projet et 96,97 % pour anomalib**, soit **+1,12 point** pour une tolérance de ±1,00. Le GO/NO-GO 1 reste donc négatif. L’AU-PRO est indicatif. [Comparaison complète](results/anomalib_oracle/recoupement.csv) · [Sortie brute anomalib](results/anomalib_oracle/anomalib_oracle.json)
 
 ## Feuille de route
 
@@ -262,7 +262,7 @@ Chaque sous-projet a son propre cycle : spec, plan, implémentation. Détails da
 
 | Sous-projet | Contenu | Point de contrôle |
 |---|---|---|
-| **SP1 Socle** (fait, recoupement anomalib en attente) | Dépôt, données, décalages, PatchCore vanilla, métriques, hypothèses | GO/NO-GO 1 : ± 1 point des valeurs publiées sur 3 catégories |
+| **SP1 Socle** (mesuré, GO/NO-GO 1 négatif sur capsule) | Dépôt, données, décalages, PatchCore vanilla, métriques, hypothèses | GO/NO-GO 1 : ± 1 point des valeurs publiées sur 3 catégories |
 | **SP2 Pilote** (phases A et B exécutées) | QR1 et QR2 sur 15 catégories en phase B | Verdicts et intervalles publiés dans les tableaux ci-dessus |
 | **SP2b Backbone** (fait : DINOv2 retenu) | DINOv2 ViT-S/14 (448 px) contre WideResNet-50 sous les éclairages de validation | Règle H-B : DINOv2 retenu (SP3 à SP5 sur les deux backbones) ou écarté |
 | SP3 B0, B2 et B3 | B0 (témoin), variantes a, b, c de B2 ; tests de couverture sur données simulées | B0, B2 et B3 fonctionnels et testés |

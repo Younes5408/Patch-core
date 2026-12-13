@@ -1,0 +1,121 @@
+[{"stream_name":"stderr","time":8.045341476,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.045392028,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.045397652,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.045401022,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.803625715999999,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.803664017,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.803690297,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.803696044,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":59.515660533,"data":"/usr/local/lib/python3.13/dist-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers\n"}
+,{"stream_name":"stderr","time":59.5156876,"data":"  warnings.warn(f\"Importing from {__name__} is deprecated, please import via timm.layers\", FutureWarning)\n"}
+,{"stream_name":"stderr","time":59.515695241,"data":"\n"}
+,{"stream_name":"stderr","time":59.515701011,"data":"/usr/local/lib/python3.13/dist-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers\n"}
+,{"stream_name":"stderr","time":59.515707312,"data":"  warnings.warn(f\"Importing from {__name__} is deprecated, please import via timm.layers\", FutureWarning)\n"}
+,{"stream_name":"stderr","time":62.340807481,"data":"Seed set to 0\n"}
+,{"stream_name":"stderr","time":62.340849748,"data":"\n"}
+,{"stream_name":"stderr","time":62.340856028,"data":"Seed set to 0\n"}
+,{"stream_name":"stderr","time":62.540423657,"data":"/usr/local/lib/python3.13/dist-packages/lightning/pytorch/utilities/parsing.py:213: Attribute 'pre_processor' is an instance of `nn.Module` and is already saved during checkpointing. It is recommended to ignore them using `self.save_hyperparameters(ignore=['pre_processor'])`.\n"}
+,{"stream_name":"stderr","time":62.540469934,"data":"/usr/local/lib/python3.13/dist-packages/lightning/pytorch/utilities/parsing.py:213: Attribute 'evaluator' is an instance of `nn.Module` and is already saved during checkpointing. It is recommended to ignore them using `self.save_hyperparameters(ignore=['evaluator'])`.\n"}
+,{"stream_name":"stderr","time":62.54047829,"data":"\n"}
+,{"stream_name":"stderr","time":62.540485337,"data":"/usr/local/lib/python3.13/dist-packages/lightning/pytorch/utilities/parsing.py:213: Attribute 'pre_processor' is an instance of `nn.Module` and is already saved during checkpointing. It is recommended to ignore them using `self.save_hyperparameters(ignore=['pre_processor'])`.\n"}
+,{"stream_name":"stderr","time":62.540492882,"data":"/usr/local/lib/python3.13/dist-packages/lightning/pytorch/utilities/parsing.py:213: Attribute 'evaluator' is an instance of `nn.Module` and is already saved during checkpointing. It is recommended to ignore them using `self.save_hyperparameters(ignore=['evaluator'])`.\n"}
+,{"stream_name":"stderr","time":75.451131712,"data":"GPU available: False, used: False\n"}
+,{"stream_name":"stderr","time":75.451175741,"data":"\n"}
+,{"stream_name":"stderr","time":75.451182692,"data":"GPU available: False, used: False\n"}
+,{"stream_name":"stderr","time":75.45226776,"data":"TPU available: False, using: 0 TPU cores\n"}
+,{"stream_name":"stderr","time":75.452315155,"data":"\n"}
+,{"stream_name":"stderr","time":75.452321788,"data":"TPU available: False, using: 0 TPU cores\n"}
+,{"stream_name":"stderr","time":75.453271788,"data":"💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.\n"}
+,{"stream_name":"stderr","time":75.453315253,"data":"\n"}
+,{"stream_name":"stderr","time":75.453320488,"data":"💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.\n"}
+,{"stream_name":"stderr","time":76.18721743,"data":"/usr/local/lib/python3.13/dist-packages/lightning/pytorch/core/optimizer.py:183: `LightningModule.configure_optimizers` returned `None`, this fit will run with no optimizer\n"}
+,{"stream_name":"stderr","time":76.187249786,"data":"/usr/local/lib/python3.13/dist-packages/lightning/pytorch/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stderr","time":76.187257628,"data":"\n"}
+,{"stream_name":"stderr","time":76.187262178,"data":"/usr/local/lib/python3.13/dist-packages/lightning/pytorch/core/optimizer.py:183: `LightningModule.configure_optimizers` returned `None`, this fit will run with no optimizer\n"}
+,{"stream_name":"stderr","time":76.187267025,"data":"/usr/local/lib/python3.13/dist-packages/lightning/pytorch/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stderr","time":76.363180921,"data":"/usr/local/lib/python3.13/dist-packages/lightning/pytorch/loops/fit_loop.py:538: Found 174 module(s) in eval mode at the start of training. This may lead to unexpected behavior during training. If this is intentional, you can ignore this warning.\n"}
+,{"stream_name":"stderr","time":76.363226028,"data":"\n"}
+,{"stream_name":"stderr","time":76.363232024,"data":"/usr/local/lib/python3.13/dist-packages/lightning/pytorch/loops/fit_loop.py:538: Found 174 module(s) in eval mode at the start of training. This may lead to unexpected behavior during training. If this is intentional, you can ignore this warning.\n"}
+,{"stream_name":"stderr","time":3104.478103553,"data":"`Trainer.fit` stopped: `max_epochs=1` reached.\n"}
+,{"stream_name":"stderr","time":3104.478296841,"data":"\n"}
+,{"stream_name":"stderr","time":3104.478304883,"data":"`Trainer.fit` stopped: `max_epochs=1` reached.\n"}
+,{"stream_name":"stderr","time":3105.263786129,"data":"The following callbacks returned in `LightningModule.configure_callbacks` will override existing callbacks passed to Trainer: Evaluator, ImageVisualizer, PostProcessor, PreProcessor\n"}
+,{"stream_name":"stderr","time":3105.263826584,"data":"\n"}
+,{"stream_name":"stderr","time":3105.263833974,"data":"The following callbacks returned in `LightningModule.configure_callbacks` will override existing callbacks passed to Trainer: Evaluator, ImageVisualizer, PostProcessor, PreProcessor\n"}
+,{"stream_name":"stderr","time":3247.448098902,"data":"Seed set to 0\n"}
+,{"stream_name":"stderr","time":3247.448142801,"data":"\n"}
+,{"stream_name":"stderr","time":3247.448149541,"data":"Seed set to 0\n"}
+,{"stream_name":"stdout","time":3247.647981663,"data":"bottle {'image_AUROC': 1.0, 'pixel_AUROC': 0.9815170168876648, 'pixel_AUPRO': 0.9292688965797424}\n"}
+,{"stream_name":"stderr","time":3247.649011666,"data":"/usr/local/lib/python3.13/dist-packages/lightning/pytorch/utilities/parsing.py:213: Attribute 'pre_processor' is an instance of `nn.Module` and is already saved during checkpointing. It is recommended to ignore them using `self.save_hyperparameters(ignore=['pre_processor'])`.\n"}
+,{"stream_name":"stderr","time":3247.649052401,"data":"/usr/local/lib/python3.13/dist-packages/lightning/pytorch/utilities/parsing.py:213: Attribute 'evaluator' is an instance of `nn.Module` and is already saved during checkpointing. It is recommended to ignore them using `self.save_hyperparameters(ignore=['evaluator'])`.\n"}
+,{"stream_name":"stderr","time":3247.64905971,"data":"\n"}
+,{"stream_name":"stderr","time":3247.649064502,"data":"/usr/local/lib/python3.13/dist-packages/lightning/pytorch/utilities/parsing.py:213: Attribute 'pre_processor' is an instance of `nn.Module` and is already saved during checkpointing. It is recommended to ignore them using `self.save_hyperparameters(ignore=['pre_processor'])`.\n"}
+,{"stream_name":"stderr","time":3247.6490702,"data":"/usr/local/lib/python3.13/dist-packages/lightning/pytorch/utilities/parsing.py:213: Attribute 'evaluator' is an instance of `nn.Module` and is already saved during checkpointing. It is recommended to ignore them using `self.save_hyperparameters(ignore=['evaluator'])`.\n"}
+,{"stream_name":"stderr","time":3249.668032933,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":3249.66806637,"data":"\n"}
+,{"stream_name":"stderr","time":3249.668072128,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":3249.81961425,"data":"GPU available: False, used: False\n"}
+,{"stream_name":"stderr","time":3249.819651105,"data":"\n"}
+,{"stream_name":"stderr","time":3249.81965706,"data":"GPU available: False, used: False\n"}
+,{"stream_name":"stderr","time":3249.82074359,"data":"TPU available: False, using: 0 TPU cores\n"}
+,{"stream_name":"stderr","time":3249.82076729,"data":"\n"}
+,{"stream_name":"stderr","time":3249.820772183,"data":"TPU available: False, using: 0 TPU cores\n"}
+,{"stream_name":"stderr","time":3249.823582508,"data":"💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.\n"}
+,{"stream_name":"stderr","time":3249.82363671,"data":"\n"}
+,{"stream_name":"stderr","time":3249.823642828,"data":"💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.\n"}
+,{"stream_name":"stderr","time":3250.30907539,"data":"/usr/local/lib/python3.13/dist-packages/lightning/pytorch/core/optimizer.py:183: `LightningModule.configure_optimizers` returned `None`, this fit will run with no optimizer\n"}
+,{"stream_name":"stderr","time":3250.309113899,"data":"/usr/local/lib/python3.13/dist-packages/lightning/pytorch/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stderr","time":3250.309119499,"data":"\n"}
+,{"stream_name":"stderr","time":3250.309123756,"data":"/usr/local/lib/python3.13/dist-packages/lightning/pytorch/core/optimizer.py:183: `LightningModule.configure_optimizers` returned `None`, this fit will run with no optimizer\n"}
+,{"stream_name":"stderr","time":3250.309128273,"data":"/usr/local/lib/python3.13/dist-packages/lightning/pytorch/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stderr","time":3250.486316092,"data":"/usr/local/lib/python3.13/dist-packages/lightning/pytorch/loops/fit_loop.py:538: Found 174 module(s) in eval mode at the start of training. This may lead to unexpected behavior during training. If this is intentional, you can ignore this warning.\n"}
+,{"stream_name":"stderr","time":3250.486432538,"data":"\n"}
+,{"stream_name":"stderr","time":3250.486441415,"data":"/usr/local/lib/python3.13/dist-packages/lightning/pytorch/loops/fit_loop.py:538: Found 174 module(s) in eval mode at the start of training. This may lead to unexpected behavior during training. If this is intentional, you can ignore this warning.\n"}
+,{"stream_name":"stderr","time":8809.977722686,"data":"`Trainer.fit` stopped: `max_epochs=1` reached.\n"}
+,{"stream_name":"stderr","time":8809.977762006,"data":"\n"}
+,{"stream_name":"stderr","time":8809.977768261,"data":"`Trainer.fit` stopped: `max_epochs=1` reached.\n"}
+,{"stream_name":"stderr","time":8810.946420303,"data":"The following callbacks returned in `LightningModule.configure_callbacks` will override existing callbacks passed to Trainer: Evaluator, ImageVisualizer, PostProcessor, PreProcessor\n"}
+,{"stream_name":"stderr","time":8810.946460532,"data":"\n"}
+,{"stream_name":"stderr","time":8810.946467715,"data":"The following callbacks returned in `LightningModule.configure_callbacks` will override existing callbacks passed to Trainer: Evaluator, ImageVisualizer, PostProcessor, PreProcessor\n"}
+,{"stream_name":"stderr","time":9083.571553278,"data":"Seed set to 0\n"}
+,{"stream_name":"stderr","time":9083.571615955,"data":"\n"}
+,{"stream_name":"stderr","time":9083.571625627,"data":"Seed set to 0\n"}
+,{"stream_name":"stdout","time":9083.771003508,"data":"carpet {'image_AUROC': 0.9911717772483826, 'pixel_AUROC': 0.9886348247528076, 'pixel_AUPRO': 0.9388236999511719}\n"}
+,{"stream_name":"stderr","time":9083.772362038,"data":"/usr/local/lib/python3.13/dist-packages/lightning/pytorch/utilities/parsing.py:213: Attribute 'pre_processor' is an instance of `nn.Module` and is already saved during checkpointing. It is recommended to ignore them using `self.save_hyperparameters(ignore=['pre_processor'])`.\n"}
+,{"stream_name":"stderr","time":9083.772388763,"data":"/usr/local/lib/python3.13/dist-packages/lightning/pytorch/utilities/parsing.py:213: Attribute 'evaluator' is an instance of `nn.Module` and is already saved during checkpointing. It is recommended to ignore them using `self.save_hyperparameters(ignore=['evaluator'])`.\n"}
+,{"stream_name":"stderr","time":9083.772396309,"data":"\n"}
+,{"stream_name":"stderr","time":9083.772401998,"data":"/usr/local/lib/python3.13/dist-packages/lightning/pytorch/utilities/parsing.py:213: Attribute 'pre_processor' is an instance of `nn.Module` and is already saved during checkpointing. It is recommended to ignore them using `self.save_hyperparameters(ignore=['pre_processor'])`.\n"}
+,{"stream_name":"stderr","time":9083.772408431,"data":"/usr/local/lib/python3.13/dist-packages/lightning/pytorch/utilities/parsing.py:213: Attribute 'evaluator' is an instance of `nn.Module` and is already saved during checkpointing. It is recommended to ignore them using `self.save_hyperparameters(ignore=['evaluator'])`.\n"}
+,{"stream_name":"stderr","time":9086.163787398,"data":"GPU available: False, used: False\n"}
+,{"stream_name":"stderr","time":9086.163830613,"data":"\n"}
+,{"stream_name":"stderr","time":9086.163838202,"data":"GPU available: False, used: False\n"}
+,{"stream_name":"stderr","time":9086.164933004,"data":"TPU available: False, using: 0 TPU cores\n"}
+,{"stream_name":"stderr","time":9086.164957069,"data":"\n"}
+,{"stream_name":"stderr","time":9086.164963101,"data":"TPU available: False, using: 0 TPU cores\n"}
+,{"stream_name":"stderr","time":9086.165953355,"data":"💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.\n"}
+,{"stream_name":"stderr","time":9086.165991665,"data":"\n"}
+,{"stream_name":"stderr","time":9086.165997602,"data":"💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.\n"}
+,{"stream_name":"stderr","time":9086.606709196,"data":"/usr/local/lib/python3.13/dist-packages/lightning/pytorch/core/optimizer.py:183: `LightningModule.configure_optimizers` returned `None`, this fit will run with no optimizer\n"}
+,{"stream_name":"stderr","time":9086.606746039,"data":"/usr/local/lib/python3.13/dist-packages/lightning/pytorch/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stderr","time":9086.606753565,"data":"\n"}
+,{"stream_name":"stderr","time":9086.606758122,"data":"/usr/local/lib/python3.13/dist-packages/lightning/pytorch/core/optimizer.py:183: `LightningModule.configure_optimizers` returned `None`, this fit will run with no optimizer\n"}
+,{"stream_name":"stderr","time":9086.606763446,"data":"/usr/local/lib/python3.13/dist-packages/lightning/pytorch/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stderr","time":9086.779999188,"data":"/usr/local/lib/python3.13/dist-packages/lightning/pytorch/loops/fit_loop.py:538: Found 174 module(s) in eval mode at the start of training. This may lead to unexpected behavior during training. If this is intentional, you can ignore this warning.\n"}
+,{"stream_name":"stderr","time":9086.78003888,"data":"\n"}
+,{"stream_name":"stderr","time":9086.780044791,"data":"/usr/local/lib/python3.13/dist-packages/lightning/pytorch/loops/fit_loop.py:538: Found 174 module(s) in eval mode at the start of training. This may lead to unexpected behavior during training. If this is intentional, you can ignore this warning.\n"}
+,{"stream_name":"stderr","time":12451.906607943,"data":"`Trainer.fit` stopped: `max_epochs=1` reached.\n"}
+,{"stream_name":"stderr","time":12451.906638923,"data":"\n"}
+,{"stream_name":"stderr","time":12451.906643566,"data":"`Trainer.fit` stopped: `max_epochs=1` reached.\n"}
+,{"stream_name":"stderr","time":12452.982627186,"data":"The following callbacks returned in `LightningModule.configure_callbacks` will override existing callbacks passed to Trainer: Evaluator, ImageVisualizer, PostProcessor, PreProcessor\n"}
+,{"stream_name":"stderr","time":12452.982667079,"data":"\n"}
+,{"stream_name":"stderr","time":12452.982672149,"data":"The following callbacks returned in `LightningModule.configure_callbacks` will override existing callbacks passed to Trainer: Evaluator, ImageVisualizer, PostProcessor, PreProcessor\n"}
+,{"stream_name":"stdout","time":12790.181925235,"data":"capsule {'image_AUROC': 0.9696849584579468, 'pixel_AUROC': 0.9873948097229004, 'pixel_AUPRO': 0.9194881319999695}\n"}
+,{"stream_name":"stderr","time":12796.003130988,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":12796.003174342,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":12796.216230465,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":12796.216264191,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":12797.155284,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":12797.264967055,"data":"[NbConvertApp] Writing 42260 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":12800.67184875,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":12801.386353427,"data":"[NbConvertApp] Writing 314113 bytes to __results__.html\n"}
+]
