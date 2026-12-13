@@ -1,0 +1,2162 @@
+[
+  {
+    "category": "bottle",
+    "condition": "reference",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.985857630612319,
+    "au_pro": 0.9488192048763437,
+    "bank_size": 12465
+  },
+  {
+    "category": "bottle",
+    "condition": "gamma_1.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9837037570545031,
+    "au_pro": 0.944648927881487,
+    "bank_size": 12465
+  },
+  {
+    "category": "bottle",
+    "condition": "gamma_2",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.981509696752307,
+    "au_pro": 0.9397810551187212,
+    "bank_size": 12465
+  },
+  {
+    "category": "bottle",
+    "condition": "gamma_3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9690340162223892,
+    "au_pro": 0.916457647342582,
+    "bank_size": 12465
+  },
+  {
+    "category": "bottle",
+    "condition": "brightness_1.25",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9858126381424005,
+    "au_pro": 0.9484119595872353,
+    "bank_size": 12465
+  },
+  {
+    "category": "bottle",
+    "condition": "brightness_1.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9859499277429669,
+    "au_pro": 0.9493137227214626,
+    "bank_size": 12465
+  },
+  {
+    "category": "bottle",
+    "condition": "brightness_2",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.986104546209964,
+    "au_pro": 0.9512418203147505,
+    "bank_size": 12465
+  },
+  {
+    "category": "bottle",
+    "condition": "contrast_0.7",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9848117361297968,
+    "au_pro": 0.9478509104403708,
+    "bank_size": 12465
+  },
+  {
+    "category": "bottle",
+    "condition": "contrast_0.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9835997847595498,
+    "au_pro": 0.9461836074656138,
+    "bank_size": 12465
+  },
+  {
+    "category": "bottle",
+    "condition": "contrast_0.3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9804827331933303,
+    "au_pro": 0.9388298177070152,
+    "bank_size": 12465
+  },
+  {
+    "category": "bottle",
+    "condition": "color_temp_0.1",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9857385467649126,
+    "au_pro": 0.9476004210652232,
+    "bank_size": 12465
+  },
+  {
+    "category": "bottle",
+    "condition": "color_temp_0.2",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9856404011456493,
+    "au_pro": 0.9482308190065597,
+    "bank_size": 12465
+  },
+  {
+    "category": "bottle",
+    "condition": "color_temp_0.3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9855947668841407,
+    "au_pro": 0.948953213456245,
+    "bank_size": 12465
+  },
+  {
+    "category": "bottle",
+    "condition": "shading_0.3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9858058107789109,
+    "au_pro": 0.9485232713267389,
+    "bank_size": 12465
+  },
+  {
+    "category": "bottle",
+    "condition": "shading_0.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9842239955168692,
+    "au_pro": 0.9455449144289426,
+    "bank_size": 12465
+  },
+  {
+    "category": "bottle",
+    "condition": "shading_0.7",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9798049074920386,
+    "au_pro": 0.9262325872564711,
+    "bank_size": 12465
+  },
+  {
+    "category": "cable",
+    "condition": "reference",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9839231222100514,
+    "au_pro": 0.9307400736717433,
+    "bank_size": 13641
+  },
+  {
+    "category": "cable",
+    "condition": "gamma_1.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9812499809916454,
+    "au_pro": 0.9252998506265824,
+    "bank_size": 13641
+  },
+  {
+    "category": "cable",
+    "condition": "gamma_2",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9740751229479273,
+    "au_pro": 0.9019021881452529,
+    "bank_size": 13641
+  },
+  {
+    "category": "cable",
+    "condition": "gamma_3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9655756800862142,
+    "au_pro": 0.8801157125658364,
+    "bank_size": 13641
+  },
+  {
+    "category": "cable",
+    "condition": "brightness_1.25",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.98373078577955,
+    "au_pro": 0.9291628065482492,
+    "bank_size": 13641
+  },
+  {
+    "category": "cable",
+    "condition": "brightness_1.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9832244700186401,
+    "au_pro": 0.9317466298891285,
+    "bank_size": 13641
+  },
+  {
+    "category": "cable",
+    "condition": "brightness_2",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9774521908849658,
+    "au_pro": 0.8926860994271095,
+    "bank_size": 13641
+  },
+  {
+    "category": "cable",
+    "condition": "contrast_0.7",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9829248281370311,
+    "au_pro": 0.9286405204059136,
+    "bank_size": 13641
+  },
+  {
+    "category": "cable",
+    "condition": "contrast_0.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9810060539141539,
+    "au_pro": 0.927855453647515,
+    "bank_size": 13641
+  },
+  {
+    "category": "cable",
+    "condition": "contrast_0.3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9750449822134505,
+    "au_pro": 0.9119440923322771,
+    "bank_size": 13641
+  },
+  {
+    "category": "cable",
+    "condition": "color_temp_0.1",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9826877131882185,
+    "au_pro": 0.9275295885670654,
+    "bank_size": 13641
+  },
+  {
+    "category": "cable",
+    "condition": "color_temp_0.2",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9811145248010322,
+    "au_pro": 0.9239338607120126,
+    "bank_size": 13641
+  },
+  {
+    "category": "cable",
+    "condition": "color_temp_0.3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9791615766555468,
+    "au_pro": 0.9184121215741311,
+    "bank_size": 13641
+  },
+  {
+    "category": "cable",
+    "condition": "shading_0.3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9832130217287496,
+    "au_pro": 0.9282313266798248,
+    "bank_size": 13641
+  },
+  {
+    "category": "cable",
+    "condition": "shading_0.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9826672300362259,
+    "au_pro": 0.9273328418202975,
+    "bank_size": 13641
+  },
+  {
+    "category": "cable",
+    "condition": "shading_0.7",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9807550262522182,
+    "au_pro": 0.9234494367021742,
+    "bank_size": 13641
+  },
+  {
+    "category": "capsule",
+    "condition": "reference",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9884754910767958,
+    "au_pro": 0.9486572224556039,
+    "bank_size": 13249
+  },
+  {
+    "category": "capsule",
+    "condition": "gamma_1.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9874121266903465,
+    "au_pro": 0.9428379090928862,
+    "bank_size": 13249
+  },
+  {
+    "category": "capsule",
+    "condition": "gamma_2",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9816003205751371,
+    "au_pro": 0.9110337097479803,
+    "bank_size": 13249
+  },
+  {
+    "category": "capsule",
+    "condition": "gamma_3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9540066573800504,
+    "au_pro": 0.8761022324000824,
+    "bank_size": 13249
+  },
+  {
+    "category": "capsule",
+    "condition": "brightness_1.25",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9742273588726365,
+    "au_pro": 0.8838972839485625,
+    "bank_size": 13249
+  },
+  {
+    "category": "capsule",
+    "condition": "brightness_1.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.989326451400263,
+    "au_pro": 0.9544493568502204,
+    "bank_size": 13249
+  },
+  {
+    "category": "capsule",
+    "condition": "brightness_2",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9877047538384232,
+    "au_pro": 0.9484964514577342,
+    "bank_size": 13249
+  },
+  {
+    "category": "capsule",
+    "condition": "contrast_0.7",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9866771847154371,
+    "au_pro": 0.9373575902044494,
+    "bank_size": 13249
+  },
+  {
+    "category": "capsule",
+    "condition": "contrast_0.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.985128693444637,
+    "au_pro": 0.9293604255190513,
+    "bank_size": 13249
+  },
+  {
+    "category": "capsule",
+    "condition": "contrast_0.3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9784675873438977,
+    "au_pro": 0.8976435630377918,
+    "bank_size": 13249
+  },
+  {
+    "category": "capsule",
+    "condition": "color_temp_0.1",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9875306016975824,
+    "au_pro": 0.9447652441665069,
+    "bank_size": 13249
+  },
+  {
+    "category": "capsule",
+    "condition": "color_temp_0.2",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9874110252551193,
+    "au_pro": 0.9435921461791147,
+    "bank_size": 13249
+  },
+  {
+    "category": "capsule",
+    "condition": "color_temp_0.3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9859933142852317,
+    "au_pro": 0.9357726002561136,
+    "bank_size": 13249
+  },
+  {
+    "category": "capsule",
+    "condition": "shading_0.3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9814756379508064,
+    "au_pro": 0.9131865569671981,
+    "bank_size": 13249
+  },
+  {
+    "category": "capsule",
+    "condition": "shading_0.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9493061214346761,
+    "au_pro": 0.7985088629170612,
+    "bank_size": 13249
+  },
+  {
+    "category": "capsule",
+    "condition": "shading_0.7",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9111192222834424,
+    "au_pro": 0.6569967889362788,
+    "bank_size": 13249
+  },
+  {
+    "category": "carpet",
+    "condition": "reference",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9900018493183376,
+    "au_pro": 0.9520455805575445,
+    "bank_size": 18032
+  },
+  {
+    "category": "carpet",
+    "condition": "gamma_1.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9893944191325674,
+    "au_pro": 0.9500201185781443,
+    "bank_size": 18032
+  },
+  {
+    "category": "carpet",
+    "condition": "gamma_2",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9877133694652328,
+    "au_pro": 0.9420451071144875,
+    "bank_size": 18032
+  },
+  {
+    "category": "carpet",
+    "condition": "gamma_3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9864518188403889,
+    "au_pro": 0.9323750567391267,
+    "bank_size": 18032
+  },
+  {
+    "category": "carpet",
+    "condition": "brightness_1.25",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9898272719756784,
+    "au_pro": 0.9523821518722901,
+    "bank_size": 18032
+  },
+  {
+    "category": "carpet",
+    "condition": "brightness_1.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9897125684430298,
+    "au_pro": 0.9514097897161383,
+    "bank_size": 18032
+  },
+  {
+    "category": "carpet",
+    "condition": "brightness_2",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9870456861269826,
+    "au_pro": 0.9379282832615292,
+    "bank_size": 18032
+  },
+  {
+    "category": "carpet",
+    "condition": "contrast_0.7",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9892708912688927,
+    "au_pro": 0.9458104473599122,
+    "bank_size": 18032
+  },
+  {
+    "category": "carpet",
+    "condition": "contrast_0.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9890193247399807,
+    "au_pro": 0.9434909668120949,
+    "bank_size": 18032
+  },
+  {
+    "category": "carpet",
+    "condition": "contrast_0.3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9877148543546181,
+    "au_pro": 0.9367268524719674,
+    "bank_size": 18032
+  },
+  {
+    "category": "carpet",
+    "condition": "color_temp_0.1",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9894310681961865,
+    "au_pro": 0.9451812312384222,
+    "bank_size": 18032
+  },
+  {
+    "category": "carpet",
+    "condition": "color_temp_0.2",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9886511628483668,
+    "au_pro": 0.9391885447115172,
+    "bank_size": 18032
+  },
+  {
+    "category": "carpet",
+    "condition": "color_temp_0.3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9882997439354086,
+    "au_pro": 0.935606668281968,
+    "bank_size": 18032
+  },
+  {
+    "category": "carpet",
+    "condition": "shading_0.3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9899144429000676,
+    "au_pro": 0.950585009642969,
+    "bank_size": 18032
+  },
+  {
+    "category": "carpet",
+    "condition": "shading_0.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9894128631798673,
+    "au_pro": 0.9478656942065522,
+    "bank_size": 18032
+  },
+  {
+    "category": "carpet",
+    "condition": "shading_0.7",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9879233464420526,
+    "au_pro": 0.9382130924026926,
+    "bank_size": 18032
+  },
+  {
+    "category": "grid",
+    "condition": "reference",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9869301529091069,
+    "au_pro": 0.9308705339080919,
+    "bank_size": 16777
+  },
+  {
+    "category": "grid",
+    "condition": "gamma_1.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9860909042249898,
+    "au_pro": 0.9282607376262846,
+    "bank_size": 16777
+  },
+  {
+    "category": "grid",
+    "condition": "gamma_2",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.978836975675456,
+    "au_pro": 0.9015782050888154,
+    "bank_size": 16777
+  },
+  {
+    "category": "grid",
+    "condition": "gamma_3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9493076043892585,
+    "au_pro": 0.8166766936505253,
+    "bank_size": 16777
+  },
+  {
+    "category": "grid",
+    "condition": "brightness_1.25",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9813178568117742,
+    "au_pro": 0.9147605684660276,
+    "bank_size": 16777
+  },
+  {
+    "category": "grid",
+    "condition": "brightness_1.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9654479125821548,
+    "au_pro": 0.8719935033745077,
+    "bank_size": 16777
+  },
+  {
+    "category": "grid",
+    "condition": "brightness_2",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9509601592531401,
+    "au_pro": 0.8267506678293239,
+    "bank_size": 16777
+  },
+  {
+    "category": "grid",
+    "condition": "contrast_0.7",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.98404091084292,
+    "au_pro": 0.9223261451046679,
+    "bank_size": 16777
+  },
+  {
+    "category": "grid",
+    "condition": "contrast_0.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9751144550772627,
+    "au_pro": 0.9135732583887185,
+    "bank_size": 16777
+  },
+  {
+    "category": "grid",
+    "condition": "contrast_0.3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9586795707788439,
+    "au_pro": 0.8789166740508139,
+    "bank_size": 16777
+  },
+  {
+    "category": "grid",
+    "condition": "color_temp_0.1",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9810616323424599,
+    "au_pro": 0.9159286156653272,
+    "bank_size": 16777
+  },
+  {
+    "category": "grid",
+    "condition": "color_temp_0.2",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9703394499077995,
+    "au_pro": 0.8794890322465669,
+    "bank_size": 16777
+  },
+  {
+    "category": "grid",
+    "condition": "color_temp_0.3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9668863345309775,
+    "au_pro": 0.867636823893897,
+    "bank_size": 16777
+  },
+  {
+    "category": "grid",
+    "condition": "shading_0.3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9871792110063803,
+    "au_pro": 0.9344257190680809,
+    "bank_size": 16777
+  },
+  {
+    "category": "grid",
+    "condition": "shading_0.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.985025211891682,
+    "au_pro": 0.9212776505602374,
+    "bank_size": 16777
+  },
+  {
+    "category": "grid",
+    "condition": "shading_0.7",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.979445135072651,
+    "au_pro": 0.9090396450028656,
+    "bank_size": 16777
+  },
+  {
+    "category": "hazelnut",
+    "condition": "reference",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9864879312582299,
+    "au_pro": 0.9535188398711214,
+    "bank_size": 26734
+  },
+  {
+    "category": "hazelnut",
+    "condition": "gamma_1.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.986033257396971,
+    "au_pro": 0.9505837006058775,
+    "bank_size": 26734
+  },
+  {
+    "category": "hazelnut",
+    "condition": "gamma_2",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9847686621327426,
+    "au_pro": 0.9482243810288232,
+    "bank_size": 26734
+  },
+  {
+    "category": "hazelnut",
+    "condition": "gamma_3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.98118021630335,
+    "au_pro": 0.9312400291182042,
+    "bank_size": 26734
+  },
+  {
+    "category": "hazelnut",
+    "condition": "brightness_1.25",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9864524473674555,
+    "au_pro": 0.9530876342874713,
+    "bank_size": 26734
+  },
+  {
+    "category": "hazelnut",
+    "condition": "brightness_1.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9862524997177299,
+    "au_pro": 0.9512287283101214,
+    "bank_size": 26734
+  },
+  {
+    "category": "hazelnut",
+    "condition": "brightness_2",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9849256573055549,
+    "au_pro": 0.9410623134990524,
+    "bank_size": 26734
+  },
+  {
+    "category": "hazelnut",
+    "condition": "contrast_0.7",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.985953826356722,
+    "au_pro": 0.9522797610413013,
+    "bank_size": 26734
+  },
+  {
+    "category": "hazelnut",
+    "condition": "contrast_0.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9850359346332856,
+    "au_pro": 0.9472735989198943,
+    "bank_size": 26734
+  },
+  {
+    "category": "hazelnut",
+    "condition": "contrast_0.3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9826302691586902,
+    "au_pro": 0.9377045612106873,
+    "bank_size": 26734
+  },
+  {
+    "category": "hazelnut",
+    "condition": "color_temp_0.1",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9867899349390601,
+    "au_pro": 0.9514285502708414,
+    "bank_size": 26734
+  },
+  {
+    "category": "hazelnut",
+    "condition": "color_temp_0.2",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9869605582642619,
+    "au_pro": 0.9490827644369598,
+    "bank_size": 26734
+  },
+  {
+    "category": "hazelnut",
+    "condition": "color_temp_0.3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9870021390982376,
+    "au_pro": 0.9468623821045246,
+    "bank_size": 26734
+  },
+  {
+    "category": "hazelnut",
+    "condition": "shading_0.3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.986444308714146,
+    "au_pro": 0.9531356619215781,
+    "bank_size": 26734
+  },
+  {
+    "category": "hazelnut",
+    "condition": "shading_0.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9859820194940334,
+    "au_pro": 0.9517026504511822,
+    "bank_size": 26734
+  },
+  {
+    "category": "hazelnut",
+    "condition": "shading_0.7",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9853250337345408,
+    "au_pro": 0.9505172249627877,
+    "bank_size": 26734
+  },
+  {
+    "category": "leather",
+    "condition": "reference",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.992990734394178,
+    "au_pro": 0.9722775791059914,
+    "bank_size": 15288
+  },
+  {
+    "category": "leather",
+    "condition": "gamma_1.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9924657585709028,
+    "au_pro": 0.9675379218628424,
+    "bank_size": 15288
+  },
+  {
+    "category": "leather",
+    "condition": "gamma_2",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9918146335647359,
+    "au_pro": 0.961859094456042,
+    "bank_size": 15288
+  },
+  {
+    "category": "leather",
+    "condition": "gamma_3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9886332131193443,
+    "au_pro": 0.9356351733548983,
+    "bank_size": 15288
+  },
+  {
+    "category": "leather",
+    "condition": "brightness_1.25",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.992844293713407,
+    "au_pro": 0.9714793565725673,
+    "bank_size": 15288
+  },
+  {
+    "category": "leather",
+    "condition": "brightness_1.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9929645750645131,
+    "au_pro": 0.9716444760984807,
+    "bank_size": 15288
+  },
+  {
+    "category": "leather",
+    "condition": "brightness_2",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.99286953227912,
+    "au_pro": 0.9687207177029469,
+    "bank_size": 15288
+  },
+  {
+    "category": "leather",
+    "condition": "contrast_0.7",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9929497741163622,
+    "au_pro": 0.9702780742318956,
+    "bank_size": 15288
+  },
+  {
+    "category": "leather",
+    "condition": "contrast_0.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.992745074539354,
+    "au_pro": 0.9675743740313374,
+    "bank_size": 15288
+  },
+  {
+    "category": "leather",
+    "condition": "contrast_0.3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9925556236772285,
+    "au_pro": 0.9658764998999039,
+    "bank_size": 15288
+  },
+  {
+    "category": "leather",
+    "condition": "color_temp_0.1",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9926616481859477,
+    "au_pro": 0.9691234225620099,
+    "bank_size": 15288
+  },
+  {
+    "category": "leather",
+    "condition": "color_temp_0.2",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9923732230548663,
+    "au_pro": 0.9660118897469602,
+    "bank_size": 15288
+  },
+  {
+    "category": "leather",
+    "condition": "color_temp_0.3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9922032238123215,
+    "au_pro": 0.9637705842613603,
+    "bank_size": 15288
+  },
+  {
+    "category": "leather",
+    "condition": "shading_0.3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9930054966986416,
+    "au_pro": 0.9730099632661381,
+    "bank_size": 15288
+  },
+  {
+    "category": "leather",
+    "condition": "shading_0.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9933326174021924,
+    "au_pro": 0.9736815843321127,
+    "bank_size": 15288
+  },
+  {
+    "category": "leather",
+    "condition": "shading_0.7",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9927087905005981,
+    "au_pro": 0.9711476163653442,
+    "bank_size": 15288
+  },
+  {
+    "category": "metal_nut",
+    "condition": "reference",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9843711432542926,
+    "au_pro": 0.9395661248669862,
+    "bank_size": 13328
+  },
+  {
+    "category": "metal_nut",
+    "condition": "gamma_1.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.985695674768341,
+    "au_pro": 0.9378763974245368,
+    "bank_size": 13328
+  },
+  {
+    "category": "metal_nut",
+    "condition": "gamma_2",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9847403871961017,
+    "au_pro": 0.9270220860375116,
+    "bank_size": 13328
+  },
+  {
+    "category": "metal_nut",
+    "condition": "gamma_3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9807454732653172,
+    "au_pro": 0.8842433014871803,
+    "bank_size": 13328
+  },
+  {
+    "category": "metal_nut",
+    "condition": "brightness_1.25",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9842346537196264,
+    "au_pro": 0.9385599653482528,
+    "bank_size": 13328
+  },
+  {
+    "category": "metal_nut",
+    "condition": "brightness_1.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9835779098767238,
+    "au_pro": 0.9359999401945851,
+    "bank_size": 13328
+  },
+  {
+    "category": "metal_nut",
+    "condition": "brightness_2",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9776527901306383,
+    "au_pro": 0.906103346460115,
+    "bank_size": 13328
+  },
+  {
+    "category": "metal_nut",
+    "condition": "contrast_0.7",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9834944599492377,
+    "au_pro": 0.9366797544210897,
+    "bank_size": 13328
+  },
+  {
+    "category": "metal_nut",
+    "condition": "contrast_0.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9827360727185283,
+    "au_pro": 0.931316635244545,
+    "bank_size": 13328
+  },
+  {
+    "category": "metal_nut",
+    "condition": "contrast_0.3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9810106074175728,
+    "au_pro": 0.9205760591354442,
+    "bank_size": 13328
+  },
+  {
+    "category": "metal_nut",
+    "condition": "color_temp_0.1",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9835556591993075,
+    "au_pro": 0.9394336783891732,
+    "bank_size": 13328
+  },
+  {
+    "category": "metal_nut",
+    "condition": "color_temp_0.2",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9832925664697835,
+    "au_pro": 0.9377340456286828,
+    "bank_size": 13328
+  },
+  {
+    "category": "metal_nut",
+    "condition": "color_temp_0.3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.98327920588192,
+    "au_pro": 0.9350622678337197,
+    "bank_size": 13328
+  },
+  {
+    "category": "metal_nut",
+    "condition": "shading_0.3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9841091594142526,
+    "au_pro": 0.9391447606735828,
+    "bank_size": 13328
+  },
+  {
+    "category": "metal_nut",
+    "condition": "shading_0.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9837132105114444,
+    "au_pro": 0.9385652101393279,
+    "bank_size": 13328
+  },
+  {
+    "category": "metal_nut",
+    "condition": "shading_0.7",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9830073807305304,
+    "au_pro": 0.935851844571437,
+    "bank_size": 13328
+  },
+  {
+    "category": "pill",
+    "condition": "reference",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9741604307687509,
+    "au_pro": 0.9501315054574835,
+    "bank_size": 17012
+  },
+  {
+    "category": "pill",
+    "condition": "gamma_1.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9763641421433996,
+    "au_pro": 0.9528334765307619,
+    "bank_size": 17012
+  },
+  {
+    "category": "pill",
+    "condition": "gamma_2",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9729067846297941,
+    "au_pro": 0.946500510991951,
+    "bank_size": 17012
+  },
+  {
+    "category": "pill",
+    "condition": "gamma_3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9725293121497072,
+    "au_pro": 0.9424635378648527,
+    "bank_size": 17012
+  },
+  {
+    "category": "pill",
+    "condition": "brightness_1.25",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9683367399537387,
+    "au_pro": 0.9354325585189696,
+    "bank_size": 17012
+  },
+  {
+    "category": "pill",
+    "condition": "brightness_1.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9088538994631206,
+    "au_pro": 0.7967792366660654,
+    "bank_size": 17012
+  },
+  {
+    "category": "pill",
+    "condition": "brightness_2",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.6854682370502039,
+    "au_pro": 0.66355764556167,
+    "bank_size": 17012
+  },
+  {
+    "category": "pill",
+    "condition": "contrast_0.7",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9723521659482207,
+    "au_pro": 0.950758236898665,
+    "bank_size": 17012
+  },
+  {
+    "category": "pill",
+    "condition": "contrast_0.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9657882775288659,
+    "au_pro": 0.9398493727495076,
+    "bank_size": 17012
+  },
+  {
+    "category": "pill",
+    "condition": "contrast_0.3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9483537816645219,
+    "au_pro": 0.9229457019425257,
+    "bank_size": 17012
+  },
+  {
+    "category": "pill",
+    "condition": "color_temp_0.1",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9669865921737569,
+    "au_pro": 0.9436322854553586,
+    "bank_size": 17012
+  },
+  {
+    "category": "pill",
+    "condition": "color_temp_0.2",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9654074222503561,
+    "au_pro": 0.9454798421025162,
+    "bank_size": 17012
+  },
+  {
+    "category": "pill",
+    "condition": "color_temp_0.3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.956986928999911,
+    "au_pro": 0.9436475595547755,
+    "bank_size": 17012
+  },
+  {
+    "category": "pill",
+    "condition": "shading_0.3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9702504492295415,
+    "au_pro": 0.9437423645754545,
+    "bank_size": 17012
+  },
+  {
+    "category": "pill",
+    "condition": "shading_0.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9635970587842162,
+    "au_pro": 0.931018296325638,
+    "bank_size": 17012
+  },
+  {
+    "category": "pill",
+    "condition": "shading_0.7",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.952130457323588,
+    "au_pro": 0.9093014492076839,
+    "bank_size": 17012
+  },
+  {
+    "category": "screw",
+    "condition": "reference",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9922927615774813,
+    "au_pro": 0.9609969875450268,
+    "bank_size": 21168
+  },
+  {
+    "category": "screw",
+    "condition": "gamma_1.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9923457805331221,
+    "au_pro": 0.9633343143005435,
+    "bank_size": 21168
+  },
+  {
+    "category": "screw",
+    "condition": "gamma_2",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9919256962649107,
+    "au_pro": 0.9638243616316082,
+    "bank_size": 21168
+  },
+  {
+    "category": "screw",
+    "condition": "gamma_3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9820496661919035,
+    "au_pro": 0.9277995758278766,
+    "bank_size": 21168
+  },
+  {
+    "category": "screw",
+    "condition": "brightness_1.25",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.981902879374385,
+    "au_pro": 0.9154973348986817,
+    "bank_size": 21168
+  },
+  {
+    "category": "screw",
+    "condition": "brightness_1.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9884312449516044,
+    "au_pro": 0.9510537328022989,
+    "bank_size": 21168
+  },
+  {
+    "category": "screw",
+    "condition": "brightness_2",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.980072898773183,
+    "au_pro": 0.923544232435289,
+    "bank_size": 21168
+  },
+  {
+    "category": "screw",
+    "condition": "contrast_0.7",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9908705884837754,
+    "au_pro": 0.9571491430080922,
+    "bank_size": 21168
+  },
+  {
+    "category": "screw",
+    "condition": "contrast_0.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9851585557624537,
+    "au_pro": 0.9277763326080282,
+    "bank_size": 21168
+  },
+  {
+    "category": "screw",
+    "condition": "contrast_0.3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9757737211119784,
+    "au_pro": 0.8888440637302313,
+    "bank_size": 21168
+  },
+  {
+    "category": "screw",
+    "condition": "color_temp_0.1",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9921490834797856,
+    "au_pro": 0.9647448441781045,
+    "bank_size": 21168
+  },
+  {
+    "category": "screw",
+    "condition": "color_temp_0.2",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9888011438833493,
+    "au_pro": 0.9499520205048179,
+    "bank_size": 21168
+  },
+  {
+    "category": "screw",
+    "condition": "color_temp_0.3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9865524891655921,
+    "au_pro": 0.938933964086192,
+    "bank_size": 21168
+  },
+  {
+    "category": "screw",
+    "condition": "shading_0.3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.985125514136447,
+    "au_pro": 0.9320264664218028,
+    "bank_size": 21168
+  },
+  {
+    "category": "screw",
+    "condition": "shading_0.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.960134601748251,
+    "au_pro": 0.8258159820970719,
+    "bank_size": 21168
+  },
+  {
+    "category": "screw",
+    "condition": "shading_0.7",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.8930958182570967,
+    "au_pro": 0.6195189932898802,
+    "bank_size": 21168
+  },
+  {
+    "category": "tile",
+    "condition": "reference",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9569274221956694,
+    "au_pro": 0.7953117770790371,
+    "bank_size": 14112
+  },
+  {
+    "category": "tile",
+    "condition": "gamma_1.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9572065105569212,
+    "au_pro": 0.7940528922073794,
+    "bank_size": 14112
+  },
+  {
+    "category": "tile",
+    "condition": "gamma_2",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9604146663372798,
+    "au_pro": 0.7927775618451277,
+    "bank_size": 14112
+  },
+  {
+    "category": "tile",
+    "condition": "gamma_3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9620310563040455,
+    "au_pro": 0.7928391698977482,
+    "bank_size": 14112
+  },
+  {
+    "category": "tile",
+    "condition": "brightness_1.25",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9552167545979281,
+    "au_pro": 0.7945531903163188,
+    "bank_size": 14112
+  },
+  {
+    "category": "tile",
+    "condition": "brightness_1.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9499777732390642,
+    "au_pro": 0.783648615362874,
+    "bank_size": 14112
+  },
+  {
+    "category": "tile",
+    "condition": "brightness_2",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.947783217410227,
+    "au_pro": 0.7653198659433943,
+    "bank_size": 14112
+  },
+  {
+    "category": "tile",
+    "condition": "contrast_0.7",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.953832650211761,
+    "au_pro": 0.7810010583029281,
+    "bank_size": 14112
+  },
+  {
+    "category": "tile",
+    "condition": "contrast_0.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9526041982328369,
+    "au_pro": 0.7789979922763981,
+    "bank_size": 14112
+  },
+  {
+    "category": "tile",
+    "condition": "contrast_0.3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.94980984699643,
+    "au_pro": 0.7773349026787295,
+    "bank_size": 14112
+  },
+  {
+    "category": "tile",
+    "condition": "color_temp_0.1",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9513049894584977,
+    "au_pro": 0.7871315784127797,
+    "bank_size": 14112
+  },
+  {
+    "category": "tile",
+    "condition": "color_temp_0.2",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9491819720169252,
+    "au_pro": 0.784243566163947,
+    "bank_size": 14112
+  },
+  {
+    "category": "tile",
+    "condition": "color_temp_0.3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.943711817080004,
+    "au_pro": 0.7785055821994229,
+    "bank_size": 14112
+  },
+  {
+    "category": "tile",
+    "condition": "shading_0.3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9542614633202572,
+    "au_pro": 0.7889775532383627,
+    "bank_size": 14112
+  },
+  {
+    "category": "tile",
+    "condition": "shading_0.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9496405633793233,
+    "au_pro": 0.7788177841177489,
+    "bank_size": 14112
+  },
+  {
+    "category": "tile",
+    "condition": "shading_0.7",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9452270206323566,
+    "au_pro": 0.7601145882777887,
+    "bank_size": 14112
+  },
+  {
+    "category": "toothbrush",
+    "condition": "reference",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9866636452983084,
+    "au_pro": 0.8880226233254886,
+    "bank_size": 3136
+  },
+  {
+    "category": "toothbrush",
+    "condition": "gamma_1.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9859355590560078,
+    "au_pro": 0.8777852616535955,
+    "bank_size": 3136
+  },
+  {
+    "category": "toothbrush",
+    "condition": "gamma_2",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.986853846082435,
+    "au_pro": 0.870362874896253,
+    "bank_size": 3136
+  },
+  {
+    "category": "toothbrush",
+    "condition": "gamma_3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9856527279470432,
+    "au_pro": 0.8274842128500461,
+    "bank_size": 3136
+  },
+  {
+    "category": "toothbrush",
+    "condition": "brightness_1.25",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9872912595693811,
+    "au_pro": 0.8917178879511952,
+    "bank_size": 3136
+  },
+  {
+    "category": "toothbrush",
+    "condition": "brightness_1.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9867813728692495,
+    "au_pro": 0.8939318488843161,
+    "bank_size": 3136
+  },
+  {
+    "category": "toothbrush",
+    "condition": "brightness_2",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9595761227338431,
+    "au_pro": 0.7115816692021736,
+    "bank_size": 3136
+  },
+  {
+    "category": "toothbrush",
+    "condition": "contrast_0.7",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9860337663119649,
+    "au_pro": 0.8827253584511696,
+    "bank_size": 3136
+  },
+  {
+    "category": "toothbrush",
+    "condition": "contrast_0.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9846487030738273,
+    "au_pro": 0.8624581311012308,
+    "bank_size": 3136
+  },
+  {
+    "category": "toothbrush",
+    "condition": "contrast_0.3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9832395190386775,
+    "au_pro": 0.827662245268312,
+    "bank_size": 3136
+  },
+  {
+    "category": "toothbrush",
+    "condition": "color_temp_0.1",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9867103599785852,
+    "au_pro": 0.8798364243988949,
+    "bank_size": 3136
+  },
+  {
+    "category": "toothbrush",
+    "condition": "color_temp_0.2",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9858053881943849,
+    "au_pro": 0.8617614149612801,
+    "bank_size": 3136
+  },
+  {
+    "category": "toothbrush",
+    "condition": "color_temp_0.3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9850013448442968,
+    "au_pro": 0.8409938509892825,
+    "bank_size": 3136
+  },
+  {
+    "category": "toothbrush",
+    "condition": "shading_0.3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.986393138109043,
+    "au_pro": 0.8885257452782303,
+    "bank_size": 3136
+  },
+  {
+    "category": "toothbrush",
+    "condition": "shading_0.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.986280371658199,
+    "au_pro": 0.8815113996901601,
+    "bank_size": 3136
+  },
+  {
+    "category": "toothbrush",
+    "condition": "shading_0.7",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9853322160213623,
+    "au_pro": 0.8825628985557071,
+    "bank_size": 3136
+  },
+  {
+    "category": "transistor",
+    "condition": "reference",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.960348460627127,
+    "au_pro": 0.9196392828499256,
+    "bank_size": 12779
+  },
+  {
+    "category": "transistor",
+    "condition": "gamma_1.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9483278146912449,
+    "au_pro": 0.9014942891370819,
+    "bank_size": 12779
+  },
+  {
+    "category": "transistor",
+    "condition": "gamma_2",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9348523019245971,
+    "au_pro": 0.8857051373447918,
+    "bank_size": 12779
+  },
+  {
+    "category": "transistor",
+    "condition": "gamma_3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.8907530968704326,
+    "au_pro": 0.8098342158690842,
+    "bank_size": 12779
+  },
+  {
+    "category": "transistor",
+    "condition": "brightness_1.25",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.957893782639829,
+    "au_pro": 0.9173099484678897,
+    "bank_size": 12779
+  },
+  {
+    "category": "transistor",
+    "condition": "brightness_1.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9564530813228168,
+    "au_pro": 0.9119186676399595,
+    "bank_size": 12779
+  },
+  {
+    "category": "transistor",
+    "condition": "brightness_2",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9475833456222847,
+    "au_pro": 0.897420411952447,
+    "bank_size": 12779
+  },
+  {
+    "category": "transistor",
+    "condition": "contrast_0.7",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9576413621511398,
+    "au_pro": 0.9155331983836814,
+    "bank_size": 12779
+  },
+  {
+    "category": "transistor",
+    "condition": "contrast_0.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9476265273486689,
+    "au_pro": 0.8958563476059632,
+    "bank_size": 12779
+  },
+  {
+    "category": "transistor",
+    "condition": "contrast_0.3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9339390508838195,
+    "au_pro": 0.8710849745653939,
+    "bank_size": 12779
+  },
+  {
+    "category": "transistor",
+    "condition": "color_temp_0.1",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.958282506531109,
+    "au_pro": 0.9189903486896563,
+    "bank_size": 12779
+  },
+  {
+    "category": "transistor",
+    "condition": "color_temp_0.2",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9554487283019081,
+    "au_pro": 0.9176530553524481,
+    "bank_size": 12779
+  },
+  {
+    "category": "transistor",
+    "condition": "color_temp_0.3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9536678814622594,
+    "au_pro": 0.9165236666117238,
+    "bank_size": 12779
+  },
+  {
+    "category": "transistor",
+    "condition": "shading_0.3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9609403869309592,
+    "au_pro": 0.9169732102953007,
+    "bank_size": 12779
+  },
+  {
+    "category": "transistor",
+    "condition": "shading_0.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9570504501695064,
+    "au_pro": 0.9141396800667442,
+    "bank_size": 12779
+  },
+  {
+    "category": "transistor",
+    "condition": "shading_0.7",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9477595775976185,
+    "au_pro": 0.9000195110752028,
+    "bank_size": 12779
+  },
+  {
+    "category": "wood",
+    "condition": "reference",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9522359607511163,
+    "au_pro": 0.8849558468799178,
+    "bank_size": 15444
+  },
+  {
+    "category": "wood",
+    "condition": "gamma_1.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.95027950559057,
+    "au_pro": 0.8787833853174464,
+    "bank_size": 15444
+  },
+  {
+    "category": "wood",
+    "condition": "gamma_2",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9496449259310408,
+    "au_pro": 0.8721753127001497,
+    "bank_size": 15444
+  },
+  {
+    "category": "wood",
+    "condition": "gamma_3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.945268569955054,
+    "au_pro": 0.8517416318625031,
+    "bank_size": 15444
+  },
+  {
+    "category": "wood",
+    "condition": "brightness_1.25",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9528287479223828,
+    "au_pro": 0.8866071377466234,
+    "bank_size": 15444
+  },
+  {
+    "category": "wood",
+    "condition": "brightness_1.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9397364640193299,
+    "au_pro": 0.8728723056919349,
+    "bank_size": 15444
+  },
+  {
+    "category": "wood",
+    "condition": "brightness_2",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9404245267582372,
+    "au_pro": 0.850401350114257,
+    "bank_size": 15444
+  },
+  {
+    "category": "wood",
+    "condition": "contrast_0.7",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9487064852873758,
+    "au_pro": 0.881933179258209,
+    "bank_size": 15444
+  },
+  {
+    "category": "wood",
+    "condition": "contrast_0.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9478448956003152,
+    "au_pro": 0.8790738306932785,
+    "bank_size": 15444
+  },
+  {
+    "category": "wood",
+    "condition": "contrast_0.3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9367821328364455,
+    "au_pro": 0.8646708535928538,
+    "bank_size": 15444
+  },
+  {
+    "category": "wood",
+    "condition": "color_temp_0.1",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9480258162812281,
+    "au_pro": 0.876366670976949,
+    "bank_size": 15444
+  },
+  {
+    "category": "wood",
+    "condition": "color_temp_0.2",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9438684881877525,
+    "au_pro": 0.8676749766982139,
+    "bank_size": 15444
+  },
+  {
+    "category": "wood",
+    "condition": "color_temp_0.3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9383120262457135,
+    "au_pro": 0.8579514317072808,
+    "bank_size": 15444
+  },
+  {
+    "category": "wood",
+    "condition": "shading_0.3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9479837586816047,
+    "au_pro": 0.8815968686300948,
+    "bank_size": 15444
+  },
+  {
+    "category": "wood",
+    "condition": "shading_0.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9437739258490409,
+    "au_pro": 0.8723797801880014,
+    "bank_size": 15444
+  },
+  {
+    "category": "wood",
+    "condition": "shading_0.7",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9233702057597523,
+    "au_pro": 0.8452173524753386,
+    "bank_size": 15444
+  },
+  {
+    "category": "zipper",
+    "condition": "reference",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9888320686374992,
+    "au_pro": 0.958296125924474,
+    "bank_size": 14896
+  },
+  {
+    "category": "zipper",
+    "condition": "gamma_1.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9877625655828359,
+    "au_pro": 0.9563553564121995,
+    "bank_size": 14896
+  },
+  {
+    "category": "zipper",
+    "condition": "gamma_2",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9838733197687451,
+    "au_pro": 0.9417883772952501,
+    "bank_size": 14896
+  },
+  {
+    "category": "zipper",
+    "condition": "gamma_3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9807411121889202,
+    "au_pro": 0.9261633168845462,
+    "bank_size": 14896
+  },
+  {
+    "category": "zipper",
+    "condition": "brightness_1.25",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.989431453681218,
+    "au_pro": 0.9596867551307527,
+    "bank_size": 14896
+  },
+  {
+    "category": "zipper",
+    "condition": "brightness_1.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9899528860116008,
+    "au_pro": 0.9611420384150515,
+    "bank_size": 14896
+  },
+  {
+    "category": "zipper",
+    "condition": "brightness_2",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9901877764737217,
+    "au_pro": 0.9600866768401652,
+    "bank_size": 14896
+  },
+  {
+    "category": "zipper",
+    "condition": "contrast_0.7",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9864095024830093,
+    "au_pro": 0.9499764809400485,
+    "bank_size": 14896
+  },
+  {
+    "category": "zipper",
+    "condition": "contrast_0.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9856011257310757,
+    "au_pro": 0.9481614554837899,
+    "bank_size": 14896
+  },
+  {
+    "category": "zipper",
+    "condition": "contrast_0.3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9836980643371055,
+    "au_pro": 0.9391432445439862,
+    "bank_size": 14896
+  },
+  {
+    "category": "zipper",
+    "condition": "color_temp_0.1",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9889301632317878,
+    "au_pro": 0.9575061589195871,
+    "bank_size": 14896
+  },
+  {
+    "category": "zipper",
+    "condition": "color_temp_0.2",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9883441279031948,
+    "au_pro": 0.9553199465372002,
+    "bank_size": 14896
+  },
+  {
+    "category": "zipper",
+    "condition": "color_temp_0.3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9883086437895127,
+    "au_pro": 0.955789495656698,
+    "bank_size": 14896
+  },
+  {
+    "category": "zipper",
+    "condition": "shading_0.3",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9863324263645022,
+    "au_pro": 0.9485275462533879,
+    "bank_size": 14896
+  },
+  {
+    "category": "zipper",
+    "condition": "shading_0.5",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.982617823753499,
+    "au_pro": 0.9369821784033165,
+    "bank_size": 14896
+  },
+  {
+    "category": "zipper",
+    "condition": "shading_0.7",
+    "method": "b1",
+    "seed": 2,
+    "pixel_auroc": 0.9681204730190199,
+    "au_pro": 0.8916072209147179,
+    "bank_size": 14896
+  }
+]

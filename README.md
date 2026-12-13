@@ -6,7 +6,7 @@ Le projet part de [PatchCore](https://arxiv.org/abs/2106.08265) (Roth et al., CV
 
 ## État d'avancement
 
-**Au 13 décembre 2026, la confirmation principale SP5 est terminée et le pilote BatchNorm de SP6 a été soumis sur Kaggle.** En moyenne sur les 15 conditions d’éclairage synthétique perturbées et sur les trois graines, B2-b améliore l’AUROC image de 3,21 points pour WideResNet sur 15 catégories et de 1,07 point pour DINOv2 sur les six catégories prévues. Sur ces mêmes six catégories, le gain de WideResNet est de 2,35 points. [Résultats par graine](results/analyse_sp5_confirmation/par_graine.csv)
+**Au 13 décembre 2026, la confirmation principale SP5 est terminée et le premier pilote BatchNorm de SP6 a été évalué sur bouteille (`bottle`).** En moyenne sur les 15 conditions d’éclairage synthétique perturbées et sur les trois graines, B2-b améliore l’AUROC image de 3,21 points pour WideResNet sur 15 catégories et de 1,07 point pour DINOv2 sur les six catégories prévues. Sur ces mêmes six catégories, le gain de WideResNet est de 2,35 points. [Résultats par graine](results/analyse_sp5_confirmation/par_graine.csv)
 
 | Élément | État |
 |---|---|
@@ -19,7 +19,7 @@ Le projet part de [PatchCore](https://arxiv.org/abs/2106.08265) (Roth et al., CV
 | SP2b (DINOv2 ViT-S/14) et B0 (monde gris + CLAHE) : `backbone`, `preprocess`, `lightshift/eval/compare.py` | Runs de validation (2026-11-22) : H-B tenue (DINOv2 retenu), H-B0 réfutée. Phase B : H-B confirmée (chute médiane d'AUROC 0,08 contre 0,47 ; FPR médian sous décalage 21 % contre 90 %) |
 | SP3 et SP4 | Analyses de B2 et B3 sur WideResNet, puis de l’augmentation de banque B1. [Résultats SP3](results/analyse_sp3_wrn_kaggle_v1/) · [Résultats SP4](results/analyse_sp4_wrn_kaggle_v1/) |
 | SP5 | Cinq sessions terminées, plus la graine 0 WideResNet réutilisée de SP3. Les 1 008 comparaisons catégorie × condition × graine × backbone incluent la référence. Les ablations de couches et de fraction de coreset restent ouvertes. [Protocole et reproduction](docs/specs/2026-12-11-sp5-confirmation.md) |
-| SP6 et rapport | Pilote BatchNorm soumis sur `bottle`. EfficientAD, évaluation sur MVTec AD 2 et rapport final à réaliser. [Protocole SP6](docs/specs/2026-12-13-sp6-comparateurs.md) |
+| SP6 et rapport | Pilote BatchNorm terminé sur `bottle`. [Comparaison par éclairage](results/sp6_batchnorm_bottle/comparaison.csv). EfficientAD, évaluation sur MVTec AD 2 et rapport final à réaliser. [Protocole SP6](docs/specs/2026-12-13-sp6-comparateurs.md) |
 
 ## Le problème
 
@@ -222,13 +222,27 @@ Chaque catégorie et chacun des 15 éclairages perturbés ont le même poids. B3
 
 Sur **capsule**, B3 seul manque en moyenne **45,39 défauts sur 109** par condition, contre **2,27** avec le seuil source. Sur **pill**, il en manque **56,38 sur 141**. Il s’agit de moyennes sur les éclairages et tirages de calibration. Le seuil modifie les décisions à classement fixé. [Quatre variantes par catégorie](results/analyse_sp3_wrn_kaggle_v1/b2_b3_par_categorie.csv) · [Tous les budgets à risque 10 %](results/analyse_sp3_wrn_kaggle_v1/calibration_0.1.csv) · [Risque 20 %](results/analyse_sp3_wrn_kaggle_v1/calibration_0.2.csv)
 
-**Banque et graines.** À nombre de vecteurs égal, B1 réduit le FPR de **14,46 points en médiane** sur les familles présentes dans ses augmentations. Sur l’ombrage tenu à l’écart, la variation médiane de FPR est nulle. Ce test de B1 porte sur la graine 0. La confirmation à trois graines concerne principalement B2-b et B3. Les intervalles appariés mesurent l’incertitude des images à graine fixée, les écarts types mesurent la dispersion entre graines. [B1, 240 comparaisons](results/analyse_sp4_wrn_kaggle_v1/comparaison.csv) · [Médianes B1](results/analyse_sp4_wrn_kaggle_v1/medianes.csv) · [IC appariés SP5](results/analyse_sp5_confirmation/comparaisons_appariees.csv) · [Dispersion entre graines](results/analyse_sp5_confirmation/ecarts_types_entre_graines.csv)
+**B1 confirmé sur trois graines, à budget égal.** Les 720 comparaisons couvrent 15 catégories, 16 conditions et trois graines. Pour chacune, B1 et vanilla utilisent les mêmes images, le même découpage et exactement le même nombre de vecteurs. Le tableau donne la médiane des écarts B1 moins vanilla sur les couples catégorie–éclairage. Un FPR plus bas signifie moins de rejets de pièces saines.
 
-**Coût mesuré sur CPU.** Sur les 83 pièces de test de `bottle` sous `brightness_1.5`, graine 0, la banque B1 contient les mêmes **12 465 vecteurs** que vanilla (**51 056 640 octets**). Sa construction prend **397,50 s** contre **199,02 s**. La latence médiane par image est de **865,03 ms** contre **868,99 ms**. Le surcoût médian calculé pièce par pièce vaut **−0,07 %**, IC bootstrap à 95 % **[−2,99 % ; +3,80 %]**. Cette mesure porte sur une seule machine CPU à deux threads, une catégorie et un éclairage. Les mesures GPU et la répétabilité entre matériels restent ouvertes. [Coûts des cinq variantes](results/cout_bottle_cpu/resume.csv) · [Mesures par pièce](results/cout_bottle_cpu/latences.csv) · [Protocole et extension de B1 aux graines 1 et 2](docs/specs/2026-12-11-sp4-banque.md)
+| Graine | Δ FPR, familles augmentées | Δ AUROC image, familles augmentées | Δ FPR, ombrage tenu à l’écart |
+|---|---:|---:|---:|
+| 0 | −14,46 points | +0,178 point | 0,00 point |
+| 1 | −14,29 points | +0,175 point | −2,50 points |
+| 2 | −14,04 points | +0,181 point | −3,33 points |
+
+Sur les familles augmentées, la variation médiane du taux de détection des défauts est nulle à chaque graine. Cette médiane peut masquer des pertes sur certains couples. L’écart type entre les trois réductions médianes de FPR est de 0,21 point. Les sessions Kaggle B1 complètes ont duré environ 62, 62 et 66 minutes, d’après leurs journaux. [720 comparaisons B1](results/analyse_b1_confirmation/comparaisons.csv) · [Médianes par graine](results/analyse_b1_confirmation/medianes_par_graine.csv) · [Dispersion B1](results/analyse_b1_confirmation/ecarts_types_entre_graines.csv) · [Durées des sessions GPU](results/analyse_b1_confirmation/durees_kaggle.csv)
+
+Pour B2-b et B3, SP5 fournit séparément les intervalles appariés à graine fixée et la dispersion entre graines. [IC appariés SP5](results/analyse_sp5_confirmation/comparaisons_appariees.csv) · [Dispersion SP5](results/analyse_sp5_confirmation/ecarts_types_entre_graines.csv)
+
+**Coût mesuré sur CPU.** Sur les 83 pièces de test de `bottle` sous `brightness_1.5`, graine 0, la banque B1 contient les mêmes **12 465 vecteurs** que vanilla (**51 056 640 octets**). Sa construction prend **397,50 s** contre **199,02 s**. La latence médiane par image est de **865,03 ms** contre **868,99 ms**. Le surcoût médian calculé pièce par pièce vaut **−0,07 %**, IC bootstrap à 95 % **[−2,99 % ; +3,80 %]**. Cette mesure porte sur une seule machine CPU à deux threads, une catégorie et un éclairage. Les temps de construction sont mesurés une seule fois par variante, dans l’ordre vanilla, B1, B2-b. [Coûts des cinq variantes](results/cout_bottle_cpu/resume.csv) · [Mesures par pièce](results/cout_bottle_cpu/latences.csv) · [Protocole et extension de B1 aux graines 1 et 2](docs/specs/2026-12-11-sp4-banque.md)
+
+**Coût mesuré sur GPU.** Sur Tesla T4, avec les mêmes 83 pièces et les mêmes tailles de banque, les latences médianes sont de **57,07 ms pour vanilla** et **58,41 ms pour B1**. Le surcoût médian apparié vaut **+1,45 %**, IC à 95 % **[−0,10 % ; +3,16 %]**. Le p95 passe de 98,96 à 136,22 ms. Les constructions uniques ont pris respectivement 20,52 et 14,14 s. Vanilla passe en premier, ce qui mêle son coût à l’initialisation du GPU. Ce protocole étaye la cible de 5 % pour la latence médiane de B1 sur ce cas. Il ne tranche pas le coût de construction GPU à chaud. [Coûts sur Tesla T4](results/cout_bottle_gpu/resume.csv) · [Latences GPU par pièce](results/cout_bottle_gpu/qr5/latences.csv)
 
 La [démonstration sur les scores du projet](notebooks/demonstration_eclairage.ipynb) permet de choisir une catégorie et un éclairage puis de comparer ces quatre variantes et B1 à budget égal, jusqu’à la décision sur chaque pièce. Après `uv sync --group analysis`, lancer `uv run jupyter lab notebooks/demonstration_eclairage.ipynb` depuis la racine.
 
 Pour WideResNet, l’IC à 95 % de la hausse médiane du FPR est **[46,43 ; 62,50] points**. Celui de la perte de F1 est **[4,87 ; 7,28] points** et celui de QR1 est **[−0,74 ; −0,43]**. Le seuil préenregistré de −0,70 se trouve dans cet intervalle. Les verdicts utilisent la règle sur l’estimation ponctuelle.
+
+**Comparateur SP6.** Sur les 15 éclairages perturbés de `bottle`, BatchNorm atteint 96,27 % d’AUROC contre 95,99 % pour vanilla. Au seuil source, le FPR passe de 79,67 % à 24,33 % et le TPR de 100 % à 96,40 %. Les quatre méthodes sont comparées sur les mêmes pièces, avec un seuil source estimé sur les mêmes 30 normales restantes après réservation des 20 normales d’adaptation. Cette expérience est limitée à une catégorie sous éclairage synthétique. EfficientAD et l’évaluation sur éclairages réels de MVTec AD 2 restent ouverts. [Tableau du pilote BatchNorm](results/sp6_batchnorm_bottle/comparaison.csv)
 
 ### Première reproduction locale
 
