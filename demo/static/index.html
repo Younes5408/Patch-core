@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>LightShift • Inspection visuelle</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap row">
+      <div class="brand">
+        <svg width="33" height="33" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <path d="M2 27 15 5h7L9 27Z" fill="#51efd0"/>
+          <path d="M12 27 25 5h7L19 27Z" fill="#39bfae"/>
+          <path d="M22 27 29 15l4 6-3.5 6Z" fill="#7ef8dc"/>
+        </svg>LightShift
+      </div>
+      <nav>
+        <button id="look" aria-pressed="true"><i data-icon="scan"></i>Inspection</button>
+        <button id="lab" aria-pressed="false"><i data-icon="graph"></i>Expériences</button>
+      </nav>
+      <div class="tech">
+        <span>WideResNet-50</span>
+        <a class="tracking" target="_blank" rel="noopener" hidden>MLflow ↗</a>
+        <button class="tracking retry" title="Réessayer la connexion à MLflow" hidden>MLflow indisponible</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="top between">
+      <div>
+        <div class="eyebrow">MVTec AD <i>/</i> <span id="scope">Bouteilles</span></div>
+        <h1 id="heading">Inspection visuelle</h1>
+      </div>
+      <div class="row">
+        <span class="sun row"><i data-icon="sun"></i>Ombrage</span>
+        <div class="seg" role="group" aria-label="Intensité de l’ombrage" id="levels"></div>
+      </div>
+    </div>
+    <div id="notice" role="status">Chargement des calculs locaux…</div>
+
+    <section id="inspection" hidden>
+      <div class="cards" id="cards"></div>
+      <div class="tools">
+        <label class="switch"><input type="checkbox" role="switch" id="mask" checked>Contour annoté</label>
+        <label>
+          Opacité
+          <input aria-label="Opacité des cartes" type="range" id="opacity" value="78" min="0" max="100">
+          <output id="alpha" for="opacity">78 %</output>
+        </label>
+        <div class="legend">Anomalie faible <div class="ramp"></div> Forte</div>
+      </div>
+      <div class="lower">
+        <div class="panel">
+          <div class="between">
+            <h3><i data-icon="images"></i>Échantillons</h3>
+            <span class="hint">4 bouteilles</span>
+          </div>
+          <div id="gallery" class="gallery"></div>
+        </div>
+        <div class="panel">
+          <div class="between">
+            <h3>AUROC <span>· 83 images</span></h3>
+            <button class="link" id="more">Voir les résultats <i data-icon="arrow"></i></button>
+          </div>
+          <div class="stats" id="numbers"></div>
+        </div>
+      </div>
+      <details>
+        <summary>Comment lire les cartes et les scores ?</summary>
+        <p>Les zones chaudes indiquent les régions les plus éloignées des exemples sains. Le cercle blanc repère le maximum de la carte lissée. L’échelle est commune aux deux cartes de la même image et s’ajuste à chaque vue. L’orientation de l’ombre peut varier selon le niveau. Le contour blanc indique le défaut annoté par MVTec AD. Il ne participe pas au calcul du modèle.</p>
+        <p>Chaque modèle signale un défaut quand son score maximal dépasse son seuil, fixé sur 20 bouteilles saines sous le même éclairage. Ces cartes ont été recalculées sur CPU et sont affichées sans nouvelle inférence.</p>
+        <p>L’AUROC historique mesure la capacité du modèle à classer les pièces défectueuses devant les pièces saines. Les chiffres viennent de l’expérience SP5 sur les 83 bouteilles de test (63 défectueuses et 20 saines), avec WideResNet-50 et la graine 0. Changer d’échantillon ne change donc pas l’AUROC.</p>
+      </details>
+    </section>
+
+    <section id="experiments" hidden>
+      <div class="report">
+        <section class="panel">
+          <h2>Bouteilles · AUROC</h2>
+          <p>83 images de test · <span id="lighting"></span></p>
+          <div class="stats" id="bottleStats"></div>
+          <p>Valeurs de la campagne SP5, sur WideResNet-50 avec la graine 0. Les scores des 4 exemples sont calculés séparément sur CPU avec les 20 premières images de calibration.</p>
+          <a class="tracking" id="compare" target="_blank" rel="noopener" hidden>Comparer dans MLflow ↗</a>
+          <button class="tracking retry" title="Réessayer la connexion à MLflow" hidden>MLflow indisponible</button>
+        </section>
+        <section class="panel">
+          <div class="between">
+            <h3>Effet de l’ombrage</h3>
+            <span class="hint"><i class="unit gray"></i>PatchCore <i class="unit"></i>LightShift</span>
+          </div>
+          <div id="plot"></div>
+        </section>
+      </div>
+      <div class="panel">
+        <div class="between">
+          <h2>Résultats par catégorie</h2>
+          <span class="meta">SP5 · 15 catégories</span>
+        </div>
+        <p>Les deux dernières colonnes donnent les taux de fausses alertes et de détection de LightShift avec le seuil B3, moyennés sur les tirages de calibration.</p>
+        <div class="frame">
+          <table>
+            <thead>
+              <tr>
+                <th>Catégorie</th>
+                <th>AUROC PatchCore</th>
+                <th>AUROC LightShift</th>
+                <th>Écart</th>
+                <th>Fausses alertes</th>
+                <th>Détection</th>
+              </tr>
+            </thead>
+            <tbody id="categoryRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <dialog id="zoom" aria-labelledby="zoomTitle">
+      <div class="between">
+        <h2 id="zoomTitle"></h2>
+        <button class="close" aria-label="Fermer"><i data-icon="x"></i></button>
+      </div>
+      <canvas width="224" height="224"></canvas>
+      <div class="between" id="zoomFoot"></div>
+    </dialog>
+  </main>
+</body>
+</html>

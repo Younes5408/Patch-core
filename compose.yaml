@@ -1,0 +1,56 @@
+name: lightshift-demo
+
+# L'image MLflow 3.18.0 contient également FastAPI et Uvicorn.
+x-runtime: &runtime
+  image: ghcr.io/mlflow/mlflow@sha256:257204c77980b0f3450a26eb6089e487603fcdd4509529eadaf88f90669f5c13
+  working_dir: /app
+  init: true
+
+services:
+  api:
+    <<: *runtime
+    command: python -m uvicorn demo.app:app --host 0.0.0.0 --port 8000
+    ports:
+      - "127.0.0.1:${LIGHTSHIFT_PORT:-8000}:8000"
+    environment:
+      MLFLOW_PUBLIC_PORT: "${LIGHTSHIFT_MLFLOW_PORT:-5050}"
+    volumes:
+      - ./demo:/app/demo:ro
+      - ./data/demo:/app/data/demo:ro
+      - ./results/analyse_sp5_confirmation:/app/results/analyse_sp5_confirmation:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=5)"]
+      interval: 10s
+      timeout: 8s
+      retries: 5
+      start_period: 30s
+
+  mlflow:
+    <<: *runtime
+    command:
+      - sh
+      - -ec
+      - |
+        python -m demo.tracking
+        exec mlflow server --backend-store-uri "$$MLFLOW_TRACKING_URI" \
+          --artifacts-destination /app/mlruns/artifacts --host 0.0.0.0 --port 5000 --workers 1 \
+          --allowed-hosts '127.0.0.1:*,localhost:*,mlflow:5000'
+    ports:
+      - "127.0.0.1:${LIGHTSHIFT_MLFLOW_PORT:-5050}:5000"
+    environment:
+      MLFLOW_TRACKING_URI: sqlite:////app/mlruns/mlflow.db
+      MLFLOW_DISABLE_TELEMETRY: "true"
+    volumes:
+      - ./demo:/app/demo:ro
+      - ./results/analyse_sp5_confirmation:/app/results/analyse_sp5_confirmation:ro
+      - tracking:/app/mlruns
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:5000/health', timeout=5)"]
+      interval: 10s
+      timeout: 8s
+      retries: 6
+      # Au premier lancement, la migration SQLite et les 120 imports précèdent le serveur.
+      start_period: 8m
+
+volumes:
+  tracking:
