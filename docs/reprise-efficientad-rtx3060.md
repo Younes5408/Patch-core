@@ -4,14 +4,15 @@ Le second PC prend en charge **`wood` uniquement** sur MVTec AD. Cette catégori
 
 ## Résultats disponibles sur GitHub
 
-Après `git pull --ff-only`, les deux entraînements terminés sont disponibles directement dans le dépôt.
+Après `git pull --ff-only`, les trois entraînements terminés sont disponibles directement dans le dépôt.
 
 | Catégorie | Scores par image | Configuration et identifiants du découpage |
 |---|---|---|
 | `bottle` | [scores.parquet](../results/efficientad_sp6/bottle/results/bottle/scores.parquet) | [config.json](../results/efficientad_sp6/bottle/results/bottle/config.json) |
 | `carpet` | [scores.parquet](../results/efficientad_sp6/carpet/results/carpet/scores.parquet) | [config.json](../results/efficientad_sp6/carpet/results/carpet/config.json) |
+| `wood` | [scores.parquet](../results/efficientad_sp6/wood/scores.parquet) | [config.json](../results/efficientad_sp6/wood/config.json) |
 
-Au moment de cette publication, le 13 décembre 2026, Kaggle exécutait [`cable`](https://www.kaggle.com/code/younes5408/lightshift-eff70k-cable) et gardait [`capsule`](https://www.kaggle.com/code/younes5408/lightshift-eff70k-capsule) en attente. Le premier PC suit ces deux sessions. La tâche du second PC reste `wood`.
+Au moment de cette publication, le 13 décembre 2026, Kaggle exécutait [`cable`](https://www.kaggle.com/code/younes5408/lightshift-eff70k-cable) et gardait [`capsule`](https://www.kaggle.com/code/younes5408/lightshift-eff70k-capsule) en attente. Le premier PC suit ces deux sessions. Le second PC a terminé les 70 000 étapes de `wood` sur RTX 3060 Ti et publié ses sorties. Le transfert est terminé.
 
 ## Préparer le second PC
 
