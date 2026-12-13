@@ -40,7 +40,7 @@ Le projet sépare donc deux problèmes souvent confondus :
 |---|---|---|
 | **B0** Prétraitement photométrique (ajout du 2026-11-22) | Normaliser chaque image avant le réseau : balance des blancs « monde gris », puis CLAHE sur la luminance. Témoin simple : si B0 suffit, les briques au niveau des caractéristiques ne sont pas justifiées | Aucune |
 | **B1** Banque invariante | Construire la banque avec des augmentations photométriques, à budget de coreset constant | Aucune |
-| **B2** Alignement de statistiques | Aligner les statistiques des caractéristiques de test sur celles de la source : (a) statistiques estimées sur des images cibles, type AdaBN ; (b) normalisation par image ; (c) alignement de covariance, type CORAL | 0 à 20 |
+| **B2** Alignement de statistiques | Estimer les statistiques de la cible (B2-a), normaliser chaque image (B2-b) ou aligner les covariances (B2-c) | Aucune normale cible pour B2-b. Budgets testés jusqu’à 50 pour les variantes sur réserve |
 | **B3** Seuil conforme | Calibrer le seuil sur n images normales de la nouvelle condition, avec une garantie marginale FPR ≤ α si les images sont échangeables | 5 à 50 |
 
 Le seuil de B3 est le k-ième plus **petit** des n scores de calibration, avec k = ⌈(n+1)(1−α)⌉. Il n'existe que si n ≥ 1/α − 1. Le sujet écrit « plus grand », ce qui donnerait un seuil beaucoup trop bas ; la règle standard est retenue.
@@ -224,7 +224,9 @@ Sur **capsule**, B3 seul manque en moyenne **45,39 défauts sur 109** par condit
 
 **Banque et graines.** À nombre de vecteurs égal, B1 réduit le FPR de **14,46 points en médiane** sur les familles présentes dans ses augmentations. Sur l’ombrage tenu à l’écart, la variation médiane de FPR est nulle. Ce test de B1 porte sur la graine 0. La confirmation à trois graines concerne principalement B2-b et B3. Les intervalles appariés mesurent l’incertitude des images à graine fixée, les écarts types mesurent la dispersion entre graines. [B1, 240 comparaisons](results/analyse_sp4_wrn_kaggle_v1/comparaison.csv) · [Médianes B1](results/analyse_sp4_wrn_kaggle_v1/medianes.csv) · [IC appariés SP5](results/analyse_sp5_confirmation/comparaisons_appariees.csv) · [Dispersion entre graines](results/analyse_sp5_confirmation/ecarts_types_entre_graines.csv)
 
-La [démonstration sur les scores du projet](notebooks/demonstration_eclairage.ipynb) permet de choisir une catégorie et un éclairage puis de comparer les quatre variantes, jusqu’à la décision sur chaque pièce.
+**Coût mesuré sur CPU.** Sur les 83 pièces de test de `bottle` sous `brightness_1.5`, graine 0, la banque B1 contient les mêmes **12 465 vecteurs** que vanilla (**51 056 640 octets**). Sa construction prend **397,50 s** contre **199,02 s**. La latence médiane par image est de **865,03 ms** contre **868,99 ms**. Le surcoût médian calculé pièce par pièce vaut **−0,07 %**, IC bootstrap à 95 % **[−2,99 % ; +3,80 %]**. Cette mesure porte sur une seule machine CPU à deux threads, une catégorie et un éclairage. Les mesures GPU et la répétabilité entre matériels restent ouvertes. [Coûts des cinq variantes](results/cout_bottle_cpu/resume.csv) · [Mesures par pièce](results/cout_bottle_cpu/latences.csv) · [Protocole et extension de B1 aux graines 1 et 2](docs/specs/2026-12-11-sp4-banque.md)
+
+La [démonstration sur les scores du projet](notebooks/demonstration_eclairage.ipynb) permet de choisir une catégorie et un éclairage puis de comparer ces quatre variantes et B1 à budget égal, jusqu’à la décision sur chaque pièce. Après `uv sync --group analysis`, lancer `uv run jupyter lab notebooks/demonstration_eclairage.ipynb` depuis la racine.
 
 Pour WideResNet, l’IC à 95 % de la hausse médiane du FPR est **[46,43 ; 62,50] points**. Celui de la perte de F1 est **[4,87 ; 7,28] points** et celui de QR1 est **[−0,74 ; −0,43]**. Le seuil préenregistré de −0,70 se trouve dans cet intervalle. Les verdicts utilisent la règle sur l’estimation ponctuelle.
 
