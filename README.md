@@ -6,7 +6,7 @@ Le projet part de [PatchCore](https://arxiv.org/abs/2106.08265) (Roth et al., CV
 
 ## État d'avancement
 
-**La base du projet existe (PatchCore sans adaptation et son outillage d'évaluation), et le code de l'étude pilote est prêt.** Les méthodes proposées (B0, B1, B2, B3) ne sont pas encore implémentées et aucune expérience sous décalage d'éclairage n'a encore été lancée sur les vraies données.
+**Au 13 décembre 2026, la confirmation principale SP5 est terminée et le pilote BatchNorm de SP6 a été soumis sur Kaggle.** En moyenne sur les 15 conditions d’éclairage synthétique perturbées et sur les trois graines, B2-b améliore l’AUROC image de 3,21 points pour WideResNet sur 15 catégories et de 1,07 point pour DINOv2 sur les six catégories prévues. Sur ces mêmes six catégories, le gain de WideResNet est de 2,35 points. [Résultats par graine](results/analyse_sp5_confirmation/par_graine.csv)
 
 | Élément | État |
 |---|---|
@@ -17,7 +17,9 @@ Le projet part de [PatchCore](https://arxiv.org/abs/2106.08265) (Roth et al., CV
 | Reproduction sur `bottle`, `carpet` et `capsule` (GO/NO-GO 1) | Fait sur Kaggle (2026-11-16) : écarts < 0,3 point ; recoupement anomalib en attente |
 | Étude pilote (QR1, QR2) : seuil conforme, statistiques de canal, verdicts, notebooks | Phase A (2026-11-16) et phase B (2026-11-23, 15 catégories) faites. Phase B, WRN-50 : QR1 réfutée de peu (ρ médian −0,67), QR2 réfutée sur sa condition F1, QR2-FPR tenue (FPR au seuil source +54 points, AUROC −0,5) ; voir `results/analyse_phase_b_20261125/` |
 | SP2b (DINOv2 ViT-S/14) et B0 (monde gris + CLAHE) : `backbone`, `preprocess`, `lightshift/eval/compare.py` | Runs de validation (2026-11-22) : H-B tenue (DINOv2 retenu), H-B0 réfutée. Phase B : H-B confirmée (chute médiane d'AUROC 0,08 contre 0,47 ; FPR médian sous décalage 21 % contre 90 %) |
-| B0, B1, B2, B3, comparateurs, MVTec AD 2, rapport | Pas commencé |
+| SP3 et SP4 | Analyses de B2 et B3 sur WideResNet, puis de l’augmentation de banque B1. [Résultats SP3](results/analyse_sp3_wrn_kaggle_v1/) · [Résultats SP4](results/analyse_sp4_wrn_kaggle_v1/) |
+| SP5 | Cinq sessions terminées, plus la graine 0 WideResNet réutilisée de SP3. Les 1 008 comparaisons catégorie × condition × graine × backbone incluent la référence. Les ablations de couches et de fraction de coreset restent ouvertes. [Protocole et reproduction](docs/specs/2026-12-11-sp5-confirmation.md) |
+| SP6 et rapport | Pilote BatchNorm soumis sur `bottle`. EfficientAD, évaluation sur MVTec AD 2 et rapport final à réaliser. [Protocole SP6](docs/specs/2026-12-13-sp6-comparateurs.md) |
 
 ## Le problème
 

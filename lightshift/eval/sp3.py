@@ -125,19 +125,22 @@ def _stratified_indices(n_normal, n_defect):
     return counts, positives
 
 
-def _auroc_interval(scores, labels):
-    """Calcule les rangs face aux normales rééchantillonnées et attribue un demi-point aux ex æquo."""
+def bootstrap_auroc(scores, labels):
+    """AUROC par tirage stratifié sur deux classes, en proportion, avec demi-point pour les ex æquo."""
     normals, defects = scores[labels == 0], scores[labels == 1]
-    if not len(normals) or not len(defects):
-        return np.nan, np.nan
     counts, positives = _stratified_indices(len(normals), len(defects))
     order = np.argsort(normals)
     cumulative = np.pad(counts[:, order].cumsum(axis=1), ((0, 0), (1, 0)))
-    sampled = defects[positives]
-    left = np.searchsorted(normals[order], sampled, side='left')
-    right = np.searchsorted(normals[order], sampled, side='right')
-    wins = np.take_along_axis(cumulative, left, axis=1) + np.take_along_axis(cumulative, right, axis=1)
-    return np.percentile(wins.mean(axis=1) / (2 * len(normals)), [2.5, 97.5])
+    left = np.searchsorted(normals[order], defects, side='left')
+    right = np.searchsorted(normals[order], defects, side='right')
+    wins = cumulative[:, left] + cumulative[:, right]
+    return np.take_along_axis(wins, positives, axis=1).mean(axis=1) / (2 * len(normals))
+
+
+def _auroc_interval(scores, labels):
+    if not (labels == 0).any() or not (labels == 1).any():
+        return np.nan, np.nan
+    return np.percentile(bootstrap_auroc(scores, labels), [2.5, 97.5])
 
 
 def image_table(scores, intervals=True):

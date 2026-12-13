@@ -1,0 +1,52 @@
+run_name: sp5_dinov2_vits14_s2
+data_root: /kaggle/input/datasets/ipythonx/mvtec-ad
+categories:
+- bottle
+- carpet
+- capsule
+- cable
+- leather
+- wood
+seed: 2
+reserve: auto
+coreset_fraction: 0.1
+batch_size: 8
+conditions: test
+output_dir: results
+channel_stats: false
+backbone: dinov2_vits14
+preprocess: none
+protocol: sp5
+resolved_conditions:
+- - reference
+  - 0.0
+- - gamma
+  - 1.5
+- - gamma
+  - 2.0
+- - gamma
+  - 3.0
+- - brightness
+  - 1.25
+- - brightness
+  - 1.5
+- - brightness
+  - 2.0
+- - contrast
+  - 0.7
+- - contrast
+  - 0.5
+- - contrast
+  - 0.3
+- - color_temp
+  - 0.1
+- - color_temp
+  - 0.2
+- - color_temp
+  - 0.3
+- - shading
+  - 0.3
+- - shading
+  - 0.5
+- - shading
+  - 0.7
