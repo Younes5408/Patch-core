@@ -2,6 +2,17 @@
 
 Le second PC prend en charge **`wood` uniquement** sur MVTec AD. Cette catégorie a été retirée de la file Kaggle le 13 décembre 2026. Le premier PC a déjà récupéré les scores de `bottle` et `carpet`, soumis `capsule` et `cable`, et conserve `leather` dans sa file. Il assure la comparaison finale des six catégories puis la validation sous éclairage réel sur MVTec AD 2.
 
+## Résultats disponibles sur GitHub
+
+Après `git pull --ff-only`, les deux entraînements terminés sont disponibles directement dans le dépôt.
+
+| Catégorie | Scores par image | Configuration et identifiants du découpage |
+|---|---|---|
+| `bottle` | [scores.parquet](../results/efficientad_sp6/bottle/results/bottle/scores.parquet) | [config.json](../results/efficientad_sp6/bottle/results/bottle/config.json) |
+| `carpet` | [scores.parquet](../results/efficientad_sp6/carpet/results/carpet/scores.parquet) | [config.json](../results/efficientad_sp6/carpet/results/carpet/config.json) |
+
+Au moment de cette publication, le 13 décembre 2026, Kaggle exécutait [`cable`](https://www.kaggle.com/code/younes5408/lightshift-eff70k-cable) et gardait [`capsule`](https://www.kaggle.com/code/younes5408/lightshift-eff70k-capsule) en attente. Le premier PC suit ces deux sessions. La tâche du second PC reste `wood`.
+
 ## Préparer le second PC
 
 Depuis la racine du dépôt à jour sur `main`, vérifier d’abord si `results/efficientad_sp6/wood` contient déjà les deux sorties valides décrites ci-dessous. Dans ce cas, passer directement au transfert.
