@@ -1,18 +1,19 @@
 # Reprendre SP6 sur la RTX 3060
 
-Le second PC prend en charge **`wood` uniquement** sur MVTec AD. Cette catégorie a été retirée de la file Kaggle le 13 décembre 2026. Le premier PC a déjà récupéré les scores de `bottle` et `carpet`, soumis `capsule` et `cable`, et conserve `leather` dans sa file. Il assure la comparaison finale des six catégories puis la validation sous éclairage réel sur MVTec AD 2.
+Le second PC a terminé **`wood`** sur MVTec AD. Le premier PC suit les cinq catégories Kaggle et assure la comparaison finale des six catégories puis la validation sous éclairage réel sur MVTec AD 2.
 
 ## Résultats disponibles sur GitHub
 
-Après `git pull --ff-only`, les trois entraînements terminés sont disponibles directement dans le dépôt.
+Après `git pull --ff-only`, les quatre entraînements terminés sont disponibles directement dans le dépôt.
 
 | Catégorie | Scores par image | Configuration et identifiants du découpage |
 |---|---|---|
 | `bottle` | [scores.parquet](../results/efficientad_sp6/bottle/results/bottle/scores.parquet) | [config.json](../results/efficientad_sp6/bottle/results/bottle/config.json) |
+| `cable` | [scores.parquet](../results/efficientad_sp6/cable/results/cable/scores.parquet) | [config.json](../results/efficientad_sp6/cable/results/cable/config.json) |
 | `carpet` | [scores.parquet](../results/efficientad_sp6/carpet/results/carpet/scores.parquet) | [config.json](../results/efficientad_sp6/carpet/results/carpet/config.json) |
 | `wood` | [scores.parquet](../results/efficientad_sp6/wood/scores.parquet) | [config.json](../results/efficientad_sp6/wood/config.json) |
 
-Au moment de cette publication, le 13 décembre 2026, Kaggle exécutait [`cable`](https://www.kaggle.com/code/younes5408/lightshift-eff70k-cable) et gardait [`capsule`](https://www.kaggle.com/code/younes5408/lightshift-eff70k-capsule) en attente. Le premier PC suit ces deux sessions. Le second PC a terminé les 70 000 étapes de `wood` sur RTX 3060 Ti et publié ses sorties. Le transfert est terminé.
+Le premier PC a vérifié les 2 800 scores de `cable` sur les 16 conditions après les 70 000 étapes. Les deux catégories restant à publier sont `capsule` et `leather`.
 
 ## Préparer le second PC
 
