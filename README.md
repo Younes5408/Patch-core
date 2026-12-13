@@ -4,6 +4,32 @@ Détection d'anomalies industrielles robuste aux changements d'éclairage, par a
 
 Le projet part de [PatchCore](https://arxiv.org/abs/2106.08265) (Roth et al., CVPR 2022) et pose une question précise : quand l'éclairage change, le modèle perd-il sa capacité à reconnaître les défauts, ou est-ce seulement son seuil de décision qui devient faux ?
 
+## Démonstration locale
+
+Depuis la racine du dépôt, avec Docker Desktop en mode conteneurs Linux et les quatre fichiers `data/demo/ombre0.json` à `ombre3.json` déjà préparés, lancer les deux services.
+
+```powershell
+docker compose up -d --wait
+```
+
+Ouvrir [LightShift](http://127.0.0.1:8000/). Choisir **Cassure nº 011**, puis passer de **Aucun** à **Fort**. Comparer les cercles blancs (maximum de chaque carte lissée) au contour annoté. LightShift retrouve la cassure malgré l'ombrage. Essayer aussi **Saine nº 012** sous fort ombrage pour illustrer une fausse alerte. Les images et les cartes sont précalculées. L'interface ne relance pas le modèle.
+
+Dans **Expériences**, choisir un ombrage et cliquer sur **Comparer dans MLflow** pour ouvrir les deux méthodes côte à côte sur la catégorie bouteille. Le lien **MLflow** de l’en-tête ouvre les 120 exécutions importées dans `LightShift-SP5` (WideResNet-50, graine 0, 15 catégories, 4 éclairages, 2 méthodes). Le premier démarrage peut prendre quelques minutes. Les dates MLflow correspondent à l'import.
+
+Dans [les résultats SP5](results/analyse_sp5_confirmation/comparaisons_appariees.csv) et dans MLflow, l'AUROC est en pourcentage, les taux de fausses alertes et de détection en proportions. Ces taux utilisent les tirages de calibration SP5. La galerie applique un seuil distinct par modèle et éclairage sur les 20 premières images de calibration.
+
+### Préparer ou régénérer les cartes
+
+Sur une nouvelle machine, suivre l'installation Python du projet et placer la catégorie `bottle` dans `data/mvtec_ad/bottle`. Avant le premier démarrage, exécuter la commande ci-dessous dans l'environnement du projet. Elle utilise le CPU et les poids WideResNet-50, téléchargés au premier usage si absents du cache. Les fichiers de données restent hors de Git.
+
+```powershell
+uv run python -m demo.export
+```
+
+Docker réutilise une même image MLflow pour les deux services. Les fichiers de la galerie et les résultats sont montés en lecture seule. [FastAPI](http://127.0.0.1:8000/docs) reste disponible si MLflow est arrêté. Utiliser `docker compose ps` pour consulter leur état et `docker compose down` pour arrêter la démo en conservant le volume de suivi. En cas de conflit de ports, définir `LIGHTSHIFT_PORT` ou `LIGHTSHIFT_MLFLOW_PORT` avant le lancement.
+
+Pour tester les deux services en fonctionnement sous PowerShell, définir `$env:LIGHTSHIFT_DEMO_URL = "http://127.0.0.1:8000"`, puis lancer `python -m pytest tests/test_demo_api.py`. Sans cette variable, les contrôles HTTP sont ignorés.
+
 ## État d'avancement
 
 **Au 13 décembre 2026, la confirmation principale SP5 est terminée et le premier pilote BatchNorm de SP6 a été évalué sur bouteille (`bottle`).** En moyenne sur les 15 conditions d’éclairage synthétique perturbées et sur les trois graines, B2-b améliore l’AUROC image de 3,21 points pour WideResNet sur 15 catégories et de 1,07 point pour DINOv2 sur les six catégories prévues. Sur ces mêmes six catégories, le gain de WideResNet est de 2,35 points. [Résultats par graine](results/analyse_sp5_confirmation/par_graine.csv)
@@ -277,7 +303,7 @@ Chaque sous-projet a son propre cycle : spec, plan, implémentation. Détails da
 Le sujet d'origine ([`sujet_LightShift_PatchCore.docx`](sujet_LightShift_PatchCore.docx)) prévoit une équipe de 3 sur 14 semaines. Ce dépôt suit un cadrage adapté à un travail seul, en 6 à 8 semaines :
 
 - **Exclus** : B4 (adaptateur appris) et VisA.
-- **Réduits** : l'API et l'application web deviennent une démo légère ; Docker, CI et MLflow sont remplacés par `pytest` en local et un journal en fichiers.
+- La démonstration locale utilise FastAPI, Docker et MLflow. Les expériences de recherche conservent leur journal en fichiers et les tests s'exécutent avec `pytest` en local.
 - **Corrigé** : la règle du seuil conforme (voir [Les méthodes évaluées](#les-méthodes-évaluées)).
 
 ## Documentation
