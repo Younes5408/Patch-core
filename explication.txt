@@ -1,3 +1,21 @@
+LightShift-PatchCore
+Bilan du 14 décembre 2026
+
+Un défaut et une variation de lumière peuvent tous deux augmenter la distance à la banque de patchs normaux. Nous mesurons séparément le classement des pièces (AUROC) et la qualité du seuil (fausses alarmes et défauts détectés).
+
+Sur les quinze perturbations synthétiques, la normalisation B2-b améliore l’AUROC de WideResNet de 3,21 points sur quinze catégories en moyenne sur trois graines. Sur les six catégories communes, son gain atteint 2,35 points pour WideResNet et 1,07 point pour la configuration DINOv2.
+
+B3 seul dépasse la limite de 12 % de fausses alarmes aux trois graines. La combinaison avec B2-b réduit les fausses alarmes, sans changer ce verdict. Les résultats BatchNorm distinguent désormais deux constructions de la banque. La variante appariée atteint 95,84 % d’AUROC sous perturbation et 59,35 % de fausses alarmes en moyenne.
+
+Le résultat ne se transpose pas directement à MVTec AD 2. Sous éclairage réel perturbé, la référence détecte 174 défauts sur 585, B1 en détecte 170 et B2-b en détecte 85. L’étude couvre les huit catégories du test public. Le jeu privé n’a pas été soumis au serveur.
+
+Les tableaux et limites se trouvent dans README.md. Pour les commandes et les conditions de reproduction, consulter docs/reproduction.md. Les résultats sont dans results/ et le rapport est conservé séparément.
+
+
+Annexe historique du 16 novembre 2026
+=====================================
+Ce qui suit décrit le pilote de novembre. Pour les conclusions actuelles, se reporter au bilan ci-dessus et au README.
+
 LightShift-PatchCore : ce qu'on a fait et ce qu'on a obtenu
 =============================================================
 (état au 2026-11-16, après les premiers runs sur Kaggle)

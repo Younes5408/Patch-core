@@ -175,3 +175,10 @@ Ces précisions sont consignées avant le run B2 et après l'aperçu B3 sur les 
 - QR3-B3 : à n = 20 et α = 0,1, FPR moyen ≤ 12 %, après moyenne sur les 100 tirages, les 15 conditions décalées puis les 15 catégories. Rapporter également le TPR, le F1 et les résultats par catégorie.
 - QR4 : le gain moyen de B2-a à n = 20 atteint 95 % du gain à n = 50. Si le gain à 50 est inférieur à 0,1 point, QR4 est sans objet. Signaler le plafonnement à 20 pour toothbrush.
 - Rapporter l'AUROC en référence pour chaque variante B2 et signaler toute perte moyenne supérieure à un point. Les verdicts à la graine 0 sont provisoires jusqu'à SP5.
+
+## Note de traçabilité du 14 décembre 2026
+
+Le tableau initial est conservé. Son historique ne date pas automatiquement les ajouts ultérieurs.
+Le commit `8deef26` du 12 décembre à 20 h 18 UTC contient les précisions SP3, les protocoles SP4 et SP5 et des résultats déjà disponibles. Les premières sessions SP3, SP4 et SP5 avaient commencé respectivement le 10 décembre à 16 h 40, le 11 à 16 h 47 et le 11 à 18 h 51 UTC. Les métadonnées de ces sessions ne donnent pas le commit du code exécuté. La chronologie Git ne permet donc pas de garantir l’antériorité de ces précisions. Le premier aperçu de B3 est également mentionné dans la spécification SP3.
+
+Le plan global prévoyait de combiner B2 et B3. Le verdict QR3-B3 porte sur B3 seul, au seuil de 12 % de fausses alarmes. Le résultat de B2-b avec B3 est rapporté séparément. Les essais complémentaires du 14 décembre sont exploratoires.

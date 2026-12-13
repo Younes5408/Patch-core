@@ -6,20 +6,23 @@ Le projet part de [PatchCore](https://arxiv.org/abs/2106.08265) (Roth et al., CV
 
 ## État d'avancement
 
-**Au 13 décembre 2026, la confirmation principale SP5 est terminée et le premier pilote BatchNorm de SP6 a été évalué sur bouteille (`bottle`).** En moyenne sur les 15 conditions d’éclairage synthétique perturbées et sur les trois graines, B2-b améliore l’AUROC image de 3,21 points pour WideResNet sur 15 catégories et de 1,07 point pour DINOv2 sur les six catégories prévues. Sur ces mêmes six catégories, le gain de WideResNet est de 2,35 points. [Résultats par graine](results/analyse_sp5_confirmation/par_graine.csv)
+**Bilan au 14 décembre 2026.** Sur les 15 perturbations synthétiques, la normalisation par image B2-b augmente l’AUROC moyenne de WRN de 3,21 points sur 15 catégories. Sur les six catégories communes, le gain est de 2,35 points pour WRN et de 1,07 point pour la configuration DINOv2. Sur les huit catégories de MVTec AD 2 sous éclairage réel perturbé, B2-b fait perdre 7,03 points à WRN. Au seuil source retenu sur ce jeu, aucune des trois méthodes ne détecte 30 % des défauts. [Résultats par graine](results/analyse_sp5_confirmation/par_graine.csv) · [Validation externe publique](results/analyse_mvtec_ad2_public/summary.csv)
+
+**Pour reprendre sur un autre PC**, consulter le [guide de reproduction](docs/reproduction.md). Dans un clone complet avec les dépendances, `python -m lightshift.eval.verify_results results` vérifie les tableaux sur CPU à partir des scores publiés.
 
 | Élément | État |
 |---|---|
 | Données, décalages photométriques, découpages avec garde-fou anti-fuite | Fait |
 | PatchCore vanilla réécrit, métriques image et pixel, journal de run avec reprise | Fait |
-| Hypothèses consignées avant toute expérience | Fait ([`docs/hypotheses.md`](docs/hypotheses.md)) |
+| Hypothèses et traçabilité | [Règles et dates](docs/hypotheses.md). L’antériorité des précisions SP3 à SP5 n’est pas établie pour les premières sessions. |
 | Run de bout en bout sur `bottle`, en local sur CPU | Fait (voir [Résultats](#résultats)) |
 | Reproduction sur `bottle`, `carpet` et `capsule` (GO/NO-GO 1) | Recoupement terminé. Cinq contrôles AUROC image/pixel sur six sont dans la tolérance. Le contrôle global échoue sur l’AUROC image de capsule. [Écarts par catégorie](results/anomalib_oracle/recoupement.csv) |
 | Étude pilote QR1 et QR2 | Phases A et B exécutées. [Table de validation sur trois catégories](results/pilot_validation_20261116-091629/table_pilote.csv) · [Phase B WideResNet](results/analyse_phase_b_20261125/table_wrn.csv) · [Phase B DINOv2](results/analyse_phase_b_20261125/table_dino.csv) |
 | SP2b (DINOv2 ViT-S/14) et B0 (monde gris + CLAHE) : `backbone`, `preprocess`, `lightshift/eval/compare.py` | Runs de validation (2026-11-22) : H-B tenue (DINOv2 retenu), H-B0 réfutée. Phase B : H-B confirmée (chute médiane d'AUROC 0,08 contre 0,47 ; FPR médian sous décalage 21 % contre 90 %) |
 | SP3 et SP4 | Analyses de B2 et B3 sur WideResNet, puis de l’augmentation de banque B1. [Résultats SP3](results/analyse_sp3_wrn_kaggle_v1/) · [Résultats SP4](results/analyse_sp4_wrn_kaggle_v1/) |
-| SP5 | Cinq sessions terminées, plus la graine 0 WideResNet réutilisée de SP3. Les 1 008 comparaisons catégorie × condition × graine × backbone incluent la référence. Les ablations de couches et de fraction de coreset restent ouvertes. [Protocole et reproduction](docs/specs/2026-12-11-sp5-confirmation.md) |
-| SP6 et rapport | Pilote BatchNorm terminé sur `bottle`. [Comparaison par éclairage](results/sp6_batchnorm_bottle/comparaison.csv). EfficientAD, évaluation sur MVTec AD 2 et rapport final à réaliser. [Protocole SP6](docs/specs/2026-12-13-sp6-comparateurs.md) |
+| SP5 | Cinq sessions terminées, plus la graine 0 WideResNet réutilisée de SP3. Les 1 008 comparaisons catégorie × condition × graine × backbone incluent la référence. Les [ablations complémentaires](docs/protocole-complements.md) ont un périmètre distinct. [Protocole et reproduction](docs/specs/2026-12-11-sp5-confirmation.md) |
+| SP6 | Six catégories avec EfficientAD-S et deux protocoles BatchNorm. Huit catégories MVTec AD 2 publiques. [Spécification](docs/specs/2026-12-13-sp6-comparateurs.md) |
+| SP7 et SP8 | Guide, vérification CPU, démo et compléments exploratoires. Le rapport LaTeX est conservé séparément. |
 
 ## Le problème
 
@@ -45,7 +48,7 @@ Le projet sépare donc deux problèmes souvent confondus :
 
 Le seuil de B3 est le k-ième plus **petit** des n scores de calibration, avec k = ⌈(n+1)(1−α)⌉. Il n'existe que si n ≥ 1/α − 1. Le sujet écrit « plus grand », ce qui donnerait un seuil beaucoup trop bas ; la règle standard est retenue.
 
-Les six questions de recherche et leurs prédictions chiffrées sont dans [`docs/hypotheses.md`](docs/hypotheses.md). La date du commit qui introduit ce fichier fait foi : il précède toute mesure sous décalage.
+Les six questions de recherche et leurs prédictions chiffrées sont dans [`docs/hypotheses.md`](docs/hypotheses.md). Le premier tableau date du 8 octobre. La date de ce commit ne vaut pas pour les ajouts ultérieurs. Les premières sessions SP3, SP4 et SP5 précèdent la publication de leurs précisions dans `8deef26`. Les anciens fichiers de métadonnées indiquent un identifiant Git nul.
 
 ## Architecture
 
@@ -182,7 +185,7 @@ Le GO/NO-GO 1 est validé si, sur les trois catégories, l'AUROC image et l'AURO
 
 Elle répond à QR1 (la dérive des statistiques du réseau prédit-elle la perte d'AUROC ?) et à QR2 (le seuil fixé sans décalage s'effondre-t-il alors que le classement tient ?). Règles de décision : [`docs/hypotheses.md`](docs/hypotheses.md), section du 2026-11-09.
 
-1. **Phase A** : `configs/pilot_validation.yaml`, 3 catégories, sévérités de validation. **Phase B** : `configs/pilot.yaml`, 15 catégories, conditions de test, seulement après le GO/NO-GO 1 et la phase A.
+1. **Phase A** : `configs/pilot_validation.yaml`, 3 catégories, sévérités de validation. **Phase B** : `configs/pilot.yaml`, 15 catégories, conditions de test. La campagne a continué malgré la réserve sur la reproduction de capsule. Voir la décision rétrospective ci-dessous.
 2. Sur Kaggle, `notebooks/kaggle_pilot.ipynb` lance la config choisie (`CONFIG`) ; mêmes réglages que ci-dessus. Pour reprendre une session coupée, attacher la sortie précédente et renseigner `RESUME_FROM`. Le notebook produit `/kaggle/working/pilot-results.zip`.
 3. Décompresser ce zip dans `results/` : on obtient un dossier `results/pilot_validation_<date>/` (ou `pilot_<date>/`).
 4. En local :
@@ -242,7 +245,56 @@ La [démonstration sur les scores du projet](notebooks/demonstration_eclairage.i
 
 Pour WideResNet, l’IC à 95 % de la hausse médiane du FPR est **[46,43 ; 62,50] points**. Celui de la perte de F1 est **[4,87 ; 7,28] points** et celui de QR1 est **[−0,74 ; −0,43]**. Le seuil préenregistré de −0,70 se trouve dans cet intervalle. Les verdicts utilisent la règle sur l’estimation ponctuelle.
 
-**Comparateur SP6.** Sur les 15 éclairages perturbés de `bottle`, BatchNorm atteint 96,27 % d’AUROC contre 95,99 % pour vanilla. Au seuil source, le FPR passe de 79,67 % à 24,33 % et le TPR de 100 % à 96,40 %. Les quatre méthodes sont comparées sur les mêmes pièces, avec un seuil source estimé sur les mêmes 30 normales restantes après réservation des 20 normales d’adaptation. Cette expérience est limitée à une catégorie sous éclairage synthétique. EfficientAD et l’évaluation sur éclairages réels de MVTec AD 2 restent ouverts. [Tableau du pilote BatchNorm](results/sp6_batchnorm_bottle/comparaison.csv)
+### Verdicts sur les trois graines
+
+| Indicateur WRN | Graine 0 | Graine 1 | Graine 2 |
+|---|---:|---:|---:|
+| QR3, FPR de B3 seul | 16,51 % | 17,04 % | 16,94 % |
+| FPR de B2-b et B3 | 11,47 % | 12,41 % | 11,44 % |
+| Perte moyenne de B2-c en référence (points d’AUROC) | 1,27 | 2,47 | 2,64 |
+| QR4, part du gain à 50 normales obtenue à 20 | 98,77 % | 97,43 % | 98,62 % |
+
+**QR3 est réfutée dans son ensemble.** Chaque variante B2 récupère au moins la moitié de la perte médiane sur les couples admissibles, mais B3 seul dépasse le plafond de 12 % à chaque graine. L’association B2-b et B3 est un résultat distinct. La perte avec B2-c en référence dépasse systématiquement le point toléré. **QR4 est satisfaite** aux trois graines. À la graine 0, les gains de B2-a sont de 3,573 et 3,617 points à 20 et 50 normales. La réserve de toothbrush est plafonnée à 20. [Graine 0](results/analyse_sp3_wrn_kaggle_v1/verdicts.json) · [Graine 1](results/analyse_sp5_wrn50_s1/verdicts.json) · [Graine 2](results/analyse_sp5_wrn50_s2/verdicts.json)
+
+**QR5.** Les surcoûts médians appariés sur bottle restent sous 5 % pour B1 (−0,07 % CPU, +1,45 % T4) et B2-b (+1,70 % CPU, +1,61 % T4). Pour B3 seul, l’intervalle GPU s’étend jusqu’à 7,08 %. La hausse du p95 et la diversité des matériels limitent la généralisation de ces médianes.
+
+Un [contrôle sur RTX 3060 Ti](results/cout_bottle_rtx3060ti/resume.csv) étend le banc à B2-a et B2-c. La base prend 26,58 ms en médiane. Le surcoût médian apparié est de +0,95 % pour B2-a et +1,48 % pour B2-c. L’estimation des statistiques cibles sur 20 normales demande respectivement 0,37 et 0,67 seconde, en dehors de l’inférence. B2-b avec B3 coûte +1,81 %. Les sept variantes occupent chacune 48,69 Mio de vecteurs. Le critère de latence médiane est satisfait sur ce banc, sans garantie sur le p95 ni sur d’autres catégories.
+
+### Comparateurs synthétiques et éclairages réels
+
+**EfficientAD-S.** Les six entraînements ont chacun duré 70 000 étapes à la graine 0. Sur les 15 éclairages perturbés, la moyenne d’AUROC passe de 97,01 % en référence à 65,57 %. Sur bottle, les moyennes par famille tombent à 43,65 % sous ombrage et 48,44 % sous contraste. Ces chiffres proviennent des scores conservés. Les cartes et poids finaux des anciens essais ne permettent pas de contrôle visuel car ils n’ont pas été archivés. Les prochaines exécutions peuvent conserver des cartes avec `--maps-dir`. [Comparaison](results/analyse_efficientad_sp6/comparaison.csv) · [Moyennes](results/analyse_efficientad_sp6/moyennes.csv)
+
+| Méthode, 15 perturbations, six catégories | AUROC moyenne | Précision groupée | Rappel groupé | FPR groupé |
+|---|---:|---:|---:|---:|
+| WRN de base | 94,35 % | 79,27 % | 99,35 % | 72,89 % |
+| WRN avec B2-b | 96,66 % | 87,32 % | 98,46 % | 40,11 % |
+| EfficientAD-S | 65,57 % | 74,39 % | 98,90 % | 95,52 % |
+
+Les décisions groupées additionnent les effectifs de 685 pièces observées sous 15 perturbations. Le FPR moyen de la base à poids égal par catégorie et condition vaut 76,43 % avec 25 normales de seuil pour ce comparatif, et 75,51 % avec 30 normales pour BatchNorm. Les taux de SP5 sont recalibrés par B3 sur 20 normales cibles.
+
+**BatchNorm.** La [campagne historique](results/analyse_batchnorm_sp6/moyennes.csv) utilise les statistiques ImageNet pour la banque puis celles de 20 normales cibles pour les requêtes. Cette asymétrie peut pénaliser la comparaison. Le [contrôle apparié](docs/reproduction-batchnorm.md) estime les statistiques de banque sur ces mêmes 20 pièces en référence. Les 30 autres normales fixent le seuil. Ces mesures caractérisent une adaptation précise de BatchNorm à PatchCore.
+
+| Configuration | AUROC en référence | AUROC perturbée | FPR moyen perturbé | Rappel moyen perturbé |
+|---|---:|---:|---:|---:|
+| WRN de base | 99,27 % | 94,35 % | 75,51 % | 99,56 % |
+| BatchNorm, banque ImageNet | 91,64 % | 89,18 % | 28,35 % | 77,76 % |
+| BatchNorm, banque appariée | 98,87 % | 95,84 % | 59,35 % | 99,38 % |
+| B2-a | 99,24 % | 97,24 % | 58,80 % | 99,40 % |
+| B2-b | 99,02 % | 96,66 % | 43,45 % | 98,37 % |
+
+L’appariement améliore l’AUROC de 6,66 points sous perturbation (IC à 95 % de 5,30 à 8,21), avec 21,62 points de rappel et 31,00 points de fausses alarmes supplémentaires. Le bootstrap réutilise les mêmes pièces pour les deux variantes et tous les éclairages. Les 384 comparaisons historiques ont été reproduites au sein des [480 lignes de la nouvelle analyse](results/analyse_batchnorm_matched_sp6/comparaison.csv). [Effet de la banque](results/analyse_batchnorm_matched_sp6/effet_banque.csv) · [Taux moyens et groupés](results/analyse_batchnorm_matched_sp6/moyennes.csv)
+
+**MVTec AD 2.** Résultats sur les 900 images publiques sous éclairages perturbés. Les 184 images en éclairage régulier sont exclues de ce tableau. La moyenne d’AUROC donne un poids égal aux éclairages d’une catégorie puis aux huit catégories. Les autres taux regroupent les effectifs.
+
+| Méthode WRN | AUROC | Précision | Rappel | FPR | Défauts détectés / 585 |
+|---|---:|---:|---:|---:|---:|
+| Base | 71,23 % | 82,46 % | 29,74 % | 11,75 % | 174 |
+| B1 | 72,14 % | 80,95 % | 29,06 % | 12,70 % | 170 |
+| B2-b | 64,20 % | 73,91 % | 14,53 % | 9,52 % | 85 |
+
+B2-b évite 7 fausses alarmes mais manque 89 défauts supplémentaires. B1 gagne 0,91 point d’AUROC et détecte quatre défauts de moins que la base. En lumière régulière, la base ne détecte déjà que 15,83 % des défauts. Les effets du redimensionnement à 224 pixels et du seuil moyenne plus trois écarts-types ne sont pas isolés. Le test privé et la validation sur serveur restent à faire. [Reproduire les résultats publics](docs/reproduction-ad2.md)
+
+**QR6 exploratoire.** Avec WRN sur bottle, carpet et capsule à la graine 0, B2-b fait passer l’AUROC sous flou de 88,63 à 85,91 % et sous perspective de 79,16 à 82,48 %. La récupération médiane est de −30,85 % sous flou (5 couples admissibles) et +25,47 % sous perspective (6 couples). Le critère de récupération inférieure à 25 % est atteint pour le flou et manqué de peu pour la perspective. [Résultats QR6](results/complements/qr6_s0/comparison.csv) · [Protocole et ablations](docs/protocole-complements.md)
 
 ### Première reproduction locale
 
@@ -256,21 +308,13 @@ Le premier run CPU sur `bottle` utilise la condition de référence, la graine 0
 
 Le recoupement sur trois catégories est terminé. Le projet est à moins de 0,30 point des valeurs publiées pour les six AUROC. Face à anomalib 2.1.0, les deux AUROC de bottle et de carpet et l’AUROC pixel de capsule respectent la tolérance. Sur capsule, l’AUROC image vaut **98,09 % pour le projet et 96,97 % pour anomalib**, soit **+1,12 point** pour une tolérance de ±1,00. Le GO/NO-GO 1 reste donc négatif. L’AU-PRO est indicatif. [Comparaison complète](results/anomalib_oracle/recoupement.csv) · [Sortie brute anomalib](results/anomalib_oracle/anomalib_oracle.json)
 
-## Feuille de route
+## Décisions et limites
 
-Chaque sous-projet a son propre cycle : spec, plan, implémentation. Détails dans la [spec](docs/specs/2026-10-07-lightshift-patchcore-design.md).
+**GO/NO-GO 1 négatif.** Le 14 décembre, nous documentons rétrospectivement la poursuite des comparaisons internes. Les six écarts aux valeurs publiées restent inférieurs à 0,30 point. L’écart de capsule avec anomalib reste inexpliqué. La réduction à 1 024 composantes diffère de la concaténation à 1 536 d’anomalib. Les deux mesures viennent de sessions séparées sur CPU et GPU, contrairement au contrôle initial prévu. Il manque un recoupement des cartes et des descripteurs à environnement constant pour isoler la cause.
 
-| Sous-projet | Contenu | Point de contrôle |
-|---|---|---|
-| **SP1 Socle** (mesuré, GO/NO-GO 1 négatif sur capsule) | Dépôt, données, décalages, PatchCore vanilla, métriques, hypothèses | GO/NO-GO 1 : ± 1 point des valeurs publiées sur 3 catégories |
-| **SP2 Pilote** (phases A et B exécutées) | QR1 et QR2 sur 15 catégories en phase B | Verdicts et intervalles publiés dans les tableaux ci-dessus |
-| **SP2b Backbone** (fait : DINOv2 retenu) | DINOv2 ViT-S/14 (448 px) contre WideResNet-50 sous les éclairages de validation | Règle H-B : DINOv2 retenu (SP3 à SP5 sur les deux backbones) ou écarté |
-| SP3 B0, B2 et B3 | B0 (témoin), variantes a, b, c de B2 ; tests de couverture sur données simulées | B0, B2 et B3 fonctionnels et testés |
-| SP4 B1 | Comparaison à budget de banque égal | GO/NO-GO 2 : au moins une brique améliore la métrique cible ; sinon bascule vers l'étude diagnostique |
-| SP5 Expériences | Ablations, courbe en n, 3 graines, bootstrap, tests appariés | Tableaux avec intervalles de confiance |
-| SP6 Comparateurs | EfficientAD, adaptation BatchNorm au test, soumission MVTec AD 2 | Résultats externes obtenus |
-| SP7 Finitions | Coût (QR5), limites (QR6), démo légère, guide de reproductibilité | Reproduction à partir du guide seul |
-| SP8 Rapport | Rapport au format article, environ 8 pages | Rapport rendu |
+**GO/NO-GO 2 atteint sur le banc synthétique.** B1 réduit les fausses alarmes à budget égal, et B2 récupère une part substantielle de la perte d’AUROC. Ce critère justifie la poursuite de l’étude. Les résultats publics réels limitent toute recommandation de déploiement.
+
+**Portée de DINOv2.** La configuration DINOv2 à 448 pixels et 1 024 positions résiste mieux en médiane dans le pilote que WRN à 224 pixels et 784 positions. La résolution diffère. Les six catégories de confirmation sont intentionnelles. Les compléments B0, B1 et B2-a/c sont séparés du protocole principal. La validation indépendante par un tiers et la soumission privée ne sont pas établies.
 
 ## Écarts au sujet
 
@@ -291,4 +335,4 @@ Le sujet d'origine ([`sujet_LightShift_PatchCore.docx`](sujet_LightShift_PatchCo
 
 ## Licences
 
-Aucune licence n'est encore définie pour le code. MVTec AD et MVTec AD 2 sont sous licence CC BY-NC-SA 4.0, non commerciale. Une publication ouverte du dépôt reste à clarifier avec l'établissement, comme le demande le sujet.
+Le code original du projet, les tests et le code des notebooks sont distribués sous [Apache License 2.0](LICENSE). Cette autorisation porte uniquement sur le code. Elle ne couvre ni les jeux de données, ni les poids tiers, ni les résultats ou le rapport. Les conditions des sources tierces continuent de s’appliquer. [MVTec AD](https://www.mvtec.com/research-teaching/datasets/mvtec-ad) et [MVTec AD 2](https://www.mvtec.com/research-teaching/datasets/mvtec-ad-2) sont distribués séparément par MVTec.

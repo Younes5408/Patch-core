@@ -8,6 +8,14 @@ Commande locale depuis la racine du dépôt : `python -m lightshift.eval.sp6_bat
 
 Pour valider le pilote, vérifier la couverture des 16 conditions, l’appariement avec SP3 par image, les deux classes au test et l’absence des 20 normales d’adaptation dans les scores. Comparer l’AUROC à vanilla, B2-a à budget 20 et B2-b. Rapporter FPR et TPR en précisant le seuil utilisé et le budget de calibration supplémentaire. Une absence de gain reste un résultat exploitable.
 
-## Suite du plan
+## Extension du 14 décembre et contrôle de la banque
 
-Après le contrôle du pilote, étendre le comparateur au sous-ensemble de six catégories. Exécuter EfficientAD via anomalib sur ce sous-ensemble à une graine avec le même découpage, puis comparer les scores par image. Le volet MVTec AD 2 porte sur l’éclairage réel et demande une évaluation distincte. Les ablations de couches et de fraction de coreset restent à documenter séparément de la confirmation à trois graines.
+L’expérience historique a été étendue aux six catégories de SP5. Elle change les statistiques des requêtes en conservant une banque extraite avec les statistiques ImageNet. La variante appariée estime les statistiques de la banque sur les mêmes 20 pièces saines vues en référence, puis celles des requêtes sous chaque éclairage. Les deux variantes partagent les 30 normales réservées au seuil source. Le [guide BatchNorm](../reproduction-batchnorm.md) décrit la comparaison et ses contrôles. La variante appariée est un contrôle rétrospectif.
+
+## EfficientAD sur MVTec AD
+
+Pour chaque catégorie, EfficientAD-S (anomalib 2.1.0) apprend sur les normales de la banque à la graine 0 pendant 70 000 étapes. Les entrées recadrées de WRN sont redimensionnées à 256 pixels. Les 50 normales hors banque sont séparées en deux groupes de 25, pour les quantiles des cartes puis le seuil. Les identifiants, les étiquettes et les 16 conditions sont appariés à WRN et B2-b. Chaque méthode utilise son propre seuil conforme de référence à 10 %. Le FPR de WRN ne peut donc pas être comparé directement à celui du tableau BatchNorm. Les deux groupes de calibration diffèrent.
+
+## Éclairage réel sur MVTec AD 2
+
+La validation porte sur les huit catégories de `test_public`. WRN extrait les caractéristiques de l’image entière ramenée à 224 pixels. Les banques de référence, B1 et B2-b ont le même nombre de vecteurs par catégorie. Chaque méthode utilise la moyenne plus trois écarts-types de population en validation régulière, séparément pour les scores image et pixel. Le test ne règle aucun seuil. Les [instructions AD 2](../reproduction-ad2.md) distinguent ce protocole de la soumission privée. Les résultats publics ne couvrent ni DINOv2 ni B3 sur AD 2.
