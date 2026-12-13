@@ -1,4 +1,4 @@
-category,condition,backbone,seed,auroc_vanilla,auroc_b2b,delta_auroc,delta_low,delta_high,fpr_b2b,fpr_vanilla,tpr_b2b,tpr_vanilla
+category,condition,backbone,seed,auroc_vanilla,auroc_b2b,delta_auroc,delta_low,delta_high,fpr_b2b_b3_n20,fpr_vanilla_b3_n20,tpr_b2b_b3_n20,tpr_vanilla_b3_n20
 bottle,brightness_1.25,wrn50,0,100.0,100.0,0.0,0.0,0.0,0.0864999999999998,0.0724999999999999,1.0,1.0
 bottle,brightness_1.5,wrn50,0,100.0,100.0,0.0,0.0,0.0,0.0964999999999999,0.1165000000000001,1.0,1.0
 bottle,brightness_2,wrn50,0,100.0,100.0,0.0,0.0,0.0,0.5290000000000004,0.6200000000000007,1.0,1.0

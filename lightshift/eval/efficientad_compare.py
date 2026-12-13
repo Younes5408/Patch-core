@@ -13,7 +13,7 @@ from lightshift.eval.sp5 import DINO_CATEGORIES
 from lightshift.eval.thresholds import conformal_threshold
 
 
-def compare(results):
+def compare(results, output=None):
     source, = (results/"sp3_wrn_kaggle_v1").rglob("scores.parquet")
     reference = pd.read_parquet(source, filters=[("method", "in", ["vanilla", "b2b"]),
                                                   ("category", "in", list(DINO_CATEGORIES))])
@@ -22,21 +22,30 @@ def compare(results):
     for cat in DINO_CATEGORIES:
         path, = (results/"efficientad_sp6"/cat).rglob("scores.parquet")
         cfg = json.loads((path.parent/"config.json").read_text())
-        if (cfg["category"],cfg["seed"],cfg["steps"]) != (cat,0,70000):
+        if (cfg["category"],cfg["seed"],cfg["steps"],cfg["model"],cfg["anomalib"]) != (
+                cat,0,70000,"small","2.1.0"):
             raise ValueError(f"Configuration inattendue pour {cat}")
         eff = pd.read_parquet(path)
         ref = reference[reference.category == cat]
         calib = set(ref.loc[ref.role == "calib", "image_id"])
         normal, threshold, train = (set(cfg[k]) for k in ("map_norm_ids","threshold_ids","train_ids"))
         test = set(ref.loc[ref.role == "test", "image_id"])
-        if normal | threshold != calib or normal & threshold or train & (calib | test) or calib & test:
+        if (normal | threshold != calib or normal & threshold or train & (calib | test) or calib & test
+                or len(normal) != 25 or len(threshold) != 25 or not train
+                or any(len(cfg[key]) != len(set(cfg[key]))
+                       for key in ("map_norm_ids","threshold_ids","train_ids"))):
             raise ValueError(f"Découpage contaminé pour {cat}")
         if set(eff.method) != {"efficientad"} or set(eff.category) != {cat} or set(eff.seed) != {0}:
             raise ValueError(f"Métadonnées incompatibles pour {cat}")
         refs = ref[(ref.role == "test") | ref.image_id.isin(threshold)]
+        if (set(eff.role) != {"test","calib"} or set(eff.loc[eff.role == "calib", "label"]) != {0}
+                or eff.duplicated(["condition","image_id"]).any()
+                or len(eff) != (len(test)+len(threshold))*len(conditions)):
+            raise ValueError(f"Grille de scores incomplète ou dupliquée pour {cat}")
         shared = pd.concat([eff, refs])
         grid = shared.pivot(index=["role","image_id","label","condition"],columns="method", values="score")
-        if not np.isfinite(grid).all().all() or set(eff.condition) != conditions:
+        if (set(grid.columns) != {"vanilla","b2b","efficientad"}
+                or not np.isfinite(grid).all().all() or set(eff.condition) != conditions):
             raise ValueError(f"Scores non appariés pour {cat}")
         calibration = grid.xs("calib",level="role").xs("reference",level="condition")
         limits = calibration.apply(lambda x: conformal_threshold(x.to_numpy(), .1))
@@ -56,14 +65,17 @@ def compare(results):
     table=pd.DataFrame(rows)
     if len(table) != 6*16*3:
         raise ValueError("Grille SP6 incomplète")
-    out=results/"analyse_efficientad_sp6"
-    out.mkdir(exist_ok=True)
+    out=output or results/"analyse_efficientad_sp6"
+    out.mkdir(parents=True, exist_ok=True)
     table.to_csv(out/"comparaison.csv",index=False)
     table.assign(reference=table.condition=="reference").groupby(["reference","method"])[
         ["auroc","delta_vs_vanilla","fpr","tpr"]].mean().to_csv(out/"moyennes.csv")
+    return table
 
 
 if __name__ == "__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("results",type=Path)
-    compare(parser.parse_args().results)
+    parser.add_argument("--output", type=Path)
+    args=parser.parse_args()
+    compare(args.results, args.output)

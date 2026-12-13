@@ -21,7 +21,7 @@ from lightshift.sp3 import _cache, _bank
 
 
 @torch.inference_mode()
-def measure(root, output):
+def measure(root, output, *, alignments=False):
     cat = "bottle"
     samples = index_category(root, cat)
     ids = {s.image_id: s for s in samples}
@@ -39,6 +39,7 @@ def measure(root, output):
         return time.perf_counter()
 
     banks, transforms, setup, thresholds, calibration = {}, {}, {}, {}, {}
+    adaptation = {}
     for method in ("vanilla", "b1", "b2b"):
         start = clock()
         transforms[method] = None
@@ -61,6 +62,26 @@ def measure(root, output):
     if len({len(b) for b in banks.values()}) != 1:
         raise ValueError("Budgets de banque différents")
     arms = [("vanilla", False), ("b1", False), ("b2b", False), ("vanilla", True), ("b2b", True)]
+    if alignments:
+        # Les deux variantes réutilisent la banque et le seuil source de vanilla.
+        # Les 20 normales de la cible sont distinctes des 20 normales de calibration.
+        target = [ids[i] for i in split.calib_ids[20:40]]
+        if len(target) != 20:
+            raise ValueError("Réserve insuffisante pour mesurer B2-a et B2-c")
+        for method in ("b2a", "b2c"):
+            start = clock()
+            source = {k: moments(v, covariance=method == "b2c")
+                      for k, v in _cache(train, ext, REFERENCE, cfg).items()}
+            setup[method] = setup["vanilla"] + clock() - start
+            start = clock()
+            target_stats = {k: moments(v, covariance=method == "b2c")
+                            for k, v in _cache(target, ext, condition, cfg).items()}
+            transforms[method] = alignment(source, target_stats, method)
+            adaptation[method] = clock() - start
+            banks[method] = banks["vanilla"]
+            thresholds[method, False] = thresholds["vanilla", False]
+            calibration[method, False] = calibration["vanilla", False]
+            arms.append((method, False))
     rows = []
     rng = np.random.default_rng(0)
     for image in [test[0], *[test[i] for i in rng.permutation(len(test))]]:
@@ -77,6 +98,8 @@ def measure(root, output):
                              device=str(ext.device), hardware=(torch.cuda.get_device_name() if ext.device.type=="cuda"
                              else platform.processor()), threads=torch.get_num_threads(), torch=str(torch.__version__)))
     frame = pd.DataFrame(rows[len(arms):])
+    if alignments:
+        frame["adaptation_s"] = frame.method.map(adaptation).fillna(0.)
     output.mkdir(parents=True, exist_ok=True)
     frame.to_csv(output / "latences.csv", index=False)
     summarize(frame).to_csv(output / "resume.csv", index=False)
@@ -100,12 +123,16 @@ def summarize(frame):
                          p95_ms=np.percentile(latency, 95), surcout_pct=np.median(change),
                          ic95_bas=low, ic95_haut=high, construction_s=row.build_s,
                          calibration_s=row.calib_s, vecteurs=row.vectors, octets_banque=row.bank_bytes))
-    return pd.DataFrame(rows)
+    result = pd.DataFrame(rows)
+    if "adaptation_s" in frame:
+        result["adaptation_s"] = result.method.map(frame.groupby("method").adaptation_s.first())
+    return result
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("data_root", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--alignments", action="store_true", help="Mesurer aussi B2-a et B2-c")
     args = parser.parse_args()
-    measure(args.data_root, args.output)
+    measure(args.data_root, args.output, alignments=args.alignments)

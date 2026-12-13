@@ -28,7 +28,22 @@ def batches(images, size=1):
         yield SimpleNamespace(image=x, gt_label=torch.zeros(len(x), dtype=torch.long))
 
 
-def run(root, category, steps, output):
+def diagnostic_maps(prediction, selected, samples, condition, directory):
+    """Conserve le premier exemple de chaque type, toujours les mêmes pièces entre éclairages."""
+    maps = prediction.anomaly_map.detach().cpu().numpy()
+    scores = prediction.pred_score.detach().cpu().numpy().reshape(-1)
+    if len(maps) != len(selected) or not np.isfinite(maps).all():
+        raise ValueError("Cartes EfficientAD incomplètes ou non finies")
+    np.testing.assert_allclose(maps.reshape(len(maps), -1).max(1), scores, atol=1e-6)
+    for image_id, heatmap in zip(selected, maps, strict=True):
+        sample = samples[image_id]
+        target = directory / condition.name / (sample.defect_type + ".npz")
+        if not target.exists():
+            target.parent.mkdir(parents=True, exist_ok=True)
+            np.savez_compressed(target, image_id=image_id, anomaly_map=heatmap.squeeze())
+
+
+def run(root, category, steps, output, *, maps_dir=None):
     from anomalib.models import EfficientAd
     from lightning import seed_everything
 
@@ -87,7 +102,10 @@ def run(root, category, steps, output):
                     selected = ids[offset:offset+4]
                     shifted = [apply_shift(x, condition, image_seed(0, condition, i))
                                for x, i in zip(images[offset:offset+4], selected, strict=True)]
-                    scores = model(resize(torch.stack(shifted), [256, 256], antialias=True).cuda()).pred_score
+                    prediction = model(resize(torch.stack(shifted), [256, 256], antialias=True).cuda())
+                    if role == "test" and maps_dir is not None:
+                        diagnostic_maps(prediction, selected, by_id, condition, maps_dir)
+                    scores = prediction.pred_score
                     for i, score in zip(selected, scores.flatten().tolist(), strict=True):
                         rows.append(dict(category=category, condition=condition.name, method="efficientad",
                                          seed=0, image_id=i, label=by_id[i].label, role=role, score=score))
@@ -106,5 +124,8 @@ if __name__ == "__main__":
     parser.add_argument("category", choices=DINO_CATEGORIES)
     parser.add_argument("steps", type=int)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--maps-dir", type=Path, help="Nouveau dossier local de cartes de contrôle")
     args = parser.parse_args()
-    run(args.root, args.category, args.steps, args.output)
+    if args.maps_dir is not None and args.maps_dir.exists():
+        parser.error("Le répertoire des cartes doit être nouveau")
+    run(args.root, args.category, args.steps, args.output, maps_dir=args.maps_dir)

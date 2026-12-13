@@ -1,4 +1,10 @@
 .venv/
+.venv-*/
+/.efficientad-tools/
+/tmp/
+/output/
+/datasets/
+/pre_trained/
 __pycache__/
 *.pyc
 .pytest_cache/

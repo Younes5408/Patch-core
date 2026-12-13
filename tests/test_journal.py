@@ -32,6 +32,18 @@ def test_new_run_dir_is_created_under_output_dir(tmp_path):
     assert rd.name.startswith("toy_")
 
 
+def test_source_digest_normalizes_line_endings_and_detects_edits(tmp_path):
+    package = tmp_path / "lightshift"
+    package.mkdir()
+    module = package / "example.py"
+    module.write_bytes(b"x = 1\n")
+    digest = journal.source_sha256(tmp_path)
+    module.write_bytes(b"x = 1\r\n")
+    assert digest == journal.source_sha256(tmp_path)
+    module.write_bytes(b"x = 2\n")
+    assert digest != journal.source_sha256(tmp_path)
+
+
 def test_open_run_writes_config_and_one_session_per_start(tmp_path):
     journal.open_run(tmp_path, CONFIG, "cpu")
     journal.open_run(tmp_path, CONFIG, "cpu")

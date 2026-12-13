@@ -1,6 +1,7 @@
 """Journal d'expériences : un dossier par run, écrit catégorie par catégorie."""
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import os
@@ -19,6 +20,16 @@ SCORE_COLUMNS = ["category", "condition", "method", "seed", "image_id", "role", 
 KEYS = ["category", "condition", "method", "seed"]
 STATS_COLUMNS = ["category", "condition", "representation", "channel", "mean", "std"]
 _REPO = Path(__file__).resolve().parent.parent
+
+
+def source_sha256(root=_REPO):
+    """Empreinte portable du paquet, y compris dans une copie Kaggle sans .git."""
+    digest = hashlib.sha256()
+    for path in sorted((root / "lightshift").rglob("*.py"), key=lambda p: p.as_posix()):
+        content = path.read_bytes().replace(b"\r\n", b"\n")
+        digest.update(path.relative_to(root).as_posix().encode("utf-8") + b"\0")
+        digest.update(hashlib.sha256(content).digest())
+    return digest.hexdigest()
 
 
 def new_run_dir(output_dir: Path | str, run_name: str) -> Path:
@@ -65,6 +76,7 @@ def open_run(run_dir: Path | str, config: dict, device: str) -> None:
     mt["sessions"].append({
         "created_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "git_commit": _git("rev-parse", "HEAD"),
+        "source_sha256": source_sha256(),
         "git_dirty": None if st is None else bool(st),
         "device": device,
         "platform": platform.platform(),

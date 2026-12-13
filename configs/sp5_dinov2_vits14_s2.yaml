@@ -1,0 +1,19 @@
+run_name: sp5_dinov2_vits14_s2
+data_root: data/mvtec_ad
+categories:
+- bottle
+- carpet
+- capsule
+- cable
+- leather
+- wood
+seed: 2
+reserve: auto
+coreset_fraction: 0.1
+batch_size: 8
+conditions: test
+output_dir: results
+channel_stats: false
+backbone: dinov2_vits14
+preprocess: none
+protocol: sp5

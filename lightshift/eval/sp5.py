@@ -36,7 +36,7 @@ def read_run(root, backbone, seed):
     rates = target.pivot(index=KEY, columns="method", values=["fpr", "tpr"]).reindex(expected)
     if not np.isfinite(rates).all().all():
         raise ValueError(f"Taux incomplets dans {analysis}")
-    rates.columns = ["_".join(key) for key in rates.columns]
+    rates.columns = ["_".join(key) + "_b3_n20" for key in rates.columns]
     rows = []
     for key, group in wide.groupby(level=KEY):
         labels = group.index.get_level_values("label").to_numpy()
@@ -74,8 +74,8 @@ def main():
     out.mkdir(exist_ok=True)
     detail.to_csv(out / "comparaisons_appariees.csv", index=False)
     shifted = detail[detail.condition != "reference"]
-    metrics = ["auroc_vanilla", "auroc_b2b", "delta_auroc", "fpr_vanilla", "fpr_b2b",
-               "tpr_vanilla", "tpr_b2b"]
+    metrics = ["auroc_vanilla", "auroc_b2b", "delta_auroc", "fpr_vanilla_b3_n20",
+               "fpr_b2b_b3_n20", "tpr_vanilla_b3_n20", "tpr_b2b_b3_n20"]
     scopes = pd.concat([shifted.assign(scope="perimetre_complet"),
                         shifted[shifted.category.isin(DINO_CATEGORIES)].assign(scope="six_communes")])
     averages = scopes.groupby(["scope", "backbone", "seed"])[metrics].mean()
