@@ -1,5 +1,7 @@
 # SP5 — Confirmation sur trois graines
 
+> Note du 14 décembre 2026. Ce document décrit le protocole initial. Le commit `8deef26` est postérieur au début des exécutions. La mention « fixé avant » ci-dessous n’est donc pas vérifiable à partir de Git. Voir [la chronologie](../hypotheses.md).
+
 Périmètre confirmé le 11 décembre : WideResNet sur les 15 catégories et DINOv2 sur un sous-ensemble de six. Graines 0, 1, 2. Réutiliser SP3 pour WideResNet à la graine 0. Les banques et réserves sont reconstruites pour les autres graines, avec les mêmes images de test dans chaque comparaison.
 
 Sous-ensemble fixé avant les runs SP5 : bottle, carpet, capsule (trois catégories de développement), cable, leather et wood. Les trois dernières couvrent un objet structuré et deux textures présentant une dérive de calibration dès la référence. Le sous-ensemble est intentionnel, ses statistiques portent sur ces six catégories.

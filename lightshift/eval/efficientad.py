@@ -43,7 +43,11 @@ def diagnostic_maps(prediction, selected, samples, condition, directory):
             np.savez_compressed(target, image_id=image_id, anomaly_map=heatmap.squeeze())
 
 
-def run(root, category, steps, output, *, maps_dir=None):
+def run(root, category, steps, output, *, maps_dir=None, weights_out=None):
+    if weights_out is not None:
+        if weights_out.exists():
+            raise FileExistsError(weights_out)
+        weights_out.parent.mkdir(parents=True, exist_ok=True)
     from anomalib.models import EfficientAd
     from lightning import seed_everything
 
@@ -94,6 +98,10 @@ def run(root, category, steps, output, *, maps_dir=None):
     rows = []
     with torch.no_grad():
         model.quantiles.update(wrapper.map_norm_quantiles(batches(inputs([by_id[i] for i in norm_ids]))))
+        if weights_out is not None:
+            # État final calibré pour l'inférence. Les optimiseurs ne sont pas enregistrés.
+            with weights_out.open("xb") as stream:
+                torch.save(model.state_dict(), stream)
         for role, ids in [("calib", threshold_ids), ("test", split.test_ids)]:
             images = [load_image(by_id[i].path) for i in ids]
             from torchvision.transforms.functional import resize
@@ -125,7 +133,9 @@ if __name__ == "__main__":
     parser.add_argument("steps", type=int)
     parser.add_argument("output", type=Path)
     parser.add_argument("--maps-dir", type=Path, help="Nouveau dossier local de cartes de contrôle")
+    parser.add_argument("--weights-out", type=Path, help="Fichier privé des poids finaux calibrés")
     args = parser.parse_args()
     if args.maps_dir is not None and args.maps_dir.exists():
         parser.error("Le répertoire des cartes doit être nouveau")
-    run(args.root, args.category, args.steps, args.output, maps_dir=args.maps_dir)
+    run(args.root, args.category, args.steps, args.output, maps_dir=args.maps_dir,
+        weights_out=args.weights_out)

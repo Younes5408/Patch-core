@@ -27,11 +27,11 @@ Pour relancer les analyses séparément, utiliser les commandes suivantes.
 python -m lightshift.eval.ad2_public summarize --results results
 python -m lightshift.eval.efficientad_compare results --output data/verification/efficientad
 python -m lightshift.eval.sp6_batchnorm_analysis results --output data/verification/batchnorm
-python -m lightshift.eval.bank_confirmation results
-python -m lightshift.eval.sp5 results
+python -m lightshift.eval.bank_confirmation results --output data/verification/b1
+python -m lightshift.eval.sp5 results --output data/verification/sp5
 ```
 
-Les deux dernières commandes recalculent les tables de synthèse dans `results`. Les contrôles attendent 141 lignes AD 2, 288 lignes EfficientAD et 480 lignes pour les cinq méthodes du comparatif BatchNorm étendu, dont 384 historiques. B1 contient 720 couples et SP5 en contient 1 008, référence comprise. Les AUROC de SP5 et des comparateurs synthétiques sont en points de pourcentage. Dans les CSV AD 2, les AUROC sont des proportions. Les colonnes FPR et TPR de SP5 portent le suffixe `_b3_n20` pour indiquer la recalibration sur 20 normales cibles.
+Les commandes B1 et SP5 écrivent les synthèses dans `data/verification`. Les contrôles attendent 141 lignes AD 2, 288 lignes EfficientAD et 480 lignes pour les cinq méthodes du comparatif BatchNorm étendu, dont 384 historiques. B1 contient 720 couples et SP5 en contient 1 008, référence comprise. Les AUROC de SP5 et des comparateurs synthétiques sont en points de pourcentage. Dans les CSV AD 2, les AUROC sont des proportions. Les colonnes FPR et TPR de SP5 portent le suffixe `_b3_n20` pour indiquer la recalibration sur 20 normales cibles.
 
 ## SP1, SP2 et SP2b
 

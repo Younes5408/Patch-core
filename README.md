@@ -34,6 +34,8 @@ Pour tester les deux services en fonctionnement sous PowerShell, définir `$env:
 
 ## État d'avancement
 
+Le [suivi de l’audit et les trois notebooks Kaggle](docs/audit-kaggle.md) distinguent les contrôles terminés des expériences à lancer. Les nouvelles expériences sont réservées à Kaggle.
+
 **Bilan au 14 décembre 2026.** Sur les 15 perturbations synthétiques, la normalisation par image B2-b augmente l’AUROC moyenne de WRN de 3,21 points sur 15 catégories. Sur les six catégories communes, le gain est de 2,35 points pour WRN et de 1,07 point pour la configuration DINOv2. Sur les huit catégories de MVTec AD 2 sous éclairage réel perturbé, B2-b fait perdre 7,03 points à WRN. Au seuil source retenu sur ce jeu, aucune des trois méthodes ne détecte 30 % des défauts. [Résultats par graine](results/analyse_sp5_confirmation/par_graine.csv) · [Validation externe publique](results/analyse_mvtec_ad2_public/summary.csv)
 
 **Pour reprendre sur un autre PC**, consulter le [guide de reproduction](docs/reproduction.md). Dans un clone complet avec les dépendances, `python -m lightshift.eval.verify_results results` vérifie les tableaux sur CPU à partir des scores publiés.

@@ -52,10 +52,7 @@ def read_run(root, backbone, seed):
     return pd.DataFrame(rows), wide.index
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("results", type=Path)
-    root = parser.parse_args().results
+def summarize(root, output=None):
     rows = []
     common = None
     for backbone in ("wrn50", "dinov2_vits14"):
@@ -70,8 +67,8 @@ def main():
             reference, common = images, subset
             rows.append(table)
     detail = pd.concat(rows, ignore_index=True)
-    out = root / "analyse_sp5_confirmation"
-    out.mkdir(exist_ok=True)
+    out = output if output is not None else root / "analyse_sp5_confirmation"
+    out.mkdir(parents=True, exist_ok=True)
     detail.to_csv(out / "comparaisons_appariees.csv", index=False)
     shifted = detail[detail.condition != "reference"]
     metrics = ["auroc_vanilla", "auroc_b2b", "delta_auroc", "fpr_vanilla_b3_n20",
@@ -81,6 +78,15 @@ def main():
     averages = scopes.groupby(["scope", "backbone", "seed"])[metrics].mean()
     averages.to_csv(out / "par_graine.csv")
     averages.groupby(level=["scope", "backbone"]).std().to_csv(out / "ecarts_types_entre_graines.csv")
+    return detail
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("results", type=Path)
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    summarize(args.results, args.output)
 
 
 if __name__ == "__main__":

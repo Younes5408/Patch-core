@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 import numpy as np
 import pandas as pd
 
-from lightshift.eval import ad2_public, efficientad_compare, sp6_batchnorm_analysis
+from lightshift.eval import ad2_public, bank_confirmation, efficientad_compare, sp5, sp6_batchnorm_analysis
 from lightshift.eval.complements_summary import regenerate
 from lightshift.eval.cost import summarize as summarize_cost
 
@@ -17,10 +17,33 @@ def same(frame, path):
                                   check_dtype=False, rtol=1e-8, atol=1e-10)
 
 
+def check_coverage(root):
+    """Une campagne supprimée en entier ne doit pas disparaître du contrôle."""
+    pilot = {"bottle", "carpet", "capsule"}
+    expected = {"qr6_s0": pilot, "dino_severity2_s0": pilot, "dino_b0_s0": pilot,
+                "ablation_severity2_s0": {"bottle", "capsule"}}
+    for campaign, categories in expected.items():
+        folder = root / "complements" / campaign
+        missing = categories - {p.parent.name for p in folder.glob("*/config.json")}
+        if missing:
+            raise ValueError(f"{campaign} : catégories manquantes {sorted(missing)}")
+    for device in ("cpu", "gpu", "rtx3060ti"):
+        folder = root / f"cout_bottle_{device}"
+        if not (folder / "resume.csv").is_file():
+            raise ValueError(f"Coûts manquants dans {folder}")
+
+
 def verify(root):
+    check_coverage(root)
     # Chaque recalcul temporaire est indépendant de la table du dépôt à contrôler.
     with TemporaryDirectory() as work:
         tmp = Path(work)
+        for module, folder in ((bank_confirmation, "analyse_b1_confirmation"),
+                               (sp5, "analyse_sp5_confirmation")):
+            actual = module.summarize(root, tmp / folder)
+            for table in (tmp / folder).glob("*.csv"):
+                same(pd.read_csv(table), root / folder / table.name)
+            print(f"{folder} : {len(actual)} lignes vérifiées")
         ad2_public.analyze(root, tmp / "ad2")
         for name in ("comparison.csv", "summary.csv"):
             same(pd.read_csv(tmp / "ad2" / name), root / "analyse_mvtec_ad2_public" / name)
