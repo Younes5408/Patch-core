@@ -359,6 +359,16 @@ Ces essais exploratoires reprennent les catégories de développement à la grai
 
 À 10 %, la couche 2 seule atteint 92,23 % et la couche 3 seule 86,15 %. La grille de la couche 3 fournit quatre fois moins de positions, ce qui réduit aussi la taille de la banque. Les augmentations B1 par famille isolée atteignent 91,19 % pour le gamma, 93,38 % pour la luminosité, 92,55 % pour le contraste et 90,95 % pour la température de couleur. Sur ces deux catégories, B1 avec les quatre familles dépasse toutes les variantes isolées. Le passage de 10 à 25 % apporte seulement 0,08 point à B1. Cette ablation ne couvre pas carpet.
 
+**WideResNet sur six catégories.** La même grille a été exécutée sur Tesla T4 pour bottle, cable, capsule, carpet, leather et wood, soit 30 couples catégorie et éclairage. Bottle et capsule ont été recalculées sur cette carte pour ne pas mélanger deux matériels. L’AUROC de la base y est identique à celle de SP3 pour les 36 couples, référence comprise. [Table par condition](results/complements/ablation_severity2_t4_s0/comparison.csv) · [Moyennes](results/complements/ablation_severity2_t4_s0/summary.csv)
+
+| Fraction de la banque | Base, AUROC | B1, AUROC |
+|---|---:|---:|
+| 1 % | 94,84 % | 97,77 % |
+| 10 % | 95,13 % | 98,33 % |
+| 25 % | 95,18 % | 98,38 % |
+
+À 10 %, B1 gagne 3,21 points en moyenne, dont 12,47 sur capsule. Sans capsule, le gain est de 1,35 point. La couche 2 seule atteint 95,45 % et la couche 3 seule 94,24 %. Les augmentations par famille isolée atteignent 95,42 % pour le gamma, 96,89 % pour la luminosité, 96,34 % pour le contraste et 95,61 % pour la température de couleur. Sur bottle et capsule, l’AUROC s’écarte de l’exécution précédente sur RTX 3060 Ti de 0,47 point en moyenne sous éclairage modifié et de 9,65 points au plus (couche 2, capsule, luminosité 1,5). L’avantage de 0,32 point de la couche 2 sur la base n’est donc pas concluant.
+
 ## Décisions et limites
 
 **GO/NO-GO 1 négatif.** Le 14 décembre, nous documentons rétrospectivement la poursuite des comparaisons internes. Les six écarts aux valeurs publiées restent inférieurs à 0,30 point. L’écart de capsule avec anomalib reste inexpliqué. La réduction à 1 024 composantes diffère de la concaténation à 1 536 d’anomalib. Les deux mesures viennent de sessions séparées sur CPU et GPU, contrairement au contrôle initial prévu. Il manque un recoupement des cartes et des descripteurs à environnement constant pour isoler la cause.

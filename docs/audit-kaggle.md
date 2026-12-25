@@ -44,6 +44,8 @@ python -m lightshift.eval.merge_ablations results/complements/ablation_severity2
 
 Attendre 432 lignes sur six catégories. La comparaison principale reste celle des variantes appariées au sein de chaque catégorie. Signaler la différence de GPU et de version de PyTorch. Aucune mesure sur six catégories ne doit être annoncée avant réception et contrôle des quatre sorties.
 
+Exécution terminée le 24 décembre 2026. Bottle et capsule ont aussi été recalculées sur Tesla T4, et les six catégories sont réunies dans [`ablation_severity2_t4_s0`](../results/complements/ablation_severity2_t4_s0/summary.csv). Ces 432 lignes s’ajoutent au total indiqué plus haut.
+
 ### 2. Examiner EfficientAD sur bottle
 
 `lightshift-efficientad.ipynb` exige la catégorie bottle et l’accès Internet pour anomalib, l’enseignant et Imagenette. Les 70 000 étapes à la graine 0 produisent une nouvelle réplication. L’archive privée doit contenir les 1 728 scores, la configuration, les poids calibrés pour l’inférence, 64 cartes, les AUROC par condition et une planche. Les poids finaux ne constituent pas un point de reprise de l’optimiseur.

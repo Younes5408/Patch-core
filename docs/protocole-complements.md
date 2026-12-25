@@ -63,6 +63,8 @@ Le découpage est identique entre variantes. Un seuil source conforme est ajust�
 
 Les écarts de `b1_1pct` et `b1_25pct` utilisent la base au même budget. Les autres écarts utilisent la base à 10 %. La colonne `baseline` précise le témoin de chaque ligne.
 
+Le dossier `ablation_severity2_s0` contient bottle et capsule, calculées sur RTX 3060 Ti. Le dossier `ablation_severity2_t4_s0` contient les six catégories de SP5 pour DINOv2, toutes calculées sur Tesla T4 avec le même protocole, soit 432 lignes. Les empreintes des sorties Kaggle figurent dans `manifest_kaggle.json` (cable, carpet, leather et wood) et `manifest_kaggle_bottle_capsule.json`. Ne pas mélanger les deux dossiers dans une même moyenne.
+
 ## Compléments DINOv2 ViT-S/14
 
 La grille est de 32 × 32 jetons pour une entrée de 448 pixels. La banque conserve 10 % des positions de référence. La variante B1 applique les mêmes deux vues et le même budget que SP4.

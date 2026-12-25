@@ -1,0 +1,18 @@
+{
+  "job": "ablation",
+  "source_sha256": "035d4a1419f102349682f2e95e9c945ca290704b12a3ee86057625ab9d612ae8",
+  "torch": "2.11.0+cu130",
+  "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+  "gpu": "Tesla T4",
+  "wrn_sha256": "95faca4d11227dddf8633dbb5ff6c8a9003c1aa5b8945c73834b8007b10950b8",
+  "files": {
+    "ablation_severity2_s0/bottle/comparison.csv": "5af71d3e693e822017d9c3e21e68dfb71e8eabba275a76605d50eb7a742e9381",
+    "ablation_severity2_s0/bottle/config.json": "5b85693c87dc032fab7141d332349496a235b818dafc3067719fbabf92f1e158",
+    "ablation_severity2_s0/bottle/scores.parquet": "997e518e18d7b3435833b0775c889d54742bdf86d3ab0b288bc86e23e06c0860",
+    "ablation_severity2_s0/capsule/comparison.csv": "c69317051d726a0ced30410236cd750e45cd0f9acf25736ab69428ced21471de",
+    "ablation_severity2_s0/capsule/config.json": "45c354748ff69fb338933c1cb22c923d64e7c5963ec7e06caab1259f309f6d8f",
+    "ablation_severity2_s0/capsule/scores.parquet": "d7170bcecebc86e9449c000ac8554aae1f4059cdc2a2a27cbc1543f2d9d52108",
+    "ablation_severity2_s0/comparison.csv": "ed594d929ca3edcbf923e05fbeed6fb6de8f208143119c39b0aa62f556655ae0",
+    "ablation_severity2_s0/summary.csv": "ad584270bd07b6a52c8801fdd5ad0e1f349dced35703d25ca8e4e0bb187751c0"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "job": "ablation",
+  "source_sha256": "035d4a1419f102349682f2e95e9c945ca290704b12a3ee86057625ab9d612ae8",
+  "torch": "2.11.0+cu130",
+  "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+  "gpu": "Tesla T4",
+  "wrn_sha256": "95faca4d11227dddf8633dbb5ff6c8a9003c1aa5b8945c73834b8007b10950b8",
+  "files": {
+    "ablation_severity2_s0/cable/comparison.csv": "ed35211e93d72e92ebe1302ab06bcf2a32346d5b2df2347eaf13eedb94915eab",
+    "ablation_severity2_s0/cable/config.json": "65c2defbb9ad76b2566784158c626a17acd0e8f64b8b111281db98b43e749cdf",
+    "ablation_severity2_s0/cable/scores.parquet": "bb17cf25f821dda49a67a3a51aeeedb297c8d1467a7bdb7263a79ef443f0d1e6",
+    "ablation_severity2_s0/carpet/comparison.csv": "28540351b5b81997d750c78cfb8955f9e7f4c6e72eb956723d0d3f0a9a4a8a3a",
+    "ablation_severity2_s0/carpet/config.json": "dfc3cd6c98e291c1b4a0cfeee90ca6c5cfe1b7ef021ec5c3214726730f5ab470",
+    "ablation_severity2_s0/carpet/scores.parquet": "241ecdc33b0ed1480cd9306e138c1c112e7c63486a9bc8c104d24dc16d0b2029",
+    "ablation_severity2_s0/comparison.csv": "ad281ce5e16b4db1ae5fec6f218dabe21f21c1e31b3a7b74f67c9f622da4b3b2",
+    "ablation_severity2_s0/leather/comparison.csv": "b1613d46a1c238a5ad2ea2d1fb91add44955a65961de88b23c463ce1f1087bd5",
+    "ablation_severity2_s0/leather/config.json": "3d4c5ef1374e0760f4e062fda4cda10da00d0235565a4417f65686fe7ee30247",
+    "ablation_severity2_s0/leather/scores.parquet": "fae9f53aed8edb24fe4c9951f88126c59afa81f11639a68e6dcda10f194e369f",
+    "ablation_severity2_s0/summary.csv": "c7d40054d861ed5eb13fc331b3ad810fb2d6248481da7a7d1ec55b62e414e54c",
+    "ablation_severity2_s0/wood/comparison.csv": "8bde815fc11800bab2d97038d045a47e7c5d6c13beab51bac09a1bbad2cfcd19",
+    "ablation_severity2_s0/wood/config.json": "f0eedbc9ef31c0264a760c0c1b1c499571b668674b3141e8ab8e17f0a571d57e",
+    "ablation_severity2_s0/wood/scores.parquet": "1f3c554ab1d0949876574b1dbe3b4d2736d180e50b59b98e3e40bd2587eebf5f"
+  }
+}
