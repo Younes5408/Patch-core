@@ -182,3 +182,39 @@ Le tableau initial est conservé. Son historique ne date pas automatiquement les
 Le commit `8deef26` du 12 décembre à 20 h 18 UTC contient les précisions SP3, les protocoles SP4 et SP5 et des résultats déjà disponibles. Les premières sessions SP3, SP4 et SP5 avaient commencé respectivement le 10 décembre à 16 h 40, le 11 à 16 h 47 et le 11 à 18 h 51 UTC. Les métadonnées de ces sessions ne donnent pas le commit du code exécuté. La chronologie Git ne permet donc pas de garantir l’antériorité de ces précisions. Le premier aperçu de B3 est également mentionné dans la spécification SP3.
 
 Le plan global prévoyait de combiner B2 et B3. Le verdict QR3-B3 porte sur B3 seul, au seuil de 12 % de fausses alarmes. Le résultat de B2-b avec B3 est rapporté séparément. Les essais complémentaires du 14 décembre sont exploratoires.
+
+## Ajout du 26 décembre 2026 : pièces cibles dans la banque et combinaison B1 + B2-b, avant toute mesure
+
+Aucun score de ces deux variantes n'existe à cette date. Tous les autres résultats du dépôt sont
+connus, y compris ceux de B2-a, B2-b et B1 sur les mêmes images. L'essai est donc exploratoire et ne
+modifie aucun verdict antérieur. Il répond à une question laissée ouverte : si l'on dispose de
+20 pièces saines sous la nouvelle lumière, suffit-il de les ajouter à la banque ?
+
+- **Périmètre fixé** : WideResNet-50, graine 0, les six catégories de SP5 pour DINOv2 (`bottle`,
+  `carpet`, `capsule`, `cable`, `leather`, `wood`), la référence et les 15 conditions de test.
+- **Pièces cibles** : le tirage 0 à n = 20 de SP3, identique à celui de B2-a. Ces pièces sont exclues
+  des scores de toutes les méthodes. Les 30 autres normales de réserve servent aux seuils.
+- **Méthodes** : `vanilla`, `b1`, `b2a` et `b2b`, recalculées comme témoins, puis
+  - `target_add` : pour chaque condition, coreset glouton sur les descripteurs de la banque
+    d'entraînement et des 20 pièces vues sous cette condition, au même nombre de vecteurs que
+    `vanilla`, sans autre correction ;
+  - `b1_b2b` : normalisation B2-b appliquée aux deux vues de la banque B1 et aux requêtes, avec les
+    statistiques source de B2-b et le même nombre de vecteurs que `vanilla`.
+- **Mesure principale** : différence d'AUROC image, moyennée à poids égal sur les 90 couples
+  (catégorie, condition décalée).
+- **Règle, identique pour les trois comparaisons** `target_add` − `b2a`, `target_add` − `b2b` et
+  `b1_b2b` − `b2b` :
+  - la première méthode est préférable si la moyenne dépasse +0,5 point et si la moyenne est positive
+    dans au moins quatre catégories sur six ;
+  - la seconde est préférable si la moyenne est inférieure à −0,5 point et si la moyenne est négative
+    dans au moins quatre catégories sur six ;
+  - sinon, la comparaison n'est pas tranchée. Le seuil de 0,5 point correspond à l'écart moyen de
+    0,47 point observé entre deux matériels sur l'ablation.
+- **Rapporté à titre secondaire, sans effet sur la règle** : intervalle bootstrap apparié sur les
+  images (1 000 tirages, catégories et conditions fixées), AUROC en référence, résultats par catégorie
+  et par famille, FPR et TPR au seuil source et avec B3 à 20 normales. `b2a` et `target_add` avec B3
+  consomment 40 pièces cibles au total, contre 20 pour `b2b` et `b1_b2b`.
+- **Contrôle** : `vanilla`, `b2a` et `b2b` sont comparées aux AUROC publiées de SP3. Si l'écart absolu
+  moyen de l'une d'elles dépasse 0,5 point, le run n'est pas cité.
+- **Un seul run** : aucune variante ne sera ajoutée ou réglée après lecture des scores. En cas de panne
+  technique, le run est relancé avec le même protocole et la relance est signalée.
