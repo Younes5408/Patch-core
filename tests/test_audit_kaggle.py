@@ -28,7 +28,7 @@ def test_private_notebooks_only_package_project_code(monkeypatch):
                 assert member.startswith("lightshift/") and member.endswith(".py")
                 compile(archive.read(member), member, "exec")
     monkeypatch.delenv("KAGGLE_KERNEL_RUN_TYPE", raising=False)
-    for job in ("ablation", "efficientad", "ad2"):
+    for job in ("ablation", "target_bank", "efficientad", "ad2"):
         nb = ns["notebook"](job, package)
         cells = ["".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code"]
         with pytest.raises(RuntimeError, match="Kaggle"):

@@ -22,6 +22,7 @@ METHODS = {
     },
     "dino_b1_b2_v1": {"vanilla", "b1", "b2a", "b2c"},
     "dino_b0_v1": {"vanilla", "b0"},
+    "target_bank_v1": {"vanilla", "b1", "b2a", "b2b", "target_add", "b1_b2b"},
 }
 
 
@@ -30,7 +31,8 @@ def validate(path, cfg):
     groups = cfg["split"]
     assert_disjoint(Split(groups["bank"], groups["calib"], groups["test"]))
     used = set(cfg.get("adaptation_ids", []))
-    if not used.issubset(groups["calib"]) or len(used) != (20 if cfg["protocol"] == "dino_b1_b2_v1" else 0):
+    if not used.issubset(groups["calib"]) or len(used) != (
+            20 if cfg["protocol"] in ("dino_b1_b2_v1", "target_bank_v1") else 0):
         raise ValueError("Réserve d'adaptation incorrecte")
     keys = ["method", "condition", "image_id"]
     if (set(frame.method) != METHODS[cfg["protocol"]] or set(frame.category) != {path.name}

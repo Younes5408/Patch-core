@@ -12,6 +12,7 @@ WRN = "wide_resnet50_2-95faca4d.pth"
 WRN_SHA = "95faca4d11227dddf8633dbb5ff6c8a9003c1aa5b8945c73834b8007b10950b8"
 JOBS = {
     "ablation": "MVTec AD • Couches, coreset et B1 sur les quatre catégories restantes",
+    "target_bank": "MVTec AD • Pièces cibles dans la banque et B1 + B2-b, règle du 26 décembre 2026",
     "efficientad": "MVTec AD • Réplication indépendante des sorties EfficientAD-S sur bottle",
     "ad2": "MVTec AD 2 • Préparation privée des cartes de la référence WRN, sans soumission",
 }
@@ -71,6 +72,15 @@ table = pd.read_csv(folder / "comparison.csv")
 if table.groupby("category").size().to_dict() != dict.fromkeys(categories, 72):
     raise ValueError("Les quatre catégories doivent fournir 288 comparaisons.")
 ''',
+    "target_bank": '''
+categories = ["bottle", "carpet", "capsule", "cable", "leather", "wood"]
+data = unique("carpet/train/good").parents[2]
+execute("lightshift.eval.complements", data, output, "--device", "cuda", "--target-bank",
+        "--seed", "0", "--batch-size", "4", "--categories", *categories)
+folder = output / "target_bank_s0"
+execute("lightshift.eval.complements_summary", folder)
+execute("lightshift.eval.target_bank", folder)
+''',
     "efficientad": '''
 data = unique("bottle/train/good").parents[2]
 execute("pip", "install", "--quiet", "anomalib[clip]==2.1.0", "lightning")
@@ -93,6 +103,7 @@ print("Vérifier ce dossier avec l'utilitaire officiel MVTec avant toute soumiss
 }
 INSTRUCTIONS = {
     "ablation": "Joindre MVTec AD avec carpet, cable, leather et wood. Joindre le poids WRN officiel ou activer Internet. La sortie est limitée aux quatre nouvelles catégories. Graine 0 et sévérité 2.",
+    "target_bank": "Joindre MVTec AD avec bottle, carpet, capsule, cable, leather et wood. Joindre le poids WRN officiel ou activer Internet. Graine 0, 15 conditions de test et référence.",
     "efficientad": "Joindre bottle de MVTec AD et activer Internet. Cette exécution entraîne un nouveau modèle pendant 70 000 étapes. Conserver les sorties privées, y compris les poids et la planche. Les scores historiques restent inchangés.",
     "ad2": "Utiliser uniquement une source privée autorisée déjà disponible sur Kaggle, avec les huit catégories extraites de MVTec AD 2, les deux tests privés et la validation. Activer Internet pour tifffile. Aucun envoi au serveur MVTec.",
 }

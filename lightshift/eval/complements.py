@@ -24,15 +24,19 @@ def main():
     mode.add_argument("--qr6-only", action="store_true")
     mode.add_argument("--dino", action="store_true")
     mode.add_argument("--dino-b0", action="store_true")
+    mode.add_argument("--target-bank", action="store_true")
     args = parser.parse_args()
     if args.batch_size < 1 or len(set(args.categories)) != len(args.categories):
         parser.error("Les catégories doivent être uniques et le lot strictement positif")
-    if args.severity2_only and (args.qr6_only or args.dino_b0):
+    if args.severity2_only and (args.qr6_only or args.dino_b0 or args.target_bank):
         parser.error("La sévérité 2 ne concerne que les conditions photométriques de test")
     if args.device == "cuda" and not torch.cuda.is_available():
         parser.error("CUDA indisponible. Utiliser --device cpu pour un essai CPU.")
     if args.qr6_only:
         target, name = qr6, "qr6"
+    elif args.target_bank:
+        from lightshift.eval.target_bank import target_bank
+        target, name = target_bank, "target_bank"
     else:
         from lightshift.eval.complements_ablations import ablations, dino
         if args.dino_b0:

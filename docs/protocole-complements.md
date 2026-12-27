@@ -40,6 +40,7 @@ Le mode `--severity2-only` sélectionne la référence et les cinq niveaux inter
 | WRN, sévérité 2 | `ablation_severity2_s0` | 6 conditions et 12 variantes, soit 72 lignes |
 | DINOv2, sévérité 2 | `dino_severity2_s0` | 6 conditions et 4 variantes, soit 24 lignes |
 | DINOv2, B0 | `dino_b0_s0` | 11 conditions de validation et 2 variantes, soit 22 lignes |
+| WRN, pièces cibles | `target_bank_s0` | 16 conditions et 6 variantes, soit 96 lignes |
 
 Chaque catégorie contient `scores.parquet`, `comparison.csv` et `config.json`. Le manifeste final consigne la graine, la taille des lots, le matériel, les identifiants de la banque, de calibration et de test et l’empreinte des scores. Une relance avec les mêmes arguments réutilise les catégories dont le manifeste et les scores concordent. Une catégorie interrompue avant la création du manifeste est recalculée. En cas de relances séparées, reconstruire la synthèse à partir de tous les manifestes avec `complements_summary`. Les changements de matériel et de taille des lots peuvent modifier certaines sélections de centres. Chaque variante est donc comparée à la référence de sa propre exécution.
 
@@ -64,6 +65,10 @@ Le découpage est identique entre variantes. Un seuil source conforme est ajust�
 Les écarts de `b1_1pct` et `b1_25pct` utilisent la base au même budget. Les autres écarts utilisent la base à 10 %. La colonne `baseline` précise le témoin de chaque ligne.
 
 Le dossier `ablation_severity2_s0` contient bottle et capsule, calculées sur RTX 3060 Ti. Le dossier `ablation_severity2_t4_s0` contient les six catégories de SP5 pour DINOv2, toutes calculées sur Tesla T4 avec le même protocole, soit 432 lignes. Les empreintes des sorties Kaggle figurent dans `manifest_kaggle.json` (cable, carpet, leather et wood) et `manifest_kaggle_bottle_capsule.json`. Ne pas mélanger les deux dossiers dans une même moyenne.
+
+## Pièces cibles dans la banque et B1 + B2-b
+
+Le mode `--target-bank` applique la règle du 26 décembre 2026 de [`hypotheses.md`](hypotheses.md). Le dossier `target_bank_s0` contient six catégories, la référence et 15 conditions de test, et six variantes, soit 576 lignes. `python -m lightshift.eval.target_bank <dossier>` recalcule `verdicts.csv` et `b3.csv` à partir des scores. `target_share.csv` donne, par condition, la part des vecteurs de la banque issus des pièces cibles. Les empreintes de la sortie Kaggle figurent dans `manifest_kaggle.json`.
 
 ## Compléments DINOv2 ViT-S/14
 

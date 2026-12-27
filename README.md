@@ -369,6 +369,19 @@ Ces essais exploratoires reprennent les catégories de développement à la grai
 
 À 10 %, B1 gagne 3,21 points en moyenne, dont 12,47 sur capsule. Sans capsule, le gain est de 1,35 point. La couche 2 seule atteint 95,45 % et la couche 3 seule 94,24 %. Les augmentations par famille isolée atteignent 95,42 % pour le gamma, 96,89 % pour la luminosité, 96,34 % pour le contraste et 95,61 % pour la température de couleur. Sur bottle et capsule, l’AUROC s’écarte de l’exécution précédente sur RTX 3060 Ti de 0,47 point en moyenne sous éclairage modifié et de 9,65 points au plus (couche 2, capsule, luminosité 1,5). L’avantage de 0,32 point de la couche 2 sur la base n’est donc pas concluant.
 
+**Pièces cibles dans la banque et B1 + B2-b.** Cet essai, dont la [règle](docs/hypotheses.md) a été publiée avant le calcul, compare l’ajout de 20 pièces saines du nouvel éclairage à la banque avec B2-a et B2-b, puis B1 + B2-b avec B2-b seule. Il couvre les six mêmes catégories et les 15 conditions de test, à la graine 0 et à taille de banque égale (WideResNet, Tesla T4). FPR et rappel utilisent B3 avec 20 normales. [Table par condition](results/complements/target_bank_s0/comparison.csv) · [Verdicts](results/complements/target_bank_s0/verdicts.csv) · [B3](results/complements/target_bank_s0/b3.csv)
+
+| Méthode | AUROC | FPR avec B3 | Rappel avec B3 |
+|---|---:|---:|---:|
+| Base | 94,35 % | 25,42 % | 87,71 % |
+| B1 | 98,02 % | 29,34 % | 95,69 % |
+| B2-a | 97,24 % | 31,59 % | 93,21 % |
+| B2-b | 96,66 % | 12,48 % | 91,57 % |
+| 20 pièces dans la banque | 98,38 % | 29,63 % | 96,08 % |
+| B1 + B2-b | 98,21 % | 12,66 % | 94,96 % |
+
+Selon la règle, l’ajout à la banque est préférable à B2-a (+1,14 point ; IC à 95 % de 0,68 à 1,60) et à B2-b (+1,71 ; 1,03 à 2,47), et B1 + B2-b est préférable à B2-b seule (+1,54 ; 1,19 à 1,91). Quatre catégories sur six progressent dans chaque cas. Capsule porte une grande part des écarts : sans elle, ils tombent à 0,28, 0,65 et 0,35 point. Avec B3, l’ajout à la banque et B2-a consomment 40 pièces cibles, contre 20 pour les autres méthodes.
+
 ## Décisions et limites
 
 **GO/NO-GO 1 négatif.** Le 14 décembre, nous documentons rétrospectivement la poursuite des comparaisons internes. Les six écarts aux valeurs publiées restent inférieurs à 0,30 point. L’écart de capsule avec anomalib reste inexpliqué. La réduction à 1 024 composantes diffère de la concaténation à 1 536 d’anomalib. Les deux mesures viennent de sessions séparées sur CPU et GPU, contrairement au contrôle initial prévu. Il manque un recoupement des cartes et des descripteurs à environnement constant pour isoler la cause.

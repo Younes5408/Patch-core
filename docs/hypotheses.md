@@ -218,3 +218,9 @@ modifie aucun verdict antérieur. Il répond à une question laissée ouverte : 
   moyen de l'une d'elles dépasse 0,5 point, le run n'est pas cité.
 - **Un seul run** : aucune variante ne sera ajoutée ou réglée après lecture des scores. En cas de panne
   technique, le run est relancé avec le même protocole et la relance est signalée.
+
+**Résultat, ajouté le 27 décembre 2026.** Un seul run, terminé le 26 décembre sur Tesla T4, sans relance. Contrôle : l'écart
+absolu moyen aux AUROC de SP3 vaut 0,001 point pour `vanilla` et 0 pour `b2a` et `b2b`. `target_add` − `b2a` :
++1,14 point ; `target_add` − `b2b` : +1,71 ; `b1_b2b` − `b2b` : +1,54, avec quatre catégories sur six positives à
+chaque fois. La première méthode est donc préférable dans les trois comparaisons. Sans `capsule`, calcul fait après
+lecture des scores, les écarts valent 0,28, 0,65 et 0,35 point.
